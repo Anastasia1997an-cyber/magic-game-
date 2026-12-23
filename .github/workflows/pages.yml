@@ -23,6 +23,7 @@ on:
       - 'release-v52-5/**'
       - 'release-v52-6/**'
       - 'release-v52-7/**'
+      - 'release-v52-8/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -194,7 +195,10 @@ jobs:
           python3 release-v52-5/art_phone.py _site/art.html _site/art.html
           python3 release-v52-6/living_loungers.py _site/game.html
           python3 release-v52-7/bedroom_clouds.py _site/game.html
-          python3 release-v52-7/cache_routes.py _site
+          cp release-v52-8/assets/*.webp _site/assets/
+          python3 release-v52-8/ella_travel.py _site/game.html
+          python3 release-v52-8/ella_room.py _site/game.html
+          python3 release-v52-8/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
