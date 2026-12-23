@@ -33,6 +33,7 @@ on:
       - 'release-v53-5/**'
       - 'release-v53-6/**'
       - 'release-v53-7/**'
+      - 'release-v53-8/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -247,7 +248,9 @@ jobs:
           PY2
           python3 release-v53-7/apply.py _site/school.html _site/school.html
           cp release-v53-7/VOICE-CREDITS-v5210-alphabet.md release-v53-7/alphabet-manifest.json _site/
-          python3 release-v53-7/cache_routes.py _site
+          python3 release-v53-8/studio_first_paint.py _site/sound.html
+          python3 release-v53-8/room_visual.py _site/game.html
+          python3 release-v53-8/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
