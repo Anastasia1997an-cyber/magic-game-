@@ -19,6 +19,7 @@ on:
       - 'release-v52-1/**'
       - 'release-v52-2/**'
       - 'release-v52-3/**'
+      - 'release-v52-4/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -167,7 +168,26 @@ jobs:
           python3 release-v52-3/reaction_audio.py _site/game.html
           cp release-v52-3/assets/*.mp3 _site/assets/
           cp release-v52-3/REACTION-CREDITS-v523.md _site/REACTION-CREDITS-v523.md
-          python3 release-v52-3/cache_routes.py _site
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import re
+          archives=sorted(Path('release-v52-4').glob('voice-assets-*.zip'))
+          if len(archives)!=18: raise SystemExit('Missing vocabulary audio archive')
+          seen=set()
+          for archive in archives:
+              with ZipFile(archive) as z:
+                  for path in z.namelist():
+                      if not re.fullmatch(r'assets/v523-voice-(ru|en)-[0-9a-f]{16}\.mp3',path):
+                          raise SystemExit('Unexpected vocabulary audio: '+path)
+                      if path in seen: raise SystemExit('Duplicate vocabulary audio '+path)
+                      seen.add(path)
+                      (Path('_site') / path).write_bytes(z.read(path))
+          if len(seen)!=578: raise SystemExit('Incomplete vocabulary audio')
+          PY
+          python3 release-v52-4/apply_language.py _site/game.html _site/school.html
+          cp release-v52-4/VOICE-CREDITS-v524.md _site/VOICE-CREDITS-v524.md
+          python3 release-v52-4/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
