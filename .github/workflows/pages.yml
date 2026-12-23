@@ -62,6 +62,7 @@ jobs:
           (out / '.nojekyll').touch()
           PY
           cp release-v49/firebase-config.mjs _site/peer/firebase-config.mjs
+          python3 release-v50/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
