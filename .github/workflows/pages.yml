@@ -49,6 +49,7 @@ on:
       - 'release-v53-35/**'
       - 'release-v53-36/**'
       - 'release-v53-37/**'
+      - 'release-v53-38/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -425,6 +426,12 @@ jobs:
           unzip -q /tmp/kitchen-details-v537.zip -d /tmp/kitchen-details-v537
           python3 /tmp/kitchen-details-v537/install.py _site
           python3 release-v53-37/finish.py _site
+          cat release-v53-38/part-*.bin > /tmp/porcelain-mira-motion-v538.zip
+          echo 'f54302420163245b6f068268928788edc7b617153414d73d129c2e92471ceee6  /tmp/porcelain-mira-motion-v538.zip' | sha256sum -c -
+          mkdir -p /tmp/porcelain-mira-motion-v538
+          unzip -q /tmp/porcelain-mira-motion-v538.zip -d /tmp/porcelain-mira-motion-v538
+          python3 /tmp/porcelain-mira-motion-v538/install.py _site
+          test "$(find _site/assets -name 'porcelain-mira-v538-*.webp' | wc -l)" -eq 7
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
           from pathlib import Path
@@ -437,12 +444,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.37/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v537.py
-          python3 /tmp/platform-pack-v537.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.38/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v538.py
+          python3 /tmp/platform-pack-v538.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-37
+          name: castle-platform-drafts-v53-38
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
