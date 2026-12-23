@@ -17,6 +17,7 @@ on:
       - 'release-v51-9/**'
       - 'release-v52/**'
       - 'release-v52-1/**'
+      - 'release-v52-2/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -161,7 +162,8 @@ jobs:
           python3 release-v52-1/kitchen_glass.py _site/game.html
           python3 release-v52-1/dining_table.py _site/game.html
           python3 /tmp/castle-service-v521/patch-service.py _site/game.html
-          python3 release-v52-1/cache_routes.py _site
+          python3 release-v52-2/food_scale.py _site/game.html
+          python3 release-v52-2/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
