@@ -1,0 +1,142 @@
+{
+  "ella-royal-blue": {
+    "name": "Звёздная лазурь",
+    "anchor": [
+      0.508,
+      0.291,
+      0.192
+    ],
+    "standing": {
+      "url": "./assets/ella-royal-blue-standing.webp",
+      "w": 313,
+      "h": 528,
+      "bytes": 52762
+    },
+    "chair": {
+      "url": "./assets/ella-royal-blue-chair.webp",
+      "w": 334,
+      "h": 528,
+      "bytes": 54270
+    },
+    "swing": {
+      "url": "./assets/ella-royal-blue-swing.webp",
+      "w": 344,
+      "h": 528,
+      "bytes": 53378
+    },
+    "sofa": {
+      "url": "./assets/ella-royal-blue-sofa.webp",
+      "w": 364,
+      "h": 528,
+      "bytes": 54438
+    },
+    "dance": {
+      "url": "./assets/ella-royal-blue-dance.webp",
+      "w": 377,
+      "h": 528,
+      "bytes": 55854
+    }
+  },
+  "ella-royal-violet": {
+    "name": "Аметистовый бал",
+    "anchor": [
+      0.492,
+      0.29,
+      0.238
+    ],
+    "standing": {
+      "url": "./assets/ella-royal-violet-standing.webp",
+      "w": 248,
+      "h": 528,
+      "bytes": 44290
+    },
+    "chair": {
+      "url": "./assets/ella-royal-violet-chair.webp",
+      "w": 300,
+      "h": 528,
+      "bytes": 48484
+    },
+    "swing": {
+      "url": "./assets/ella-royal-violet-swing.webp",
+      "w": 301,
+      "h": 528,
+      "bytes": 49432
+    },
+    "sofa": {
+      "url": "./assets/ella-royal-violet-sofa.webp",
+      "w": 327,
+      "h": 528,
+      "bytes": 51404
+    },
+    "dance": {
+      "url": "./assets/ella-royal-violet-dance.webp",
+      "w": 367,
+      "h": 528,
+      "bytes": 57806
+    }
+  },
+  "ella-royal-jade": {
+    "name": "Жемчужный сад",
+    "anchor": [
+      0.504,
+      0.294,
+      0.22
+    ],
+    "standing": {
+      "url": "./assets/ella-royal-jade-standing.webp",
+      "w": 272,
+      "h": 528,
+      "bytes": 48788
+    },
+    "chair": {
+      "url": "./assets/ella-royal-jade-chair.webp",
+      "w": 334,
+      "h": 528,
+      "bytes": 51440
+    },
+    "swing": {
+      "url": "./assets/ella-royal-jade-swing.webp",
+      "w": 307,
+      "h": 528,
+      "bytes": 46530
+    },
+    "sofa": {
+      "url": "./assets/ella-royal-jade-sofa.webp",
+      "w": 334,
+      "h": 528,
+      "bytes": 47580
+    }
+  },
+  "ella-royal-play": {
+    "name": "Радуга и игры",
+    "anchor": [
+      0.506,
+      0.256,
+      0.23
+    ],
+    "standing": {
+      "url": "./assets/ella-royal-play-standing.webp",
+      "w": 251,
+      "h": 528,
+      "bytes": 36326
+    },
+    "chair": {
+      "url": "./assets/ella-royal-play-chair.webp",
+      "w": 268,
+      "h": 528,
+      "bytes": 35904
+    },
+    "swing": {
+      "url": "./assets/ella-royal-play-swing.webp",
+      "w": 308,
+      "h": 528,
+      "bytes": 41056
+    },
+    "sofa": {
+      "url": "./assets/ella-royal-play-sofa.webp",
+      "w": 283,
+      "h": 528,
+      "bytes": 39762
+    }
+  }
+}

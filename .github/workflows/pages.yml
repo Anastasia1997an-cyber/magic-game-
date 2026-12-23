@@ -26,6 +26,7 @@ on:
       - 'release-v52-8/**'
       - 'release-v52-9/**'
       - 'release-v53-0/**'
+      - 'release-v53-1/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -202,7 +203,14 @@ jobs:
           python3 release-v52-8/ella_room.py _site/game.html
           python3 release-v52-9/ella_trampoline.py _site/game.html
           python3 release-v53-0/ella_age_actions.py _site/game.html
-          python3 release-v53-0/cache_routes.py _site
+          cat release-v53-1/assets-part-*.bin > /tmp/ella-royal-v531.zip
+          echo '2e3f7d7401a3df621d6e587d62978ab441dd6d44afc3d7b89c0a6290607c3403  /tmp/ella-royal-v531.zip' | sha256sum -c -
+          unzip -q /tmp/ella-royal-v531.zip -d _site/assets
+          test "$(find _site/assets -name 'ella-royal-*.webp' | wc -l)" -eq 18
+          python3 release-v53-1/ella_age_polish.py _site/game.html
+          python3 release-v53-1/ella_party.py _site/game.html
+          python3 release-v53-1/ella_royal_outfits.py _site/game.html
+          python3 release-v53-1/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
