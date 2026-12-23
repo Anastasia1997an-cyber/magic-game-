@@ -1,0 +1,63 @@
+name: Publish Cloud Castle
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release-v49/**'
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: cloud-castle-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Unpack verified static game
+        shell: bash
+        run: |
+          cat release-v49/part-*.bin > Oblachnaya-podruzhka-v49-pages.zip
+          echo 'd1e7946d5a9e89093fcea2a58e93efa5f15a05d7fd46ff25bd1aa63941d8ba29  Oblachnaya-podruzhka-v49-pages.zip' | sha256sum --check
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          out = Path('_site')
+          out.mkdir()
+          with ZipFile('Oblachnaya-podruzhka-v49-pages.zip') as archive:
+              for info in archive.infolist():
+                  p = PurePosixPath(info.filename)
+                  if p.is_absolute() or '..' in p.parts or '\\' in info.filename:
+                      raise SystemExit('Unsafe archive path')
+                  if (info.external_attr >> 16) & 0xF000 == 0xA000:
+                      raise SystemExit('Symlink forbidden')
+              archive.extractall(out)
+          for name in ['index.html','game.html','art.html','sound.html','school.html']:
+              if not (out / name).is_file():
+                  raise SystemExit('Missing game module: ' + name)
+          if not (out / 'assets').is_dir():
+              raise SystemExit('Missing game media')
+          (out / '.nojekyll').touch()
+          PY
+          cp release-v49/firebase-config.mjs _site/peer/firebase-config.mjs
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
