@@ -13,6 +13,7 @@ on:
       - 'release-v51-5/**'
       - 'release-v51-6/**'
       - 'release-v51-7/**'
+      - 'release-v51-8/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -106,7 +107,8 @@ jobs:
           python3 release-v51-7/wardrobe_theme.py _site/game.html
           python3 release-v51-7/nursery_theme_anchors.py _site/game.html
           python3 release-v51-7/furniture_art.py _site/game.html
-          python3 release-v51-7/cache_routes.py _site
+          python3 release-v51-8/lamp_alignment.py _site/game.html
+          python3 release-v51-8/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
