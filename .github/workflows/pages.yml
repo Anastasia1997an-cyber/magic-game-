@@ -9,6 +9,7 @@ on:
       - 'release-v51-fix/**'
       - 'release-v51-wardrobe/**'
       - 'release-v51-care/**'
+      - 'release-v51-final/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -71,7 +72,8 @@ jobs:
           cp release-v51-fix/sound.html _site/sound.html
           python3 release-v51-wardrobe/wardrobe.py _site/game.html
           python3 release-v51-care/care_layout.py _site/game.html
-          python3 release-v51-care/cache_routes.py _site
+          python3 release-v51-final/finish.py _site/game.html
+          python3 release-v51-final/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
