@@ -48,6 +48,7 @@ on:
       - 'release-v53-34/**'
       - 'release-v53-35/**'
       - 'release-v53-36/**'
+      - 'release-v53-37/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -411,14 +412,37 @@ jobs:
           node /tmp/castle-v53-35/album-work/test_album.cjs
           python3 release-v53-13/check_quality.py _site
           python3 /tmp/castle-v53-35/release-work/test_release.py _site
-          python3 /tmp/castle-v53-35/release-work/platform_pack.py _site /tmp/castle-drafts
-          # Optional visual trial only on the GitHub Pages build, after stable platform drafts.
           python3 release-v53-36/install.py _site
+          # Original pet art is retained; the new registry uses the porcelain assets.
+          cat release-v53-37/pets/part-*.bin > /tmp/porcelain-pets-v537.zip
+          echo 'b7323015b48dd52e36759319b2e2196d7bffb91ce33ccc44eb6592da6ec5dd26  /tmp/porcelain-pets-v537.zip' | sha256sum -c -
+          mkdir -p /tmp/porcelain-pets-v537
+          unzip -q /tmp/porcelain-pets-v537.zip -d /tmp/porcelain-pets-v537
+          python3 /tmp/porcelain-pets-v537/install.py _site
+          cat release-v53-37/kitchen/part-*.bin > /tmp/kitchen-details-v537.zip
+          echo 'b43c8597dba84b0e97bb0e0dc98d5c9ce112e48ee8c2e5be7a4334116fa9aef9  /tmp/kitchen-details-v537.zip' | sha256sum -c -
+          mkdir -p /tmp/kitchen-details-v537
+          unzip -q /tmp/kitchen-details-v537.zip -d /tmp/kitchen-details-v537
+          python3 /tmp/kitchen-details-v537/install.py _site
+          python3 release-v53-37/finish.py _site
           python3 release-v53-13/check_quality.py _site
+          python3 - <<'KITCHEN_CHECK'
+          from pathlib import Path
+          import re, subprocess
+          s=Path('_site/culture.html').read_text()
+          assert 'KITCHEN_DETAILED_STEPS_V1' in s
+          assert len(list(Path('_site/assets').glob('ck-cut-*.webp')))==20
+          js=re.search(r'<script[^>]*>(.*?)</script>',s,re.S).group(1)
+          Path('/tmp/kitchen-detailed-check.js').write_text(js)
+          subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
+          KITCHEN_CHECK
+          # Produce the new drafts without submitting to either platform.
+          sed 's/53\.35/53.37/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v537.py
+          python3 /tmp/platform-pack-v537.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-35
+          name: castle-platform-drafts-v53-37
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
