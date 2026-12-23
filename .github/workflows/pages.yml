@@ -43,6 +43,7 @@ on:
       - 'release-v53-15/**'
       - 'release-v53-16/**'
       - 'release-v53-17/**'
+      - 'release-v53-32/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -387,6 +388,11 @@ jobs:
           python3 release-v53-29/kitchen_studio_polish.py _site
           python3 release-v53-30/kitchen_bakery.py _site
           python3 release-v53-31/kitchen_toppings.py _site
+          python3 release-v53-32/apply_v7.py _site
+          python3 release-v53-32/royal_assets.py _site
+          python3 release-v53-32/royal_castle_bridge.py _site
+          cp release-v53-32/ROYAL-KITCHEN.md _site/
+          node release-v53-32/test_kitchen.cjs
           python3 release-v53-13/check_quality.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
