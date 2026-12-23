@@ -40,6 +40,7 @@ on:
       - 'release-v53-12/**'
       - 'release-v53-13/**'
       - 'release-v53-14/**'
+      - 'release-v53-15/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -345,6 +346,13 @@ jobs:
           python3 release-v53-14/zoo_patch.py _site
           python3 release-v53-13/check_quality.py _site
           python3 release-v53-14/check_zoo.py _site
+          python3 release-v53-15/wardrobe_bottom.py _site/game.html
+          python3 release-v53-15/ella_bed.py _site/game.html
+          python3 release-v53-15/mammoth_patch.py _site
+          python3 release-v53-15/version.py _site
+          python3 release-v53-13/check_quality.py _site
+          python3 release-v53-15/check_mammoth.py _site
+          python3 release-v53-15/check_layouts.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
