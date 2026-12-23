@@ -32,6 +32,7 @@ on:
       - 'release-v53-4/**'
       - 'release-v53-5/**'
       - 'release-v53-6/**'
+      - 'release-v53-7/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -224,7 +225,29 @@ jobs:
           python3 release-v53-6/weather_pets.py _site/game.html
           python3 release-v53-6/npc_friends.py _site/game.html
           python3 release-v53-6/party_dress_fix.py _site/game.html
-          python3 release-v53-6/cache_routes.py _site
+          python3 release-v53-7/play_dock.py _site/game.html
+          # Optimize isolated portrait sprites at build time; a lossless original fallback
+          # keeps all poses working if the build environment lacks an image encoder.
+          if ! python3 -c 'from PIL import Image' 2>/dev/null; then
+            timeout 45s python3 -m pip install --target /tmp/studio-pillow Pillow==11.3.0 || true
+          fi
+          PYTHONPATH=/tmp/studio-pillow python3 release-v53-7/studio_art.py _site/sound.html
+          cat release-v53-7/alphabet-part-*.bin > /tmp/studio-alphabet-v537.zip
+          echo 'b0924c43213fc7432399d4cafbd40acf5cb228655c9b890ec2a971abe1c0bb05  /tmp/studio-alphabet-v537.zip' | sha256sum -c -
+          python3 - <<'PY2'
+          import re
+          from zipfile import ZipFile
+          from pathlib import Path
+          with ZipFile('/tmp/studio-alphabet-v537.zip') as archive:
+              names=archive.namelist()
+              assert len(names)==59 and len(set(names))==59
+              for name in names:
+                  assert re.fullmatch(r'assets/v5210-letter-(ru|en)-[0-9]{2}\.mp3',name),name
+                  (Path('_site')/name).write_bytes(archive.read(name))
+          PY2
+          python3 release-v53-7/apply.py _site/school.html _site/school.html
+          cp release-v53-7/VOICE-CREDITS-v5210-alphabet.md release-v53-7/alphabet-manifest.json _site/
+          python3 release-v53-7/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
