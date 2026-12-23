@@ -613,7 +613,7 @@ function renderPads(){
  syncUI();
 }
 let drag=null,lastDrop=null;
-function dragStart(e){lastDrop=null;if(e.pointerType==='touch')return;if(!e.isPrimary||e.button!==0)return;const b=e.currentTarget;drag={id:e.pointerId,x:e.clientX,y:e.clientY,b,s:b.dataset.sound,ghost:null};try{b.setPointerCapture(e.pointerId)}catch{};}
+function dragStart(e){lastDrop=null;if(phoneView.matches&&e.pointerType==='touch')return;if(!e.isPrimary||e.button!==0)return;const b=e.currentTarget;drag={id:e.pointerId,x:e.clientX,y:e.clientY,b,s:b.dataset.sound,ghost:null};try{b.setPointerCapture(e.pointerId)}catch{};}
 function dragMove(e){if(drag?.id!==e.pointerId)return;const d=drag;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>10){d.ghost=d.b.cloneNode(true);d.ghost.classList.add('drag-ghost');document.body.append(d.ghost);}
  if(!d.ghost)return;e.preventDefault();Object.assign(d.ghost.style,{left:e.clientX+'px',top:e.clientY+'px'});
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.member');for(const m of band.children)m.classList.toggle('over',m===target);
