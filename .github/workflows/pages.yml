@@ -368,6 +368,10 @@ jobs:
           cp release-v53-20/assets/*.webp _site/assets/
           python3 release-v53-20/costumes.py _site
           cp release-v53-20/COSTUMES.md _site/
+          python3 release-v53-21/install_assets.py _site
+          python3 release-v53-21/culture_food.py _site
+          python3 release-v53-21/culture_yard.py _site
+          python3 release-v53-21/culture_nav.py _site
           python3 release-v53-13/check_quality.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
@@ -383,3 +387,4 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v4
+

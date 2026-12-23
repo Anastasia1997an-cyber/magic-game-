@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Облачная подружка · Мир традиций</title>
+<style>
+:root{--ink:#6d4969;--muted:#98758d;--gold:#ab7645;--border:#e6c6bd;--surface:#fffdf9;--rose:#fce7eb;--lavender:#e9def7;--primary:#ae74a2;--shadow:0 12px 30px #9a626c22;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#faf1f4}
+*{box-sizing:border-box}html{min-height:100%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 2% 5%,#fff5dc 0,transparent 37%),radial-gradient(ellipse at 98% 4%,#e8dcf8 0,transparent 42%),linear-gradient(180deg,#f9e9ee,#fffaf5 95%);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit}button{touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}button:focus-visible,input:focus-visible{outline:3px solid #d5a257;outline-offset:3px}button:disabled{opacity:.55;cursor:default}img{max-width:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}a{color:#92588c;word-break:break-word}h1,h2,h3,p{margin:0 0 10px}p{line-height:1.55}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.topbar{max-width:1180px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:700 10px system-ui;letter-spacing:1.9px;color:#946d85}.brand strong{display:block;color:#734a6c;font:700 22px Georgia;letter-spacing:normal;margin-top:3px}
+.topActions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.round,.primary,.secondary,.roomButton,.roomTab{border:1px solid #e8c9cd;border-radius:16px;background:#fff9f3;color:#6b4568;font:600 14px system-ui;min-height:44px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;line-height:1.25}
+.round{padding:10px 13px;border-radius:99px;background:#fffcf8;box-shadow:0 2px 6px #9e6d8510}.primary{background:linear-gradient(135deg,#bf80a6,#9866b4);border-color:#a96c9b;color:#fff;font-weight:700;box-shadow:0 5px 12px #a46c9f28}.secondary{background:#fffaf0;border-color:#e8cba9}.roomButton{background:#fff9ef;min-height:48px;padding:12px;border-color:#e6c8c0}.roomButton.selected,.roomButton[aria-pressed=true],.roomTab.active,.roomTab[aria-pressed=true]{background:#e8d9f4;border-color:#bd90ce;color:#674279;box-shadow:inset 0 0 0 1px #d5b9df}.roomButton.correct{background:#e1eed9}.roomButton.incorrect{background:#f9e7dd}
+.shell{max-width:1180px;padding:0 20px 34px;margin:0 auto}
+[hidden]{display:none!important}.hero{position:relative;display:grid;grid-template-columns:1.6fr 1fr;min-height:210px;align-items:center;overflow:hidden;border:1px solid #ead3c2;border-radius:30px;background:linear-gradient(125deg,#fff1ce,#f3dbe9 52%,#e4d7f3);box-shadow:var(--shadow);padding:26px 30px}
+.hero h1{font-size:clamp(31px,5vw,49px);line-height:1.02;max-width:520px;color:#70496b}.hero p{font-size:clamp(15px,2.1vw,20px);max-width:510px;color:#825d76;margin-bottom:16px}.eyebrow{font:700 11px system-ui;letter-spacing:2px;color:#ad7c57;margin-bottom:12px;display:block}.heroArt{height:250px;object-fit:contain;filter:drop-shadow(0 10px 12px #77566a25);justify-self:center;align-self:end;margin-bottom:-28px;position:relative;z-index:1}.sparkle{position:absolute;color:#fff8df;text-shadow:0 0 12px #fff3bd;letter-spacing:14px;font-size:30px;right:9%;top:9%;pointer-events:none}
+.heroTag{font:700 12px system-ui;padding:7px 12px;border:1px solid #e8c49b;background:#fffbef99;color:#94603a;border-radius:99px;display:inline-block}
+.homeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}.homeCard{appearance:none;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;padding:0;text-align:left;background:#fffaf7;border-radius:23px;border:1px solid #e3c9b9;box-shadow:var(--shadow);color:var(--ink);min-width:0;transition:.18s transform}.homeCard:active{transform:scale(.985)}.homeCard .illustration{aspect-ratio:1.45;position:relative;overflow:hidden;background:#e8daf2}.homeCard .illustration img{width:100%;height:100%;object-fit:cover}.homeCard[data-room="houses"] .illustration img{object-fit:contain;padding:8px}.homeCard .tag{position:absolute;top:10px;left:10px;background:#fff9e9ee;border:1px solid #f4d5a0;border-radius:99px;padding:6px 9px;color:#975f38;font:700 11px system-ui}.homeCard .cardCopy{padding:15px 16px 17px;flex:1;display:grid;gap:5px}.homeCard strong{font:700 clamp(19px,2.4vw,25px) Georgia;line-height:1.1}.homeCard p{font-size:14px;color:#8f6c83;line-height:1.4;margin:0}.homeCard .enter{font:700 13px system-ui;color:#9c6291;margin-top:4px}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}.sectionHead h2{font-size:clamp(23px,3vw,34px);margin:0}.muted{color:var(--muted);font:500 12px/1.5 system-ui}.foot{padding:22px 6px 2px;text-align:center;color:#99778d;font:12px/1.5 system-ui}
+.roomHeader{display:flex;gap:10px;align-items:center;margin:8px 0 13px;flex-wrap:wrap}.roomHeader h1{flex:1;font-size:clamp(25px,4vw,38px);margin:0}.roomLead{font-size:17px;line-height:1.45;color:#906a81;margin:0 0 12px}.roomTabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.roomTab{background:#fffaf8;padding:10px 13px}.roomPanel{background:#fffaf7;border:1px solid #e5cdca;border-radius:24px;padding:16px;box-shadow:0 7px 18px #986f8320;min-width:0}.roomScene{position:relative;overflow:hidden;border:1px solid #e3c6b3;border-radius:24px;background:#e8dff1;min-width:0;box-shadow:var(--shadow)}.roomScene>img{width:100%;height:auto;max-height:430px;object-fit:cover}.roomGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}.roomFact{margin:12px 0;padding:13px 15px;border:1px solid #ebd4b7;border-radius:16px;background:#fff4df;color:#805b42;font-size:15px;line-height:1.45}.roomFact a{font-size:12px}.roomFeedback{min-height:22px;margin:7px 0;color:#82678a;font:600 13px/1.45 system-ui}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.controls .primary{flex:1}.roomNav{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 15px}
+.albumGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.albumStamp{border:1px solid #e6ca9e;background:radial-gradient(#fffdf3,#fff0d6);border-radius:20px;min-height:130px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px}.albumStamp span{font-size:34px;color:#b78a54}.albumStamp strong{font-size:18px}.albumEmpty{border:1px dashed #d8b8cd;border-radius:23px;padding:24px;text-align:center;background:#fffaf9}
+@media(min-width:1000px){.hero{min-height:270px}.heroArt{height:300px}}@media(max-width:780px){.homeGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.homeCard .cardCopy{padding:12px}.roomGrid{grid-template-columns:1fr}.roomScene>img{max-height:340px}.heroArt{height:205px}.hero{padding:20px 24px}.albumGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topbar{padding:10px 10px 9px;gap:4px}.brand{font-size:8px;letter-spacing:1px}.brand strong{font-size:17px}.round{font-size:11px;padding:9px 10px}.topActions{gap:4px}.shell{padding:0 10px 22px}.hero{min-height:190px;padding:16px 12px;border-radius:22px;gap:4px;grid-template-columns:1.55fr 1fr}.hero h1{font-size:29px;line-height:1.08}.hero p{font-size:13px;margin:8px 0}.eyebrow{font-size:9px;letter-spacing:1px}.heroArt{height:180px;width:100%;margin-bottom:-18px}.heroTag{font-size:10px;padding:6px 8px}.homeGrid{grid-template-columns:1fr;gap:12px;margin-top:13px}.homeCard{display:grid;grid-template-columns:1.02fr 1fr;align-items:center;min-height:130px}.homeCard .illustration{width:100%;height:100%;min-height:130px;aspect-ratio:auto}.homeCard strong{font-size:19px}.homeCard p{font-size:12px}.homeCard .cardCopy{padding:12px 10px;gap:4px}.homeCard .tag{font-size:9px;padding:5px 6px;top:6px;left:6px}.roomHeader{gap:6px}.roomHeader h1{font-size:26px}.roomLead{font-size:15px}.roomTabs{gap:6px}.roomTab{font-size:12px;padding:8px 10px;min-height:44px}.roomPanel{padding:12px;border-radius:18px}.roomScene{border-radius:17px}.roomScene>img{max-height:230px}.roomGrid{gap:10px}.roomFact{font-size:14px;padding:10px 12px}.albumStamp strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><header class="topbar"><div class="brand">ОБЛАЧНАЯ ПОДРУЖКА<strong>Мир традиций</strong></div><div class="topActions"><button class="round" id="castleBack" hidden>← В замок</button><button class="round" id="sound" aria-label="Звуки" aria-pressed="true">♫</button><button class="round" id="albumOpen">✦ Сувениры <span id="stampCount">0</span></button></div></header>
+<main class="shell">
+<section id="home"><div class="hero"><div><span class="eyebrow">ВОЛШЕБНОЕ ПУТЕШЕСТВИЕ</span><h1>Здравствуй, мир традиций!</h1><p>Мира приглашает тебя в три уютные мастерские. Открой новые знания, создай свою вещь и собери памятные сувениры.</p><span class="heroTag">✦ Играй и открывай</span></div><img id="hero" class="heroArt" alt="Мира"><span class="sparkle" aria-hidden="true">✦ ✧</span></div>
+<div class="sectionHead"><h2>Куда заглянем?</h2></div>
+<div class="homeGrid" id="roomsHome"></div><p class="foot">Сказочные комнаты и оригинальные иллюстрации. Традиции отличаются от семьи к семье; исторические жилища, ремёсла и блюда не описывают всю современную жизнь народа.</p></section>
+<section id="roomPage" hidden><div class="roomHeader"><button class="round" id="goHome">← Домой</button><h1 id="roomTitle"></h1></div><div id="roomMount"></div><p class="foot">Волшебная мастерская — безопасная игра и творческая интерпретация, не точная реконструкция.</p></section>
+<section id="albumPage" hidden><div class="sectionHead"><h2>Мои сувениры</h2><button class="round" id="albumBack">← Назад</button></div><p class="roomLead">Память о том, что ты открыла и создала. Можно вернуться к любой мастерской в любое время.</p><div id="stampGrid" class="albumGrid"></div></section>
+</main><script>
+const ASSETS={"hero":"./assets/culture-hero.webp","outfit_sakhaWhite":"./assets/culture-outfit-sakhaWhite.webp","outfit_kokoshnik":"./assets/culture-outfit-kokoshnik.webp","outfit_tatar":"./assets/culture-outfit-tatar.webp","outfit_buryat":"./assets/culture-outfit-buryat.webp","outfit_uzbekIkat":"./assets/culture-outfit-uzbekIkat.webp","yard_balaga":"./assets/culture-house-balaga.webp","houses_balaga":"./assets/culture-house-balaga.webp","yard_chum":"./assets/culture-house-chum.webp","houses_chum":"./assets/culture-house-chum.webp","yard_yurt":"./assets/culture-house-yurt.webp","houses_yurt":"./assets/culture-house-yurt.webp","yard_izba":"./assets/culture-house-izba.webp","houses_izba":"./assets/culture-house-izba.webp","dish_sakha":"./assets/culture-dish-sakha.webp","food_sakha":"./assets/culture-dish-sakha.webp","dish_russian":"./assets/culture-dish-russian.webp","food_russian":"./assets/culture-dish-russian.webp","dish_tatar":"./assets/culture-dish-tatar.webp","food_tatar":"./assets/culture-dish-tatar.webp","dish_buryat":"./assets/culture-dish-buryat.webp","food_buryat":"./assets/culture-dish-buryat.webp","dish_uzbek":"./assets/culture-dish-uzbek.webp","food_uzbek":"./assets/culture-dish-uzbek.webp","ingredient_cream":"./assets/culture-ingredient-cream.webp","ingredient_berries":"./assets/culture-ingredient-berries.webp","ingredient_flour":"./assets/culture-ingredient-flour.webp","ingredient_milk":"./assets/culture-ingredient-milk.webp","ingredient_eggs":"./assets/culture-ingredient-eggs.webp","ingredient_friedDough":"./assets/culture-ingredient-friedDough.webp","ingredient_honey":"./assets/culture-ingredient-honey.webp","ingredient_dough":"./assets/culture-ingredient-dough.webp","ingredient_meat":"./assets/culture-ingredient-meat.webp","ingredient_wheat":"./assets/culture-ingredient-wheat.webp","ingredient_paste":"./assets/culture-ingredient-paste.webp","ingredient_bowl":"./assets/culture-ingredient-bowl.webp","crafts_room":"./assets/culture-crafts-room.webp","kitchen_room":"./assets/culture-kitchen-room.webp","kitchen_counter":"./assets/culture-kitchen-counter.webp"};
+window.Rooms={};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roomsMeta=[{id:'houses',name:'Домики народов',desc:'Узнай, как устроены чум, юрта, балаган и изба.',tag:'1 · Путешествие',art:'houses_balaga'},{id:'crafts',name:'Мастерская мастерицы',desc:'Создай своими руками цветное украшение или узор.',tag:'2 · Творчество',art:'crafts_room'},{id:'kitchen',name:'Кухня народов',desc:'Приготовь виртуальное угощение и порадуй гостей.',tag:'3 · Угощение',art:'kitchen_room'}];
+const back=$('castleBack');if(/^https?:$/.test(location.protocol)){back.hidden=false;back.onclick=()=>location.assign(new URL('game.html?v=53.21',location.href).href)}
+const storageKey='cloudCastle.cultureLab.souvenirs.v1';let stamps={};try{let raw=JSON.parse(localStorage.getItem(storageKey)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))stamps=raw}catch{}
+let sound=true,audio=null,currentRoom=null,previous='home';
+function beep(kind='tap'){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});let t=audio.currentTime,notes=kind==='win'?[523,659,784]:[660];notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),start=t+i*.105;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.035,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+.18);o.connect(g);g.connect(audio.destination);o.start(start);o.stop(start+.2)})}catch{}}
+function award(key,title){if(typeof key!=='string'||!key||key.length>100||typeof title!=='string'||title.length>180)return;stamps[key]=title;try{localStorage.setItem(storageKey,JSON.stringify(stamps))}catch{};$('stampCount').textContent=Object.keys(stamps).length}
+function show(page){for(const id of ['home','roomPage','albumPage'])$(id).hidden=id!==page;window.scrollTo({top:0,behavior:'auto'})}
+function openRoom(id){const m=roomsMeta.find(x=>x.id===id);if(!m||typeof Rooms[id]!=='function')return;currentRoom=id;$('roomTitle').textContent=m.name;$('roomMount').onclick=$('roomMount').onchange=$('roomMount').onkeydown=null;$('roomMount').replaceChildren();show('roomPage');Rooms[id]({root:$('roomMount'),assets:ASSETS,award,beep,escape:esc});beep()}
+function renderHome(){$('hero').src=ASSETS.hero; $('roomsHome').innerHTML=roomsMeta.map(m=>'<button class="homeCard" data-room="'+m.id+'"><div class="illustration"><img src="'+ASSETS[m.art]+'" alt=""><span class="tag">'+esc(m.tag)+'</span></div><div class="cardCopy"><strong>'+esc(m.name)+'</strong><p>'+esc(m.desc)+'</p><span class="enter">Войти →</span></div></button>').join('');$('stampCount').textContent=Object.keys(stamps).length}
+function renderAlbum(){const list=Object.values(stamps).filter(x=>typeof x==='string');$('stampGrid').innerHTML=list.length?list.map(x=>'<div class="albumStamp"><span>✦</span><strong>'+esc(x)+'</strong><small>Памятный сувенир</small></div>').join(''):'<div class="albumEmpty">Здесь появятся твои сувениры. Загляни в любую мастерскую!</div>'}
+$('goHome').onclick=()=>{show('home');currentRoom=null;beep()};$('albumOpen').onclick=()=>{previous=currentRoom||'home';renderAlbum();show('albumPage')};$('albumBack').onclick=()=>previous==='home'?show('home'):show('roomPage');$('sound').onclick=()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'♫':'🔇';if(sound)beep()};
+$('roomsHome').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)openRoom(b.dataset.room)});
+/* Домики народов — four miniature, historically inspired models.
+   Educational interaction, not literal building instructions or sacred play. */
+(function(){
+'use strict';
+window.Rooms=window.Rooms||{};
+window.Rooms.houses=function(ctx){
+ const E=ctx.escape||((s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]));
+ const homes=[
+ {id:'balaga', name:'Балаган', people:'Саха (якуты)', image:'houses_balaga', climate:'Зимнее жилище', lead:'Заглянем в старинное зимнее жилище саха! Его невысокие наклонные стены и земляная кровля помогали переживать холод.', fact:'У балагана были наклонные брёвна. Стены утепляли глиняной обмазкой, а в старину зимой вместо стекла в небольших окнах могли использовать лёд.', sources:[['Сеймчанский краеведческий музей','https://ar.culture.ru/ru/subject/maket-zhilishcha-yakutov---yurta'],['Якутский государственный музей им. Ем. Ярославского','https://yakutmuseum.ru/ekskursiya-materialnaya-kultura-narodov-yakutii/']],steps:[
+ {question:'Из чего сделать наклонные стены?', hint:'Дерево — прочный природный материал.', choices:[['Наклонные брёвна',true,'🪵'],['Картон',false,'📦'],['Ткань',false,'🧵']], explain:'Верно! Наклонные брёвна образуют стены.'},
+ {question:'Чем утеплить наружные стены?', hint:'Нужен материал, который можно нанести поверх брёвен.',choices:[['Бумага',false,'📄'],['Глиняная обмазка',true,'🟫'],['Стекло',false,'🔎']],explain:'Глиняная обмазка защищала стены от холода.'},
+ {question:'Какую кровлю выбрать для этого макета?', hint:'У балагана крыша не острая.',choices:[['Высокий купол',false,'◉'],['Башенка',false,'♜'],['Плоская земляная кровля',true,'🌱']],explain:'Готово! Земляная кровля закрывает низкое жилище.'}
+ ]},
+ {id:'chum', name:'Чум', people:'Ненцы', image:'houses_chum', climate:'Переносное жилище',lead:'Чум можно разобрать, перевезти на новое место и снова собрать. Он подходит для жизни оленеводов в тундре.',fact:'У традиционного ненецкого чума конусообразный каркас из длинных шестов. В холодное время его покрывают оленьими шкурами; у лесных ненцев летом встречались берестяные покрышки.',sources:[['Атлас КМНС: ненцы, материальная культура','https://www.atlaskmns.ru/page/ru/people_nentsy_matcult.html']],steps:[
+ {question:'Из чего сделать высокий конус?', hint:'Длинные лёгкие деревянные детали соединяют наверху.',choices:[['Кирпичные стены',false,'🧱'],['Длинные шесты',true,'🪵'],['Мраморные колонны',false,'🏛']],explain:'Шесты образуют переносной каркас чума.'},
+ {question:'Какое зимнее покрытие поможет сохранить тепло?', hint:'Ненецкое оленеводство даёт традиционный материал для покрытия.',choices:[['Оленьи шкуры',true,'﹏'],['Тонкая бумага',false,'📄'],['Металлическая сетка',false,'▦']],explain:'Толстые покрышки из шкур защищают от мороза и ветра.'},
+ {question:'Что положить внутри на место для отдыха?',hint:'Из мягких натуральных материалов делали тёплую подстилку.',choices:[['Мокрые камни',false,'🪨'],['Ледяные плиты',false,'🧊'],['Циновки и шкуры',true,'▤']],explain:'Циновки и шкуры делают место для отдыха уютнее.'}
+ ]},
+ {id:'yurt',name:'Юрта',people:'Казахи и кыргызы',image:'houses_yurt',climate:'Разборное круглое жилище',lead:'Юрта — круглый переносной дом. Посмотри, как решётки, войлок и тесьма помогают собрать его вместе.',fact:'Казахские, кыргызские и другие народы Центральной Азии сохраняют мастерство изготовления юрт. Решётчатый каркас складывается, а войлочное покрытие помогает защищать жилище от погоды.',sources:[['ЮНЕСКО: традиционные навыки изготовления юрт','https://ich.unesco.org/en/RL/traditional-knowledge-and-skills-in-making-kyrgyz-kazakh-and-karakalpak-yurts-turkic-nomadic-dwellings-02284']],steps:[
+ {question:'Какой каркас можно сложить и перевезти?',hint:'У юрты круглая форма.',choices:[['Круглая деревянная решётка',true,'▧'],['Тяжёлые бетонные стены',false,'▩'],['Квадратные стеклянные стены',false,'🔎']],explain:'Решётчатые деревянные стены можно складывать.'},
+ {question:'Какое покрытие положить на каркас?',hint:'Его делают из шерсти, уплотняя волокна.',choices:[['Стекло',false,'🔎'],['Войлок',true,'▤'],['Лёд',false,'🧊']],explain:'Войлок помогает закрыть стенки и крышу.'},
+ {question:'Чем закрепить покрытие и украсить юрту?',hint:'Мастерицы ткут эти длинные полосы, а мастера крепят их вокруг.',choices:[['Скотч',false,'◌'],['Кирпичи',false,'🧱'],['Верёвки и тканые ленты',true,'❋']],explain:'Верёвки и тканые ленты помогают удерживать покрытие и украшают жилище.'}
+ ]},
+ {id:'izba',name:'Изба',people:'Русские',image:'houses_izba',climate:'Деревянное жилище',lead:'Изба — традиционное жилище русского крестьянства. Узнаем, как складывали брёвна, крыли дом и сохраняли тепло.',fact:'Деревянные избы различались по регионам. Например, на Русском Севере строили срубные дома с двускатной крышей. В жилой части обычно находилась печь.',sources:[['Музей-заповедник «Кижи»: архитектура жилищ Заонежья','https://site.kizhi.karelia.ru/library/traditsionnaya-kultura-russkih-zaonezhya-spravochno-metodicheskoe-posobie-dlya-eksku/773.html'],['Вознесенский музей: русская изба XIX–XX веков','https://ar.culture.ru/ru/exhibition/russkaya-izba-nasledie-xix-xh-vekov']],steps:[
+ {question:'Из чего складывали стены сруба?',hint:'Один горизонтальный ряд брёвен называется венцом.',choices:[['Войлочные полотна',false,'▤'],['Горизонтальные брёвна',true,'🪵'],['Бумажные листы',false,'📄']],explain:'Правильно! Горизонтальные брёвна образуют сруб.'},
+ {question:'Какая крыша подходит нашему северному макету?',hint:'Два наклонных ската помогают отводить дождь и снег.',choices:[['Двускатная деревянная',true,'⌂'],['Земляная плоская',false,'▬'],['Конус из шестов',false,'△']],explain:'У нашего макета два ската деревянной крыши.'},
+ {question:'Что помогало обогревать жилую комнату?',hint:'В избе на ней также готовили пищу.',choices:[['Открытое окно',false,'▦'],['Кувшин',false,'🏺'],['Печь',true,'▰']],explain:'Печь обогревала избу, а ещё в ней готовили еду.'}
+ ]}
+ ];
+ // Geometric teaching diagrams only; the images from the shared gallery are the detailed illustrations.
+ function model(home,stage,scope="puzzle"){
+  let defs='<defs><linearGradient id="hhWood"><stop stop-color="#d9a369"/><stop offset="1" stop-color="#985d31"/></linearGradient><linearGradient id="hhClay"><stop stop-color="#d8bb91"/><stop offset="1" stop-color="#ad875b"/></linearGradient><linearGradient id="hhFelt"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#d9c9ad"/></linearGradient></defs>';
+  let ground='<ellipse cx="160" cy="199" rx="131" ry="15" fill="#b9a486" opacity=".23"/>';
+  let layers=[];
+  if(home==='balaga'){
+   layers=[
+    '<path d="M66 189L91 90H232L260 189Z" fill="url(#hhWood)" stroke="#825b38" stroke-width="3"/>'+Array.from({length:11},(_,i)=>'<path d="M'+(91+i*14)+' 90L'+(68+i*19)+' 189" stroke="#754a2e" stroke-width="2.5" opacity=".7"/>').join('')+'<path d="M129 189V140H174V189" fill="#704b34"/><rect x="202" y="126" width="23" height="23" rx="2" fill="#d0e7f2" stroke="#715338" stroke-width="3"/>',
+    '<path d="M67 189L92 91H230L258 189Z" fill="url(#hhClay)" stroke="#99734b" stroke-width="3"/><path d="M129 189V140H174V189" fill="#725333" stroke="#68472d" stroke-width="2"/><rect x="202" y="126" width="23" height="23" rx="2" fill="#c6dfeb" stroke="#77593d" stroke-width="3"/><path d="M212 128v19m-8-10h18" stroke="#e9f4f4" stroke-width="1.5"/>',
+    '<path d="M84 91H235L250 102H75Z" fill="#886f45" stroke="#68583a" stroke-width="2"/><path d="M84 91H235L247 86L96 85Z" fill="#897c4c"/><path d="M89 88h142" stroke="#a9a16a" stroke-width="3" stroke-linecap="round"/>'
+   ];
+  }else if(home==='chum'){
+   layers=['<path d="M160 35L69 194M160 35L249 194M160 35L112 194M160 35L207 194M160 35V194" fill="none" stroke="#8f663e" stroke-width="5" stroke-linecap="round"/><path d="M146 24L176 39M171 24L150 39" stroke="#ae8457" stroke-width="4" stroke-linecap="round"/>','<path d="M160 41L66 194H254Z" fill="#d3bc94" stroke="#957450" stroke-width="2"/><path d="M160 41L89 194M160 41L227 194M160 41L159 194" fill="none" stroke="#b19570" stroke-width="2"/><path d="M160 117L136 194H185Z" fill="#7b634b"/><path d="M160 117L138 194" stroke="#e2c8a9" stroke-width="4"/>','<path d="M138 185q23-7 46 0v9q-23 4-46 0z" fill="#f3e5c6" stroke="#a78b6e" stroke-width="1.4"/><text x="161" y="211" text-anchor="middle" fill="#7b6457" font-size="10">уют внутри</text>'];
+  }else if(home==='yurt'){
+   layers=['<path d="M65 192V104q95-37 190 0v88" fill="#f5e9d3" stroke="#a87e54" stroke-width="2.3"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(65+i*20)+' 104L'+Math.min(255,104+i*20)+' 192M'+Math.min(255,104+i*20)+' 104L'+(65+i*20)+' 192" stroke="#b38556" stroke-width="2.2"/>').join('')+'<path d="M64 104Q160 -6 255 104M105 102Q160 20 215 102M135 100Q160 30 185 100" fill="none" stroke="#a77c51" stroke-width="4" stroke-linecap="round"/><ellipse cx="160" cy="25" rx="17" ry="5" fill="#b99467" stroke="#987144"/>',
+    '<path d="M61 108Q65 67 142 30Q160 24 177 30Q252 66 259 108V190Q160 207 61 190Z" fill="url(#hhFelt)" stroke="#b5a080" stroke-width="2"/><path d="M61 106Q162 129 259 106" stroke="#c8b79c" stroke-width="2" fill="none"/><rect x="137" y="126" width="46" height="67" rx="3" fill="#856549" stroke="#997553" stroke-width="4"/><path d="M159 130v58" stroke="#b38e61" stroke-width="2"/>',
+    '<path d="M62 112Q160 133 258 112M62 141Q160 161 258 141M62 177Q160 194 258 177" fill="none" stroke="#a44a4d" stroke-width="5"/><path d="M68 113Q160 133 252 113M68 178Q160 194 252 178" stroke="#e1bd80" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/><rect x="138" y="129" width="44" height="62" rx="2" fill="#ad8154" stroke="#794c39" stroke-width="3"/><path d="M157 135v50" stroke="#e4bf82" stroke-width="2"/>'
+   ];
+  }else{
+   layers=['<rect x="63" y="92" width="191" height="103" rx="3" fill="url(#hhWood)" stroke="#8c623d" stroke-width="2"/>'+Array.from({length:9},(_,i)=>'<path d="M57 '+(94+i*11)+'H261" stroke="#805737" stroke-width="4.3" stroke-linecap="round"/>').join('')+'<rect x="87" y="130" width="34" height="33" fill="#bdbfbe" stroke="#876240" stroke-width="3"/><path d="M104 131v30m-16-15h31" stroke="#f8ead3" stroke-width="3"/><rect x="147" y="150" width="40" height="45" fill="#805737" stroke="#765339" stroke-width="2"/><rect x="206" y="130" width="25" height="29" fill="#bfd9e7" stroke="#88603d" stroke-width="3"/>',
+   '<path d="M49 103L159 34L267 103Z" fill="#a96c42" stroke="#754b31" stroke-width="4" stroke-linejoin="round"/><path d="M75 100L158 48L244 100" fill="none" stroke="#dab686" stroke-width="3"/><path d="M76 100l81-50m-49 50 50-30m30 30-29-20m60 20-60-42" stroke="#89532e" stroke-width="1.5" opacity=".8"/>',
+   '<rect x="212" y="48" width="18" height="39" rx="2" fill="#e1c4a4" stroke="#a28164" stroke-width="2"/><path d="M209 48h24" stroke="#8d7159" stroke-width="3"/><rect x="206" y="131" width="24" height="27" fill="#f5d477" stroke="#8b6445" stroke-width="2"/><path d="M218 132v25m-11-11h22" stroke="#eae6c8" stroke-width="2.6"/>'];
+  }
+  return ('<svg class="housesModelGraphic" viewBox="0 0 320 220" role="img" aria-label="'+E(stage===3?'Готовый учебный макет':'Учебный макет: деталей '+stage+' из 3')+'">'+defs+ground+(stage?layers.slice(0,stage).join(''):'<path d="M70 190h180" fill="none" stroke="#b29e8d" stroke-width="2" stroke-dasharray="5 6"/><path d="M155 97h10m-5-5v10" stroke="#b29e8d" stroke-width="2"/><text x="160" y="125" text-anchor="middle" font-size="13" fill="#8d7564">Место для макета</text>')+'</svg>').replace(/hh(Wood|Clay|Felt)/g,'hh-'+scope+'-$1');
+ }
+ // All state is local to this room instance. A new open never keeps obsolete DOM event listeners.
+ const state=Object.fromEntries(homes.map(h=>[h.id,{stage:0,feedback:'',bad:false,awarded:false}]));
+ let selected=0;
+ const stampKey='cloudCastle.cultureLab.souvenirs.v1',yardKey='cloudCastle.cultureLab.yardHouse.v1';
+ function built(id){
+  if(!homes.some(x=>x.id===id))return false;
+  try{const o=JSON.parse(localStorage.getItem(stampKey)||'{}');return !!(o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.hasOwnProperty.call(o,'house-'+id)&&typeof o['house-'+id]==='string'&&o['house-'+id].length);}catch{return false;}
+ }
+ function placed(){try{const id=JSON.parse(localStorage.getItem(yardKey)||'null');return typeof id==='string'&&built(id)?id:null;}catch{return null;}}
+ function setPlaced(id){if(id!==null&&!built(id))return false;try{if(id===null)localStorage.removeItem(yardKey);else localStorage.setItem(yardKey,JSON.stringify(id));return true;}catch{return false;}}
+ function yardPreview(h){
+  const active=placed(),image=ctx.assets&&ctx.assets['yard_'+h.id],allowed=built(h.id);
+  if(!allowed)return '';
+  return '<div class="housesYard"><strong>Домик в твоём дворе</strong><div class="housesYardPreview">'+(image?'<img src="'+E(image)+'" alt="Маленький домик вдали во дворе">':model(h.id,3,'yard'))+'</div><p class="housesNote">'+(active===h.id?'Этот домик уже выбран для двора.':'Поставь домик вдалеке от качелей и горки.')+'</p><div class="controls"><button type="button" class="primary" data-home-place'+(active===h.id?' disabled':'')+'>'+(active===h.id?'✓ Домик во дворе':'Поставить во дворе')+'</button>'+(active?'<button type="button" class="secondary" data-home-remove>Убрать домик</button>':'')+'</div><p class="housesNote">В замке отобразится только один выбранный домик. В отдельном файле выбор сохранится в этом браузере, но потребуется открыть игру на том же сайте.</p></div>';
+ }
+ const view=document.createElement('section');
+ view.className='housesRoom';
+ ctx.root.replaceChildren(view);
+ const style='<style>.housesRoom .housesLayout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:start}.housesRoom .housesGallery,.housesRoom .housesPuzzle{min-width:0}.housesRoom .housesGallery{padding:13px;background:#fffaf7}.housesRoom .housesPhoto{display:block;width:100%;aspect-ratio:1.55;object-fit:contain;padding:7px;background:linear-gradient(145deg,#fff1d7,#e9e4f7);border-radius:20px;box-shadow:0 6px 14px #49304618}.housesRoom .housesPhotoFallback{display:grid;place-items:center;min-height:180px;background:linear-gradient(145deg,#e1edf0,#ffe9c9);border-radius:20px;color:#8b7062}.housesRoom .housesPhotoFallback svg{width:80%;max-height:210px}.housesRoom .housesTag{display:inline-block;background:#fff2db;color:#815b42;border:1px solid #e6d4b8;border-radius:99px;padding:5px 10px;font:600 12px system-ui;margin:0 0 6px}.housesRoom .housesProgress{display:flex;align-items:center;gap:7px;margin:6px 0;flex-wrap:wrap;font:600 12px system-ui;color:#95718b}.housesRoom .housesProgress b{height:9px;min-width:30px;flex:1;background:#ece4dc;border-radius:8px}.housesRoom .housesProgress b.done{background:linear-gradient(90deg,#d9af66,#ecbe88)}.housesRoom .housesModel{background:radial-gradient(ellipse at 40% 40%,#fffdf5,#f1e4ce);border:1px solid #e5d7c3;border-radius:20px;min-height:140px;display:grid;place-items:center;margin-bottom:10px}.housesRoom .housesModelGraphic{display:block;width:100%;max-height:200px}.housesRoom .housesChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.housesRoom .housesChoice{min-height:70px;padding:8px 6px;font-size:13px;font-weight:600;line-height:1.22;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}.housesRoom .housesChoice span{display:block;font:600 25px/1.1 system-ui}.housesRoom .housesQuestion{font-size:clamp(17px,2.4vw,22px);margin:7px 0}.housesRoom .housesHint{font:13px/1.45 system-ui;color:#78625d;margin:0 0 10px}.housesRoom .housesDone{background:linear-gradient(130deg,#fff1ce,#f3e6f4);text-align:center;padding:11px;border:1px solid #e7cda5;border-radius:18px;margin:12px 0}.housesRoom .housesDone strong{font-size:18px;color:#936b35}.housesRoom .housesFeedback{min-height:42px;padding:8px;line-height:1.3}.housesRoom .housesFeedback.bad{color:#995e53}.housesRoom .housesSources{margin:12px 0;font:12px/1.45 system-ui;color:#896d63}.housesRoom .housesSources a{color:#805b39;overflow-wrap:anywhere}.housesRoom .housesNote{font:12px/1.5 system-ui;color:#896d63;margin:12px 0}.housesRoom .housesTitle{margin:0 0 5px}.housesRoom .housesTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 14px}.housesRoom .housesTabs button{min-height:45px;padding:6px;font-size:14px;white-space:normal}.housesRoom .housesTabs button.active{background:#fce5cc;border-color:#c49b65}.housesRoom .housesTitleSmall{font:500 13px system-ui;color:#795e58;margin:5px 0 9px}@media(max-width:660px){.housesRoom .housesLayout{grid-template-columns:1fr}.housesRoom .housesTabs{grid-template-columns:repeat(2,minmax(0,1fr))}.housesRoom .housesPhoto{max-height:260px;object-fit:cover}.housesRoom .housesModelGraphic{max-height:165px}.housesRoom .housesChoices{grid-template-columns:1fr}.housesRoom .housesChoice{min-height:49px;flex-direction:row;justify-content:flex-start;padding:8px 12px;text-align:left;gap:12px}.housesRoom .housesChoice span{width:35px;text-align:center;flex:0 0 35px}.housesRoom .housesFeedback{min-height:30px}}@media(prefers-reduced-motion:reduce){.housesRoom *{transition:none!important;animation:none!important}}.housesRoom .housesYard{border:1px solid #e7d5b9;border-radius:20px;padding:12px;margin:12px 0;background:#fff9ee}.housesRoom .housesYardPreview{margin-top:8px;display:grid;place-items:center;height:120px;background:linear-gradient(#c9e6f4 0 42%,#c7e4a5 43% 100%);border-radius:16px;overflow:hidden}.housesRoom .housesYardPreview img{width:45%;height:100%;object-fit:contain;object-position:center bottom}.housesRoom .housesYardPreview svg{width:60%;height:100%}.housesRoom .housesYard button:disabled{opacity:.55}</style>';
+ function render(){
+  const h=homes[selected],s=state[h.id],step=h.steps[s.stage];
+  const photo=ctx.assets&&ctx.assets[h.image];
+  view.innerHTML=style+'<div class="roomLead"><h2 class="housesTitle">Домики народов</h2><p>Выбери домик и собери маленький музейный макет.</p></div><div class="roomTabs housesTabs" aria-label="Выбрать жилище">'+homes.map((x,i)=>'<button type="button" class="roomTab'+(i===selected?' active':'')+'" data-home-index="'+i+'" aria-pressed="'+(i===selected)+'">'+E(x.name)+'</button>').join('')+'</div><div class="housesLayout"><div class="roomScene housesGallery"><div class="housesTag">'+E(h.climate)+'</div><h2 class="housesTitle">'+E(h.name)+'</h2><p class="housesTitleSmall">'+E(h.people)+'</p>'+(photo?'<img class="housesPhoto" src="'+E(photo)+'" alt="Художественная иллюстрация: '+E(h.name)+'">':'<div class="housesPhotoFallback">'+model(h.id,3,'photo')+'</div>')+'<p class="roomFact">'+E(h.lead)+'</p><p class="housesNote"><strong>Интересный факт:</strong> '+E(h.fact)+'</p></div><div class="roomPanel housesPuzzle"><h3 class="housesTitle">Собери учебный макет</h3><div class="housesProgress"><span>'+s.stage+' из 3</span>'+[0,1,2].map(i=>'<b class="'+(i<s.stage?'done':'')+'"></b>').join('')+'</div><div class="housesModel">'+model(h.id,s.stage)+'</div>'+
+  (step?'<h3 class="housesQuestion">'+E(step.question)+'</h3><p class="housesHint">'+E(step.hint)+'</p><div class="roomGrid housesChoices">'+step.choices.map((x,i)=>'<button type="button" class="roomButton housesChoice" data-home-choice="'+i+'"><span aria-hidden="true">'+E(x[2])+'</span>'+E(x[0])+'</button>').join('')+'</div>':'<div class="housesDone"><strong>✦ Макет готов!</strong><p>Ты узнала, из чего состоит '+E(h.name.toLowerCase())+'. Памятный знак сохранён в альбоме.</p></div><div class="controls"><button type="button" class="secondary" data-home-reset>Собрать ещё раз</button><button type="button" class="primary" data-home-next>Следующий домик →</button></div>')+
+  yardPreview(h)+'<p class="roomFeedback housesFeedback'+(s.bad?' bad':'')+'" aria-live="polite">'+E(s.feedback)+'</p></div></div><p class="housesNote">Это традиционные жилища, а их макеты — упрощённые учебные модели. Сегодня люди этих народов живут в самых разных домах.</p><details class="housesSources"><summary>Источники для родителей</summary><ul>'+h.sources.map(x=>'<li><a href="'+E(x[1])+'" target="_blank" rel="noopener noreferrer">'+E(x[0])+'</a></li>').join('')+'</ul></details>';
+  // Image fallback if the provided asset is corrupt or unavailable.
+  let im=view.querySelector('.housesPhoto');
+  if(im)im.addEventListener('error',()=>{let fallback=document.createElement('div');fallback.className='housesPhotoFallback';fallback.innerHTML=model(h.id,3,'photo');im.replaceWith(fallback)},{once:true});
+ }
+ function sound(kind){if(typeof ctx.beep==='function')try{ctx.beep(kind)}catch{}}
+ view.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b||!view.contains(b))return;
+  if(b.hasAttribute('data-home-index')){selected=Number(b.dataset.homeIndex);render();return;}
+  if(b.hasAttribute('data-home-next')){selected=(selected+1)%homes.length;render();return;}
+  const h=homes[selected], s=state[h.id];
+  if(b.hasAttribute('data-home-place')){if(!built(h.id))return;const ok=setPlaced(h.id);s.feedback=ok?'Домик выбран для двора.':'Не удалось сохранить выбор. Попробуй ещё раз.';s.bad=!ok;if(ok)sound('tap');render();return;}
+  if(b.hasAttribute('data-home-remove')){const ok=setPlaced(null);s.feedback=ok?'Домик убран со двора.':'Не удалось сохранить выбор. Попробуй ещё раз.';s.bad=!ok;render();return;}
+  if(b.hasAttribute('data-home-reset')){s.stage=0;s.feedback='';s.bad=false;render();return;}
+  if(!b.hasAttribute('data-home-choice')||s.stage>=3)return;
+  const step=h.steps[s.stage], choice=step.choices[Number(b.dataset.homeChoice)];
+  if(!choice)return;
+  if(!choice[1]){
+   s.feedback='Попробуй ещё! '+step.hint;s.bad=true;
+   // Update only the feedback node to keep the child's focus on the same option.
+   const feedback=view.querySelector('.housesFeedback');
+   feedback.classList.add('bad');feedback.textContent=s.feedback;
+   return;
+  }
+  s.stage++;s.bad=false;s.feedback=step.explain;sound(s.stage===3?'win':'tap');
+  if(s.stage===3&&!s.awarded){s.awarded=true;if(typeof ctx.award==='function')ctx.award('house-'+h.id,'Домик: '+h.name);}
+  render();
+ });
+ render();
+};
+})();
+
+(function(){
+'use strict';
+window.Rooms=window.Rooms||{};
+window.Rooms.crafts=function(ctx){
+  const root=ctx.root, esc=ctx.escape||function(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])};
+  const STORE='cloudCastle.culturalCrafts.gallery.v1', DRAFT='cloudCastle.culturalCrafts.draft.v1';
+  const swatches=[['Рубиновый','#ad4863'],['Розовый','#efa2b6'],['Персиковый','#e4aa80'],['Золотистый','#e1bf74'],['Мятный','#82c4aa'],['Бирюзовый','#397f8a'],['Небесный','#7caad3'],['Сапфировый','#425a9d'],['Лиловый','#9976c2'],['Молочный','#f0eadc'],['Серебристый','#adb9c6'],['Графитовый','#505367']];
+  const T={
+    silver:{name:'Серебряное украшение',people:'Саха (якуты)',title:'Собери симметричный узор',verb:'Украшаем',steps:'Выбери оттенок, затем коснись бусин или подвесок. Парные детали изменятся вместе.',fact:'Мастера народа саха создавали серебряные гривны, серьги, браслеты и подвески с чеканным орнаментом. В музейных украшениях часто важен сам блеск серебра. Цветные бусины здесь — твой современный авторский замысел.',source:'https://yakutmuseum.ru/news/vystavka-uran-o-uordut-ojuuta-yakutskie-ukrasheniya-xvi-xxi-vv/',sourceName:'Якутский музей им. Ем. Ярославского',parts:['Большая бусина','Маленькие бусины','Верхние вставки','Боковые вставки','Нижние подвески','Лента'],defaults:['#82c4aa','#e4aa80','#7caad3','#9976c2','#adb9c6','#c08fb7']},
+    mosaic:{name:'Кожаная мозаика',people:'Татарский народ',title:'Собери цветочное панно',verb:'Сшиваем',steps:'Выбери цвет и нажми на деталь мозаики. Другие детали той же формы окрасятся симметрично. Представь, будто сшиваешь кусочки кожи.',fact:'В татарской кожаной мозаике разноцветные кусочки кожи соединяют особым швом. Так украшали ичиги — мягкие сапожки, а также подушки и панно. Эта цветочная композиция придумана для игры, не копия традиционного образца.',source:'https://tatarica.org/ru/razdely/narody/tatary/narodnoe-iskusstvo/mozaika-kozhanaya',sourceName:'Татарская энциклопедия TATARICA (Институт Татарской энциклопедии и регионоведения)',parts:['Основа','Большие лепестки','Малые лепестки','Серединка','Листья','Краевые вставки'],defaults:['#425a9d','#e4aa80','#ad4863','#e1bf74','#82c4aa','#f0eadc']},
+    felt:{name:'Войлочный ковёр',people:'Кыргызский народ',title:'Сложи мягкий орнамент',verb:'Складываем',steps:'Выбери цвет и коснись части ковра. Симметричные участки окрасятся вместе. Можно подобрать контрастные цвета войлока.',fact:'В Кыргызстане из войлока делают традиционные ковры шырдак и ала-кийиз. Узорные ковры согревали жилища и украшали их. Здесь — собственная игровая геометрическая композиция по мотивам ремесла, без копирования обрядовых узоров.',source:'https://ich.unesco.org/en/RL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693',sourceName:'ЮНЕСКО — традиционные кыргызские войлочные ковры',parts:['Основное поле','Рамка','Угловые вставки','Большие завитки','Малые завитки','Центральный ромб'],defaults:['#ad4863','#e1bf74','#425a9d','#f0eadc','#82c4aa','#397f8a']}
+  };
+  const keys=Object.keys(T);
+  const isC=x=>typeof x==='string'&&/^#[a-fA-F0-9]{6}$/.test(x);
+  const safeColors=(id,a)=>T[id].defaults.map((c,i)=>Array.isArray(a)&&isC(a[i])?a[i]:c);
+  function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+  let raw=read(STORE), gallery=Array.isArray(raw)?raw.filter(v=>v&&keys.includes(v.id)&&Array.isArray(v.colors)&&v.colors.length===6&&v.colors.every(isC)).slice(0,12):[];
+  let d=read(DRAFT)||{}, data={}, undo={}; keys.forEach(id=>{data[id]=safeColors(id,d[id]);undo[id]=[]});
+  let id='silver', ink=swatches[4][1], activePart=0, message='', mode='editor';
+  function persist(){write(DRAFT,data)}
+  const defs='<defs><linearGradient id="cr-metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fbff"/><stop offset=".32" stop-color="#9aa9b9"/><stop offset=".5" stop-color="#ebf0f3"/><stop offset=".77" stop-color="#718396"/><stop offset="1" stop-color="#dfe8ef"/></linearGradient><radialGradient id="cr-shine" cx=".28" cy=".18" r=".8"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".28" stop-color="#fff" stop-opacity=".15"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1b2840" stop-opacity=".28"/></radialGradient><pattern id="cr-fiber" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1l2 1m1 3l2 1" stroke="#fff" opacity=".19" stroke-width=".7" stroke-linecap="round"/></pattern></defs>';
+  function artwork(kind,c,editable=true){
+    const attr=i=>editable?' data-cr-part="'+i+'" role="button" tabindex="0" aria-label="'+esc(T[kind].parts[i])+'"':'';
+    const group=(i,body)=>'<g'+attr(i)+'>'+body+'</g>';
+    const ellipse=(x,y,rx,ry,fill,stroke='#4a5269',sw=1.6)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+    const path=(p,fill,stroke='#5f5364',w=1.5,add='')=>'<path d="'+p+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" '+add+'/>';
+    const gem=(x,y,r,k)=>ellipse(x,y,r,r,c[k],'#536175',1.6)+ellipse(x,y,r,r,'url(#cr-shine)','none',0);
+    const metal='url(#cr-metal)';
+    const floret=(x,y,r)=>'<g transform="translate('+x+' '+y+')">'+Array.from({length:8},(_,j)=>'<path d="M0 0 Q-'+r*.44+' -'+r*.65+' 0 -'+r+' Q'+r*.44+' -'+r*.65+' 0 0" transform="rotate('+j*45+')" fill="none" stroke="#74869a" stroke-width="1.1"/>').join('')+'<circle r="2.8" fill="#eaf3fa" stroke="#7990a1"/></g>';
+    let body='';
+    if(kind==='silver'){
+      body='<rect width="480" height="380" rx="22" fill="#36294c"/><ellipse cx="240" cy="199" rx="191" ry="176" fill="#624974" opacity=".45"/><path d="M115 30Q75 124 146 182Q186 215 240 233Q294 215 334 182Q405 124 365 30" fill="none" stroke="#221c31" stroke-width="32" opacity=".4"/>'+
+      group(5,path('M115 30Q75 124 146 182Q186 215 240 233Q294 215 334 182Q405 124 365 30','none',c[5],19,'stroke-linecap="round"')+path('M115 30Q75 124 146 182Q186 215 240 233Q294 215 334 182Q405 124 365 30','none','#f8e6e9',2,'stroke-dasharray="3 7" opacity=".75"'))+
+      path('M115 30Q75 124 146 182Q186 215 240 233Q294 215 334 182Q405 124 365 30','none',metal,5,'stroke-linecap="round"');
+      for(const x of [115,365])body+=ellipse(x,38,10,14,metal);
+      let b='';for(const [x,y] of [[103,83],[110,119],[130,153],[350,153],[370,119],[377,83]])b+=ellipse(x,y,15,17,metal)+gem(x,y,9,1);
+      body+=group(1,b);
+      b='';for(const x of [153,327])b+=path('M'+x+' 166l20 16-20 21-20-21Z',metal)+gem(x,183,10,2);
+      body+=group(2,b);
+      b='';for(const x of [195,285])b+=ellipse(x,216,22,25,metal)+floret(x,216,19)+gem(x,216,10,3);body+=group(3,b);
+      body+=ellipse(240,249,51,54,metal,'#45546b',2.4)+ellipse(240,249,44,47,'none','#687c90',2.2)+floret(240,249,41)+group(0,gem(240,249,26,0));
+      b='';for(const [x,h] of [[198,35],[219,53],[240,61],[261,53],[282,35]]){const start=303-Math.abs(x-240)*.14; b+=path('M'+x+' '+start+'v'+(h-10),'none',metal,3)+path('M'+x+' '+(start+h-20)+'q-19 20 0 28q19-8 0-28',c[4],'#d2dce4',2)+ellipse(x,start+h-1,4,5,metal,'none');}
+      body+=group(4,b);
+      body+='<g opacity=".7" fill="#fff2cd"><path d="M67 70l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><path d="M403 210l3 7 8 3-8 3-3 7-3-7-8-3 8-3Z"/><circle cx="72" cy="281" r="2.5"/><circle cx="406" cy="132" r="2.5"/></g>';
+    }else if(kind==='mosaic'){
+      body='<rect x="15" y="12" width="450" height="356" rx="28" fill="#332c41"/>'+group(0,'<rect x="25" y="22" width="430" height="336" rx="23" fill="'+c[0]+'" stroke="#f1dfab" stroke-width="4"/>')+
+      '<rect x="35" y="32" width="410" height="316" rx="18" fill="none" stroke="#f4e3bf" opacity=".85" stroke-width="1.8" stroke-dasharray="3 5"/>';
+      let b='';for(let j=0;j<4;j++){const a=j*Math.PI/2, x=240+Math.cos(a)*110,y=190+Math.sin(a)*110;b+='<path d="M0 0 Q-44 -52 0 -115 Q44 -52 0 0Z" transform="translate(240 190) rotate('+90*j+')" fill="'+c[1]+'" stroke="#302a37" stroke-width="3"/><path d="M0 9Q-36 -50 0 -101Q36 -50 0 9" transform="translate(240 190) rotate('+90*j+')" fill="none" stroke="#fff1d2" stroke-width="1.6" stroke-dasharray="3 5"/>'}
+      body+=group(1,b);
+      b='';for(let j=0;j<4;j++)b+='<path d="M0 0 Q-33 -42 0 -88 Q33 -42 0 0Z" transform="translate(240 190) rotate('+(45+90*j)+')" fill="'+c[2]+'" stroke="#302a37" stroke-width="3"/>';
+      body+=group(2,b);
+      b='';for(const x of [56,424])for(const y of [62,318]) b+='<g transform="translate('+x+' '+y+') rotate('+(x<240?(y<190?0:90):(y<190?-90:180))+')"><path d="M0 0Q52 -3 65 50Q10 51 0 0Z" fill="'+c[4]+'" stroke="#302a37" stroke-width="2.5"/><path d="M9 10L45 40" stroke="#f8e7c2" stroke-width="1.8" stroke-dasharray="3 4"/></g>';
+      body+=group(4,b);
+      b='';for(const [x,y] of [[128,55],[352,55],[128,325],[352,325],[57,190],[423,190]]) b+=path('M'+x+' '+(y-14)+'l18 14-18 14-18-14Z',c[5],'#33283c',2.5);
+      body+=group(5,b)+group(3,ellipse(240,190,39,39,c[3],'#302a37',3)+ellipse(240,190,30,30,'none','#fff1d2',1.7)+ellipse(240,190,14,14,c[5],'#302a37',2));
+      body+='<rect x="25" y="22" width="430" height="336" rx="22" fill="url(#cr-fiber)" pointer-events="none"/>';
+    }else{
+      body='<rect x="10" y="10" width="460" height="360" rx="17" fill="#403044"/>'+group(1,'<rect x="21" y="21" width="438" height="338" rx="13" fill="'+c[1]+'" stroke="#f3e5c4" stroke-width="3"/>')+group(0,'<rect x="58" y="58" width="364" height="264" rx="8" fill="'+c[0]+'" stroke="#372f40" stroke-width="3"/>');
+      let b='';for(const [x,y] of [[40,40],[440,40],[40,340],[440,340]])b+=path('M'+x+' '+(y-13)+'l14 13-14 13-14-13Z',c[2],'#372f40',1.8);
+      for(let x=80;x<440;x+=40)for(const y of [39,341]) b+=path('M'+x+' '+(y-9)+'l10 9-10 9-10-9Z',c[2],'#372f40',1);body+=group(2,b);
+      const curl='M0 0Q-50 9 -67 -34Q-77 -68 -44 -81Q-14 -94 3 -68Q12 -47 -7 -36Q-24 -27 -36 -44Q-43 -59 -30 -63Q-38 -42 -20 -45Q-10 -52 -20 -65Q-41 -79 -51 -60Q-64 -34 -35 -23Q-18 -14 0 0Z';
+      b='';for(const x of [-1,1])for(const y of [-1,1]) b+='<g transform="translate(240 190) scale('+x+' '+y+')"><path d="'+curl+'" fill="'+c[3]+'" stroke="#3b303e" stroke-width="2"/></g>';
+      body+=group(3,b);
+      b='';for(const [x,y] of [[122,115],[358,115],[122,265],[358,265]])b+='<g transform="translate('+x+' '+y+') scale(.56)"><path d="M0 -47Q50 -23 44 14Q32 51 0 31Q-32 51 -44 14Q-50-23 0-47Z" fill="'+c[4]+'" stroke="#372f40" stroke-width="3"/><path d="M0 -31V29M-26 7Q0-8 26 7" fill="none" stroke="#f8ecd0" stroke-width="2"/></g>';
+      body+=group(4,b);
+      body+=group(5,path('M240 157L279 190 240 223 201 190Z',c[5],'#372f40',3)+path('M240 172L260 190 240 208 220 190Z',c[2],'#f4e6d5',2));
+      body+='<rect x="21" y="21" width="438" height="338" rx="12" fill="url(#cr-fiber)" pointer-events="none"/><rect x="28" y="28" width="424" height="324" rx="9" fill="none" stroke="#fbf4e7" stroke-width="1.6" stroke-dasharray="3 4" pointer-events="none"/>';
+    }
+    return '<svg class="cr-svg" xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" aria-label="'+esc(T[kind].name)+'">'+defs+body+'</svg>';
+  }
+  function change(part){
+    if(!Number.isInteger(part)||part<0||part>=6)return;
+    activePart=part;if(data[id][part]===ink){render();return}
+    undo[id].push(data[id].slice());if(undo[id].length>40)undo[id].shift();
+    data[id][part]=ink;persist();message='Готово! '+T[id].parts[part]+' — новый оттенок.';ctx.beep?.('tap');render();
+  }
+  function save(){
+    const colors=data[id].slice(), exists=gallery.find(g=>g.id===id&&g.colors.join()===colors.join());
+    if(!exists){gallery.unshift({id,colors,date:new Date().toISOString()});gallery=gallery.slice(0,12)}
+    const ok=write(STORE,gallery);message=exists?'Такой сувенир уже в галерее!':ok?'Сувенир сохранён в «Моих работах»!':'Работа в галерее до закрытия страницы. Сохранить в браузере не получилось — скачай картинку.';
+    ctx.award?.('craft-'+id,T[id].name);ctx.beep?.('win');render();
+  }
+  function exportFile(kind,c,png){
+    const svg=artwork(kind,c,false).replace('class="cr-svg" ','');
+    function send(blob,ext){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Мой-сувенир-'+kind+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+    const b=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+    if(!png){send(b,'svg');return}
+    const u=URL.createObjectURL(b),img=new Image();img.onload=()=>{try{const can=document.createElement('canvas');can.width=960;can.height=760;const pen=can.getContext('2d');pen.drawImage(img,0,0,960,760);can.toBlob(p=>p?send(p,'png'):send(b,'svg'),'image/png')}catch{send(b,'svg')}finally{URL.revokeObjectURL(u)}};img.onerror=()=>{URL.revokeObjectURL(u);send(b,'svg')};img.src=u;
+  }
+  function render(){
+    const t=T[id], back=ctx.assets?.crafts_room;
+    root.innerHTML=`<style>
+.cr-wrap{max-width:1120px;margin:auto}.cr-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cr-tabs button{font-weight:700;min-height:44px}.cr-tabs [aria-pressed=true]{background:#e8c9ec;color:#694662;border-color:#ad86bc}.cr-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.cr-visual{position:relative;padding:14px;border:1px solid #e8c6ba;border-radius:22px;background:#fff3dd;min-width:0;box-shadow:0 6px 15px #86565d25;overflow:hidden}.cr-visual::before{content:'';position:absolute;inset:0;background:var(--craft-bg,linear-gradient(120deg,#f9e4dc,#e3d3f0)) center/cover;opacity:.34;pointer-events:none}.cr-visual h3,.cr-visual .cr-art,.cr-visual p{position:relative}.cr-visual h3{margin:0 0 10px;color:#77496b}.cr-svg{width:100%;height:auto;max-height:430px;display:block;filter:drop-shadow(0 5px 7px #49304635)}.cr-art{padding:7px;background:#fff9e8;border:1px solid #e2c6a9;border-radius:18px}.cr-svg [data-cr-part]{cursor:pointer;touch-action:manipulation}.cr-svg [data-cr-part]:hover{filter:brightness(1.13)}.cr-tools{min-width:0;background:#fff9f5;padding:14px;border-radius:20px;border:1px solid #e8c6ce}.cr-colors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:9px 0}.cr-color{border:3px solid #fff;background:var(--ink);height:44px;border-radius:13px;box-shadow:0 0 0 1px #e2baae;touch-action:manipulation;cursor:pointer}.cr-color[aria-pressed=true]{box-shadow:0 0 0 3px #ab659a}.cr-custom{display:flex;align-items:center;gap:10px;font:600 14px system-ui;color:#764a70}.cr-custom input{width:48px;height:40px;padding:2px;border-radius:11px;border:1px solid #d5b6d2;background:white}.cr-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}.cr-part{font:600 13px system-ui;color:#6b4769;padding:9px 6px;min-height:46px;background:#fff2e4;border:1px solid #e8caaf;border-radius:12px;display:flex;align-items:center;gap:6px;text-align:left;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer}.cr-part i{width:13px;height:13px;flex:none;border-radius:4px;background:var(--pc);border:1px solid #b19d9d}.cr-part[aria-current=true]{border:2px solid #a87aa9}.cr-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.cr-actions button{min-height:45px;padding:9px 12px}.cr-note{font:14px/1.5 system-ui;color:#775972;margin:10px 0}.cr-source{font:12px/1.5 system-ui;color:#967786;margin:12px 0}.cr-source a{color:#7d4b8c;overflow-wrap:anywhere}.cr-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cr-saved{padding:10px;background:#fff7ed;border:1px solid #e8c5b9;border-radius:18px;min-width:0}.cr-saved h3{font-size:16px;margin:8px 0}.cr-saved button{min-height:44px;margin:4px 3px 4px 0}.cr-gallery .cr-svg{max-height:230px}.cr-tip{color:#8e6482;font:600 13px/1.4 system-ui;margin:9px 0}
+@media(max-width:720px){.cr-main{grid-template-columns:1fr}.cr-visual{padding:10px}.cr-svg{max-height:340px}.cr-colors{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cr-color{height:40px}.cr-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-parts{gap:7px}.cr-tools{padding:12px}}@media(max-width:355px){.cr-colors{grid-template-columns:repeat(4,minmax(0,1fr))}.cr-gallery{grid-template-columns:1fr}.cr-parts{grid-template-columns:1fr}}
+</style><div class="cr-wrap"><div class="roomLead"><h2>Мастерская мастерицы</h2><p>Создай свой сувенир — у творчества нет неправильных цветов!</p></div><div class="cr-tabs roomTabs" role="group" aria-label="Ремёсла">${keys.map(k=>'<button type="button" class="roomTab" data-cr-mode="'+k+'" aria-pressed="'+(mode==='editor'&&id===k)+'">'+esc(T[k].name)+'</button>').join('')}<button type="button" class="roomTab" data-cr-mode="gallery" aria-pressed="${mode==='gallery'}">Мои работы (${gallery.length})</button></div>${mode==='gallery'?'<div class="roomPanel"><h3>Мои сувениры</h3>'+(gallery.length?'<div class="cr-gallery">'+gallery.map((g,i)=>'<div class="cr-saved"><div class="cr-art">'+artwork(g.id,g.colors,false)+'</div><h3>'+esc(T[g.id].name)+'</h3><button class="secondary" data-cr-open="'+i+'">Доработать</button><button class="secondary" data-cr-download="'+i+'">PNG ↑</button><button class="secondary" data-cr-delete="'+i+'">Удалить</button></div>').join('')+'</div>':'<p class="cr-note">Здесь появятся твои работы. Выбери ремесло, раскрась и сохрани сувенир.</p>')+'</div>':'<div class="cr-main"><div class="cr-visual roomScene" '+(back?'style="--craft-bg:url('+esc(back)+')"':'')+'><h3>'+esc(t.people)+' · '+esc(t.title)+'</h3><div class="cr-art">'+artwork(id,data[id],true)+'</div><p class="cr-tip">'+esc(t.steps)+'</p><p class="roomFact cr-note"><b>О ремесле:</b> '+esc(t.fact)+'</p><p class="cr-source"><a target="_blank" rel="noopener noreferrer" href="'+esc(t.source)+'">Для родителей: '+esc(t.sourceName)+'</a></p></div><div class="cr-tools roomPanel"><h3>Моя палитра</h3><div class="cr-colors" role="group" aria-label="Цвета">'+swatches.map(([name,color])=>'<button type="button" class="cr-color" style="--ink:'+color+'" aria-label="'+esc(name)+'" aria-pressed="'+(ink===color)+'" data-cr-ink="'+color+'"></button>').join('')+'</div><label class="cr-custom">Свой цвет <input type="color" value="'+ink+'" data-cr-custom aria-label="Выбрать свой оттенок"></label><p class="cr-tip">Выбери часть работы:</p><div class="cr-parts">'+t.parts.map((name,i)=>'<button type="button" class="cr-part" data-cr-part="'+i+'" aria-current="'+(activePart===i)+'"><i style="--pc:'+data[id][i]+'"></i>'+esc(name)+'</button>').join('')+'</div><div class="cr-actions"><button type="button" class="secondary" data-cr-action="undo" '+(!undo[id].length?'disabled':'')+'>↶ Отменить</button><button type="button" class="secondary" data-cr-action="reset">Начать снова</button><button class="primary" data-cr-action="save">♡ Сохранить сувенир</button><button class="secondary" data-cr-action="png">↓ PNG</button></div><p class="cr-note roomFeedback" aria-live="polite">'+esc(message||'Коснись детали, чтобы изменить её цвет.')+'</p></div></div>'}</div>`;
+    // A render replaces the entire scoped subtree; assign to root instead of accumulating handlers.
+    root.onclick=function(e){
+      if(mode==='editor'&&!root.querySelector('.cr-wrap'))return;
+      const b=e.target.closest('[data-cr-mode],[data-cr-ink],[data-cr-part],[data-cr-action],[data-cr-open],[data-cr-download],[data-cr-delete]');
+      if(!b||!root.contains(b))return;
+      if(b.dataset.crMode){const k=b.dataset.crMode;if(k==='gallery'){mode='gallery';render()}else if(T[k]){id=k;mode='editor';activePart=0;message='';render()}return}
+      if(b.dataset.crInk&&isC(b.dataset.crInk)){ink=b.dataset.crInk;render();return}
+      if(b.dataset.crPart!==undefined){change(Number(b.dataset.crPart));return}
+      if(b.dataset.crAction==='undo'&&undo[id].length){data[id]=undo[id].pop();message='Последний цвет отменён.';persist();render()}
+      else if(b.dataset.crAction==='reset'){undo[id].push(data[id].slice());data[id]=T[id].defaults.slice();message='Можно придумать новую цветовую гамму.';persist();render()}
+      else if(b.dataset.crAction==='save')save();
+      else if(b.dataset.crAction==='png')exportFile(id,data[id],true);
+      else if(b.dataset.crOpen!==undefined){const g=gallery[Number(b.dataset.crOpen)];if(g){id=g.id;data[id]=g.colors.slice();mode='editor';message='Продолжи свою работу!';persist();render()}}
+      else if(b.dataset.crDownload!==undefined){const g=gallery[Number(b.dataset.crDownload)];if(g)exportFile(g.id,g.colors,true)}
+      else if(b.dataset.crDelete!==undefined){const k=Number(b.dataset.crDelete);if(gallery[k]&&window.confirm('Удалить эту сохранённую работу?')){gallery.splice(k,1);write(STORE,gallery);render()}}
+    };
+    root.onchange=e=>{if(e.target.matches('[data-cr-custom]')&&isC(e.target.value)){ink=e.target.value;render()}};
+    root.onkeydown=e=>{const b=e.target.closest('g[data-cr-part]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();change(Number(b.dataset.crPart))}};
+  }
+  render();
+};
+})();
+
+/* Offline children's cooking play. Educational, not a practical recipe. */
+(function(){
+'use strict';
+window.Rooms=window.Rooms||{};
+window.Rooms.kitchen=function(ctx){
+  const root=ctx.root, a=ctx.assets||{}, esc=ctx.escape||((s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+  const recipes=[
+    {id:'sakha',name:'Куорчэх',native:'Күөрчэх',people:'Саха (якуты)',outfit:'outfit_sakhaWhite',items:[['🥛','Сливки','ingredient_cream'],['🫐','Лесные ягоды','ingredient_berries']],action:'Взбить волшебной ложкой',verb:'Взбиваем',fact:'Күөрчэх — воздушные взбитые сливки. В Якутии их иногда украшают лесными ягодами.',source:'https://nazaccent.ru/school_content/4973/',finished:'Воздушный күөрчэх готов!'},
+    {id:'russian',name:'Блины',native:'',people:'Русские',outfit:'outfit_kokoshnik',items:[['🌾','Мука','ingredient_flour'],['🥛','Молоко','ingredient_milk'],['🥚','Яйцо','ingredient_eggs']],action:'Перемешать волшебной ложкой',verb:'Перемешиваем',fact:'Круглые блины — традиционное угощение на Масленицу. Их подают, например, с маслом, сметаной или вареньем.',source:'https://www.culture.ru/materials/173463/blincy-blinchiki-bliny-kak-kolesa-u-vesny',finished:'Румяные блинчики готовы!'},
+    {id:'tatar',name:'Чак-чак',native:'Чәк-чәк',people:'Татары',outfit:'outfit_tatar',items:[['🌾','Кусочки готового теста','ingredient_friedDough'],['🍯','Медовый сироп','ingredient_honey']],action:'Собрать сладкое угощение',verb:'Собираем',fact:'Чак-чак — маленькие кусочки обжаренного теста, соединённые сладким медовым сиропом. Его часто подают к чаю.',source:'https://www.tatcultresurs.ru/onkn/tekhnologiya-prigotovleniya-tatarskogo-nacionalnogo-muchnogo-blyuda-chak-chak-chk-chk',finished:'Золотистый чак-чак готов!'},
+    {id:'buryat',name:'Буузы',native:'',people:'Буряты',outfit:'outfit_buryat',items:[['🌾','Тесто','ingredient_dough'],['🥣','Готовая начинка','ingredient_meat']],action:'Слепить в волшебной корзинке',verb:'Лепим',fact:'Буузы — изделия из теста с сочной мясной начинкой и отверстием сверху. Их готовят на пару.',source:'https://www.visitburyatia.ru/holidays/item-1636/',finished:'Тёплые буузы готовы!'},
+    {id:'uzbek',name:'Сумаляк',native:'',people:'Узбеки',outfit:'outfit_uzbekIkat',items:[['🌱','Проросшая пшеница','ingredient_wheat'],['🥣','Мучная основа','ingredient_paste']],action:'Помешать сказочной ложкой',verb:'Помешиваем',fact:'Сумаляк — густое сладкое блюдо из проросшей пшеницы, связанное с весенним праздником Навруз.',source:'https://ich.uz/ru/ich-of-uzbekistan/national-list/domain-3/371-navruz',finished:'Ароматный сумаляк готов!'}
+  ];
+  const storageKey='cloudCastle.cultureLab.unlockedFood.v1';
+  const unlocked=new Set();
+  try{const saved=JSON.parse(window.localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved)){for(const id of saved){if(recipes.some(x=>x.id===id))unlocked.add(id)}}}catch(_){}
+  function unlock(id){unlocked.add(id);try{window.localStorage.setItem(storageKey,JSON.stringify([...unlocked]))}catch(_){}}
+  let r=recipes[0], added=new Set(), mix=0, served=false, dishStyle='ivory', tableDish=null;
+  const gifts=[{name:'Мира',icon:'✿'},{name:'Подружка',icon:'♡'},{name:'Все вместе',icon:'✧'}];
+  const plateStyles={ivory:'Сливочная',rose:'Розовая',mint:'Мятная'};
+  const award=(id,title)=>{if(typeof ctx.award==='function')ctx.award(id,title)};
+  const sound=(kind)=>{if(typeof ctx.beep==='function')ctx.beep(kind)};
+  const img=(key,alt,cl='')=>a[key]?'<img class="'+cl+'" src="'+esc(a[key])+'" alt="'+esc(alt)+'" draggable="false">':'';
+  const dishImg=(id,alt,cl='')=>img('dish_'+id,alt,cl)||img('food_'+id,alt,cl);
+  const mount=document.createElement('section');
+  mount.className='cultureKitchen';
+  root.replaceChildren(mount);
+  function reset(next=r){r=next;added=new Set();mix=0;served=false;dishStyle='ivory';}
+  function render(message=''){
+    const ready=mix===3, all=added.size===r.items.length;
+    const steps=['Выбери продукты','Приготовь','Угости друзей'];
+    const step=served?3:ready?2:all?1:0;
+    const readyArt=dishImg(r.id,r.name,'ckFood');
+    const tableRecipe=recipes.find(d=>d.id===tableDish);
+    const bowlArt=img('ingredient_bowl','Миска','ckBowlArt');
+    const stage=ready?'<div class="ckPlate ckPlate-'+dishStyle+'">'+(readyArt||'<span class="ckSymbol">✿</span>')+'<span class="ckSpark" aria-hidden="true">✦</span></div>':'<div class="ckBowl '+(bowlArt?'ckBowlHasArt':'')+'">'+bowlArt+'<div class="ckBowlInside">'+(added.size?Array.from(added).map(i=>'<span class="ckInBowl">'+(img(r.items[i][2],r.items[i][1],'ckBowlProduct')||r.items[i][0])+'</span>').join(''):'<span class="ckEmpty">Положи продукты</span>')+'</div><div class="ckSpoon" aria-hidden="true">✦</div></div>';
+    mount.innerHTML=`
+<style>
+.cultureKitchen{--ckGold:#b8823b;--ckInk:#6c4a60;--ckCream:#fff8e6;--ckRose:#eed6e8;min-width:0}
+.cultureKitchen button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer}
+.ckRecipes{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:3px 1px 9px;margin:0 0 8px;overflow-x:auto}
+.ckRecipe{display:grid;align-content:start;justify-items:center;gap:3px;white-space:normal!important;text-align:center;padding:5px!important;border-radius:16px!important;min-width:0;background:#fff9f0;color:var(--ckInk);border:1px solid #dfc5d2}
+.ckRecipe[aria-pressed=true]{border:2px solid #bd8f53;background:#fff1d2;box-shadow:0 3px 13px #cba87126}
+.ckThumb{width:100%;height:64px;object-fit:contain;border-radius:12px;background:#fff2db}
+.ckRecipe strong{font-size:clamp(12px,1.8vw,15px);line-height:1.2}.ckRecipe small{font-size:10px;font-weight:600;line-height:1.1;opacity:.78}
+.ckLayout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.ckKitchenScene{position:relative;isolation:isolate;height:clamp(330px,49vw,535px);overflow:hidden;border:1px solid #e4c7b1;border-radius:22px;background:linear-gradient(145deg,#fae8d5,#e6cdf4);box-shadow:0 8px 24px #a76d9430}
+.ckBackdrop{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover}
+.ckShade{position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,#7e4f7252,transparent 58%)}
+.ckTitle{position:relative;z-index:5;margin:12px;display:inline-block;background:#fff8efd9;border:1px solid #dcb987;border-radius:14px;padding:8px 11px;line-height:1.2;color:var(--ckInk)}
+.ckTitle small{display:block;font:600 11px system-ui;color:#966f8e}.ckTitle strong{display:block;font:700 19px Georgia}
+.ckCountertop{position:absolute;bottom:0;left:0;right:0;height:25.6%;z-index:2;background:linear-gradient(0deg,#deb78e,#ffecc8);background-size:auto 100%;background-position:center bottom;background-repeat:no-repeat}
+.ckPlate{position:absolute;z-index:3;left:25%;right:25%;bottom:3%;height:28%;display:grid;align-items:center;justify-items:center;border-radius:15%;background:transparent;border:0;box-shadow:none;overflow:visible;animation:ckAppear .38s ease}
+.ckPlate-rose{background:radial-gradient(ellipse at center bottom,#f0c2d1aa 0%,transparent 65%)}.ckPlate-mint{background:radial-gradient(ellipse at center bottom,#c0e8d0aa 0%,transparent 65%)}.ckFood{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #654f3f20);border-radius:0}.ckSymbol{font-size:70px;color:var(--ckGold)}
+.ckSpark{position:absolute;right:9%;top:9%;font-size:35px;color:#ffdf8a;text-shadow:0 0 10px #fff;animation:ckTwinkle 1.8s infinite}
+.ckBowl{position:absolute;z-index:3;width:58%;height:29%;bottom:2%;left:21%;border-radius:8% 8% 45% 45% / 10% 10% 90% 90%;background:linear-gradient(105deg,#d9ba94,#fff0cf 36%,#d1a26d);border:3px solid #c99458;box-shadow:0 10px 20px #8b5a3b50;animation:ckAppear .25s ease}
+.ckBowlInside{height:46%;border-radius:50%;background:#fff9e6;box-shadow:inset 0 1px 8px #946f4d45;border:2px solid #bb925c;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;font-size:clamp(24px,4vw,36px);overflow:hidden}
+
+.ckMira{position:absolute;z-index:1;left:50%;bottom:12%;width:65%;height:81%;object-fit:contain;object-position:center bottom;transform:translateX(-50%);filter:drop-shadow(0 6px 9px #624d4240);pointer-events:none}
+.ckMiraFallback{position:absolute;z-index:1;left:50%;bottom:30%;font-size:120px;transform:translateX(-50%)}
+.ckBowl.ckBowlHasArt{background:none;border:0;box-shadow:none;border-radius:0}
+.ckBowlArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ckBowlHasArt .ckBowlInside{position:absolute;top:2%;left:17%;width:66%;height:46%;border:0;box-shadow:none;background:transparent;overflow:visible}
+.ckBowlProduct{width:45px;height:45px;object-fit:contain;filter:drop-shadow(0 2px 3px #4f393955)}
+.ckBowlHasArt .ckSpoon{display:none}
+.ckIngredientArt{width:72px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px #624d4220)}
+.ckSaved{margin-top:14px;padding:13px;border:1px solid #e6c6d0;border-radius:19px;background:#fff9ed;color:var(--ckInk)}
+.ckSaved h3{margin:0 0 9px;font:700 19px Georgia}
+.ckSaved p{font:500 13px/1.45 system-ui;margin:0}
+.ckSavedGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px}
+.ckSavedDish{display:grid;place-items:center;gap:4px;min-width:0;padding:7px;border-radius:12px;background:#fff3dd;border:1px solid #e6c6d0;font:600 12px system-ui;color:var(--ckInk);text-align:center}
+.ckSavedDish[aria-pressed=true]{border:2px solid #ba8f57;background:#ffeac4}.ckTableDish{position:absolute;z-index:4;right:1%;bottom:4%;width:26%;height:25%;display:grid;place-items:center;animation:ckAppear .3s ease}.ckTableDish img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #60433360)}.ckTableDishLabel{position:absolute;bottom:0;background:#fff2d6e8;color:#805d43;padding:2px 6px;border-radius:8px;font:600 10px system-ui}.ckSavedDish img{width:100%;height:70px;object-fit:contain}
+.ckEmpty{font:500 14px system-ui;color:#c1a68b}
+.ckInBowl{animation:ckAppear .22s ease}
+.ckSpoon{position:absolute;right:4%;top:-23px;transform:rotate(-25deg);background:linear-gradient(90deg,#c59b65,#f4cba3);width:13px;height:70%;border-radius:8px;color:#eed5a6;line-height:1;padding-top:5px;overflow:hidden;opacity:.86}
+.ckSteps{display:flex;justify-content:space-between;gap:6px;margin-bottom:12px}
+.ckStep{flex:1;padding:7px 4px;background:#f6eee7;border-radius:12px;text-align:center;font:600 11px system-ui;color:#99768b;border:1px solid #ead8c7}.ckStep.ckActive{background:#ffefd0;color:#976b2f;border-color:#deb472}.ckStep.ckDone{background:#ebf4dc;color:#557242}
+.ckPanel{padding:14px;border:1px solid #e8cbbf;border-radius:22px;background:#fffcf6;box-shadow:0 6px 20px #ad80901e}
+.ckPanel h3{margin:2px 0 7px;font:700 21px Georgia;color:var(--ckInk)}.ckPanel p{margin:7px 0;font:500 14px/1.45 system-ui;color:#80637a}
+.ckIngredientGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.ckIngredient{min-height:67px;padding:8px!important;border:1px solid #dfc2cf;border-radius:15px!important;background:#fff6e8;color:var(--ckInk);font:600 13px/1.3 system-ui;display:flex;align-items:center;gap:7px;text-align:left;overflow-wrap:anywhere;white-space:normal!important}
+.ckIngredient .ckIco{font-size:25px;flex:none}.ckIngredient[aria-pressed=true]{background:#e5efdc;border-color:#a9c299;color:#44653f}
+.ckIngredient[disabled]{opacity:.85}
+.ckMix{width:100%;min-height:52px;padding:12px!important;font-weight:700}
+.ckMeter{display:flex;gap:7px;margin:10px 0}.ckMeter span{flex:1;height:12px;border-radius:10px;background:#efdfeb}.ckMeter span.on{background:linear-gradient(90deg,#bea0dc,#e4a6b3)}
+.ckPlateGrid,.ckGuests{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.ckGuest{flex:1;min-width:90px;border:1px solid #e4c5d5;border-radius:14px;background:#fff4fb;color:#825c82;padding:10px 5px;text-align:center;min-height:58px}.ckGuest span{display:block;font:700 22px Georgia;color:#b48645}.ckGuest strong{font:600 12px system-ui}
+.ckPlateChoice{padding:7px 10px;border:1px solid #e6c6d0;border-radius:13px;background:#fffaf1;color:#755374;font:600 12px system-ui;min-height:39px}
+.ckPlateChoice[aria-pressed=true]{border:2px solid #bf9662;background:#fff1d3}
+.ckReaction{padding:12px;border:1px solid #baccab;border-radius:16px;background:#edf5e6;color:#50714c;text-align:center;animation:ckAppear .4s ease}
+.ckFacts{margin-top:11px;padding:10px 12px;background:#fff3df;border:1px solid #e5c7bc;border-radius:16px}.ckFacts p{margin:5px 0}.ckFacts details{font:12px/1.4 system-ui;color:#976c87}.ckFacts summary{cursor:pointer}.ckFacts a{color:#82557e}
+.ckLive{min-height:20px;font:600 12px/1.4 system-ui;color:#82617a}
+@keyframes ckAppear{from{transform:translateY(7px) scale(.96);opacity:.2}to{transform:none;opacity:1}}@keyframes ckTwinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.13)}}
+@media(max-width:720px){.ckLayout{grid-template-columns:1fr}.ckKitchenScene{height:clamp(320px,74vw,430px)}.ckRecipes{grid-template-columns:repeat(5,minmax(91px,1fr))}.ckThumb{height:58px}.ckPanel{padding:12px}.ckTitle strong{font-size:16px}}
+@media(max-width:350px){.ckIngredientGrid{grid-template-columns:1fr}.ckKitchenScene{height:300px}.ckStep{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cultureKitchen *{animation:none!important;transition:none!important}}
+</style>
+<div class="roomLead"><div><h2>Кухня народов</h2><p>Выбери угощение, приготовь его понарошку и угости друзей.</p></div></div>
+<div class="roomTabs ckRecipes" aria-label="Национальные блюда">${recipes.map(d=>`<button type="button" class="roomTab ckRecipe" data-recipe="${d.id}" aria-pressed="${d.id===r.id}">${dishImg(d.id,d.name,'ckThumb')||'<span>✿</span>'}<strong>${esc(d.name)}</strong><small>${esc(d.people)}</small></button>`).join('')}</div>
+<div class="ckLayout">
+ <div class="roomScene ckKitchenScene">
+  ${img('kitchen_room','Сказочная кухня','ckBackdrop')}<div class="ckShade"></div>
+  <div class="ckTitle"><strong>${esc(r.name)}${r.native?' · '+esc(r.native):''}</strong><small>${esc(r.people)}</small></div>
+  ${img(r.outfit,'Мира в национальном костюме','ckMira')||'<span class="ckMiraFallback" aria-hidden="true">👸</span>'}<div class="ckCountertop" ${a.kitchen_counter?'style="background-image:url('+esc(a.kitchen_counter)+')"':''}></div>${stage}${tableRecipe&&(!ready||tableRecipe.id!==r.id)?'<div class="ckTableDish" data-table-dish="'+tableRecipe.id+'">'+(dishImg(tableRecipe.id,tableRecipe.name)||'✿')+'<span class="ckTableDishLabel">'+esc(tableRecipe.name)+'</span></div>':''}
+ </div>
+ <div class="roomPanel ckPanel">
+  <div class="ckSteps">${steps.map((s,i)=>`<span class="ckStep ${step>i?'ckDone':step===i?'ckActive':''}">${step>i?'✓':i+1} ${esc(s)}</span>`).join('')}</div>
+  ${served?`<div class="ckReaction"><h3>Спасибо за угощение! ♡</h3><p>Друзья рады попробовать ${esc(r.name)}.</p><span>✧ Памятный знак получен ✧</span></div><div class="controls"><button type="button" class="primary" data-reset>Приготовить ещё</button></div>`:
+    ready?`<h3>${esc(r.finished)}</h3><p>Выбери красивую сервировку и угости друзей.</p><div class="ckPlateGrid">${Object.entries(plateStyles).map(([id,n])=>`<button type="button" class="ckPlateChoice" data-plate="${id}" aria-pressed="${dishStyle===id}">${esc(n)}</button>`).join('')}</div><div class="ckGuests">${gifts.map((g,i)=>`<button type="button" class="ckGuest" data-serve="${i}"><span>${g.icon}</span><strong>${esc(g.name)}</strong></button>`).join('')}</div>`:
+    !all?`<h3>Добавь продукты</h3><p>Нажми на каждый продукт, чтобы положить его в волшебную миску.</p><div class="roomGrid ckIngredientGrid">${r.items.map((g,i)=>`<button type="button" class="roomButton ckIngredient" data-add="${i}" aria-pressed="${added.has(i)}" ${added.has(i)?'disabled':''}>${img(g[2],g[1],'ckIngredientArt')||'<span class="ckIco">'+g[0]+'</span>'}<span>${esc(g[1])}${added.has(i)?' ✓':''}</span></button>`).join('')}</div><p>Продукты: ${added.size} из ${r.items.length}</p>`:
+    `<h3>${esc(r.verb)}!</h3><p>Три волшебных касания — и блюдо будет готово.</p><div class="ckMeter" aria-label="Готовность ${mix} из 3">${[0,1,2].map(n=>`<span class="${mix>n?'on':''}"></span>`).join('')}</div><button type="button" class="primary ckMix" data-mix>${esc(r.action)} ✧</button>`}
+  <p class="roomFeedback ckLive" aria-live="polite">${esc(message)}</p>
+  ${!served&&(added.size||mix)?'<button type="button" class="secondary" data-reset>Начать заново</button>':''}
+  <div class="roomFact ckFacts"><strong>О блюде</strong><p>${esc(r.fact)}</p><details><summary>Для родителей</summary><p>Это упрощённая сказочная игра, не настоящий рецепт. Реальную еду дети готовят только с взрослым. В разных семьях есть свои варианты блюда.</p><a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">Источник о традиции ↗</a></details></div>
+ </div>
+</div>
+<section class="ckSaved" aria-label="Готовые блюда"><h3>Мои блюда на столе ✦</h3>${unlocked.size?'<div class="ckSavedGrid">'+recipes.filter(d=>unlocked.has(d.id)).map(d=>'<button type="button" class="ckSavedDish" data-unlocked="'+d.id+'" aria-pressed="'+(d.id===tableDish)+'">'+(dishImg(d.id,d.name)||'✿')+'<span>'+esc(d.name)+'</span></button>').join('')+'</div>':'<p>Здесь появятся блюда, которые ты приготовишь.</p>'}</section>`;
+  }
+  mount.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||!mount.contains(b)||b.disabled)return;
+    const d=b.dataset;
+    if(d.unlocked&&unlocked.has(d.unlocked)){
+      tableDish=d.unlocked;sound('tap');render('Блюдо поставлено на стол ✧');
+    }else if(d.recipe){
+      const next=recipes.find(x=>x.id===d.recipe);
+      if(next&&next!==r){reset(next);sound('tap');render('Новое блюдо!')}
+    }else if(d.reset!==undefined){
+      reset();sound('tap');render('Миска снова чистая.');
+    }else if(d.add!==undefined&&!served&&mix===0){
+      const n=Number(d.add);
+      if(Number.isInteger(n)&&n>=0&&n<r.items.length&&!added.has(n)){
+        added.add(n);sound('tap');render(added.size===r.items.length?'Все продукты на месте!':'Отлично, продукт в миске.');
+      }
+    }else if(d.mix!==undefined&&added.size===r.items.length&&mix<3&&!served){
+      mix++;if(mix===3){unlock(r.id);tableDish=r.id;}sound(mix===3?'success':'tap');render(mix===3?'Готово! Можно подавать.':'Ещё одно волшебное касание ✧');
+    }else if(d.plate&&mix===3&&!served&&d.plate in plateStyles){
+      dishStyle=d.plate;sound('tap');render('Тарелочка выбрана.');
+    }else if(d.serve!==undefined&&mix===3&&!served){
+      const i=Number(d.serve);
+      if(!Number.isInteger(i)||i<0||i>=gifts.length)return;
+      served=true;award('kitchen-'+r.id,'Угощение: '+r.name);sound('success');render('Угощение подано! ✿');
+    }
+  });
+  render();
+};
+})();
+
+renderHome();
+</script></body></html>
