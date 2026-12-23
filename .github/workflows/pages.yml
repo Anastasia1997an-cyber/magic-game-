@@ -46,6 +46,7 @@ on:
       - 'release-v53-32/**'
       - 'release-v53-33/**'
       - 'release-v53-34/**'
+      - 'release-v53-35/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -400,7 +401,23 @@ jobs:
           python3 release-v53-34/palace_assets.py _site
           python3 release-v53-34/royal_polish.py _site
           node release-v53-34/test_kitchen.cjs
+          cat release-v53-35/part-*.bin > /tmp/castle-v53-35.zip
+          echo '7cd81fc5a015ad104ada9622190b4b91c54a4e7d8ae1b74e75794ddc916881bf  /tmp/castle-v53-35.zip' | sha256sum -c -
+          mkdir -p /tmp/castle-v53-35
+          unzip -q /tmp/castle-v53-35.zip -d /tmp/castle-v53-35
+          python3 /tmp/castle-v53-35/release-work/install_release.py _site
+          node /tmp/castle-v53-35/kitchen-work/test_kitchen.cjs
+          node /tmp/castle-v53-35/album-work/test_album.cjs
           python3 release-v53-13/check_quality.py _site
+          python3 /tmp/castle-v53-35/release-work/test_release.py _site
+          python3 /tmp/castle-v53-35/release-work/platform_pack.py _site /tmp/castle-drafts
+      - name: Save platform draft archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: castle-platform-drafts-v53-35
+          path: /tmp/castle-drafts/*.zip
+          compression-level: 0
+          retention-days: 30
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
