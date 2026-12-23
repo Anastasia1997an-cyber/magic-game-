@@ -16,6 +16,7 @@ on:
       - 'release-v51-8/**'
       - 'release-v51-9/**'
       - 'release-v52/**'
+      - 'release-v52-1/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -137,7 +138,30 @@ jobs:
           python3 release-v52/swing.py _site/game.html
           python3 /tmp/castle-layered-v52/patch.py _site/game.html
           python3 release-v52/furniture_labels.py _site/game.html
-          python3 release-v52/cache_routes.py _site
+          cp release-v52-1/assets/*.webp _site/assets/
+          cat release-v52-1/service-part-*.bin > castle-service-v521.zip
+          echo 'b2d381cce433ca5e5b924536c8badd0bd6622bc8440910a6889f908e9fe299de  castle-service-v521.zip' | sha256sum --check
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import re
+          root=Path('/tmp/castle-service-v521')
+          root.mkdir(exist_ok=True)
+          with ZipFile('castle-service-v521.zip') as z:
+              for name in z.namelist():
+                  if name=='patch-service.py':
+                      (root/name).write_bytes(z.read(name))
+                  elif re.fullmatch(r'assets/service-v52-[a-z-]+-[12]\.webp',name):
+                      (root/'assets').mkdir(exist_ok=True)
+                      (root/name).write_bytes(z.read(name))
+                      (Path('_site')/name).write_bytes(z.read(name))
+                  else:
+                      raise SystemExit('Unexpected service artwork: '+name)
+          PY
+          python3 release-v52-1/kitchen_glass.py _site/game.html
+          python3 release-v52-1/dining_table.py _site/game.html
+          python3 /tmp/castle-service-v521/patch-service.py _site/game.html
+          python3 release-v52-1/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
