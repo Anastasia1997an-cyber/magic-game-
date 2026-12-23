@@ -357,6 +357,11 @@ jobs:
           python3 release-v53-15/check_layouts.py _site
           python3 release-v53-16/wardrobe_labels.py _site
           python3 release-v53-17/wardrobe_room_scale.py _site
+          python3 release-v53-18/wardrobe_portrait.py _site
+          python3 release-v53-18/ella_visibility.py _site
+          python3 release-v53-18/mira_seating.py _site
+          python3 release-v53-18/version.py _site
+          python3 release-v53-13/check_quality.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
