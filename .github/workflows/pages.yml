@@ -11,6 +11,7 @@ on:
       - 'release-v51-care/**'
       - 'release-v51-final/**'
       - 'release-v51-5/**'
+      - 'release-v51-6/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -79,7 +80,13 @@ jobs:
           python3 release-v51-5/nursery_care.py _site/game.html
           python3 release-v51-5/art_recolor.py _site/art.html
           python3 release-v51-5/castle_themes.py _site/game.html
-          python3 release-v51-5/cache_routes.py _site
+          python3 release-v51-6/furniture.py _site/game.html
+          python3 release-v51-6/furniture_network.py _site
+          python3 release-v51-6/studio_sticky.py _site/sound.html
+          python3 release-v51-6/reaction_audio.py _site/game.html
+          cp release-v51-6/princess-giggle-v516.mp3 _site/assets/princess-giggle-v516.mp3
+          cp release-v51-6/REACTION-CREDITS-v516.md _site/REACTION-CREDITS-v516.md
+          python3 release-v51-6/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
