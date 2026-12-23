@@ -39,6 +39,7 @@ on:
       - 'release-v53-11/**'
       - 'release-v53-12/**'
       - 'release-v53-13/**'
+      - 'release-v53-14/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -338,7 +339,12 @@ jobs:
           python3 release-v53-13/world_unlock_patch.py _site/game.html
           cp release-v53-13/YAKUTIA-EXTRA-COSTUMES-SOURCES.md _site/
           python3 release-v53-13/cache_routes.py _site
+          cp release-v53-14/zoo.html _site/
+          cp release-v53-14/assets/zoo-mammoth.webp release-v53-14/assets/zoo-north-meadow.webp _site/assets/
+          cp release-v53-14/ZOO-SOURCES.md _site/
+          python3 release-v53-14/zoo_patch.py _site
           python3 release-v53-13/check_quality.py _site
+          python3 release-v53-14/check_zoo.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
