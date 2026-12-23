@@ -37,6 +37,7 @@ on:
       - 'release-v53-9/**'
       - 'release-v53-10/**'
       - 'release-v53-11/**'
+      - 'release-v53-12/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -293,7 +294,28 @@ jobs:
           WORLD
           python3 release-v53-11/world_patch.py _site/game.html _site/school.html
           cp release-v53-11/WORLD-COSTUMES-SOURCES.md _site/
-          python3 release-v53-11/cache_routes.py _site
+          cat release-v53-12/yakutia-assets-part-*.bin > /tmp/yakutia-v5312.zip
+          echo '75efbbc881b28ba785d6017dab8c7cd4944396c8d23a4b440d10dc23a0a83e9a  /tmp/yakutia-v5312.zip' | sha256sum -c -
+          python3 - <<'YAKUTIA'
+          import json, re
+          from pathlib import Path
+          from zipfile import ZipFile
+          d=json.loads(Path('release-v53-12/yakutia-costumes.json').read_text())
+          expect={Path(r['art'][pose]['url']).name for r in d['records'].values() for pose in ('idle','sit')}
+          with ZipFile('/tmp/yakutia-v5312.zip') as archive:
+              names=archive.namelist()
+              assert len(names)==8 and len(set(names))==8 and set(names)==expect
+              for name in names:
+                  assert re.fullmatch(r'costume-national-[A-Za-z0-9]+-(idle|sit)\.webp',name),name
+                  path=Path('_site/assets')/name
+                  assert not path.exists(),name
+                  raw=archive.read(name);assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+                  path.write_bytes(raw)
+          YAKUTIA
+          python3 release-v53-12/yakutia_patch.py _site/game.html _site/school.html
+          cp release-v53-12/YAKUTIA-COSTUMES-SOURCES.md _site/
+          python3 release-v53-12/mira_mood.py _site/game.html
+          python3 release-v53-12/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
