@@ -6,6 +6,7 @@ on:
       - 'release-v49/**'
       - 'release-v50/**'
       - 'release-v51/**'
+      - 'release-v51-fix/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -64,8 +65,9 @@ jobs:
           PY
           cp release-v49/firebase-config.mjs _site/peer/firebase-config.mjs
           python3 release-v51/mobile_layout.py _site/game.html
-          cp release-v51/sound.html _site/sound.html
-          python3 release-v51/cache_routes.py _site
+          python3 release-v51-fix/polish.py _site/game.html
+          cp release-v51-fix/sound.html _site/sound.html
+          python3 release-v51-fix/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:

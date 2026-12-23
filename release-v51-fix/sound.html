@@ -1,0 +1,841 @@
+<!doctype html><html lang="ru"><head><script>if(top===self&&/^https?:$/.test(location.protocol)&&!new URLSearchParams(location.search).has('standalone')){const u=new URL('index.html',location.href);u.search=location.search;u.searchParams.set('module','sound');u.hash=location.hash;location.replace(u.href);}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6e5f3"><title>Оркестр облаков</title>
+<style>
+:root{color-scheme:light;--plum:#65465f;--soft:#9b718f;--gold:#bd915c;--paper:#fffaf6;--rose:#f3d9e8;--line:#ead5df;--shadow:0 10px 24px #785a7720;--font:ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:#fbf0f3}body{margin:0;color:var(--plum);font-family:var(--font);background:radial-gradient(ellipse at 10% 12%,#f8e2f5,transparent 55%),radial-gradient(ellipse at 90% 25%,#fff5dc,transparent 55%),#fff9f5;min-height:100dvh;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));overscroll-behavior:none}button,a,input{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0}button:focus-visible,a:focus-visible{outline:3px solid #aa72be;outline-offset:3px}button:disabled{opacity:.42;cursor:default}img{user-select:none;-webkit-user-drag:none}button,.stage,.pad{-webkit-touch-callout:none;user-select:none}
+.shell{max-width:1180px;margin:0 auto;padding:15px 0 22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}.brand{display:flex;align-items:center;gap:10px}.crest{height:48px;width:48px;display:grid;place-items:center;border:1px solid #eed7c3;background:linear-gradient(150deg,#fff3d8,#f0d7e9);border-radius:16px;box-shadow:0 3px 7px #c49c9b20;font-size:26px}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#ac839a;font-weight:800}.title{font-family:Georgia,serif;font-size:clamp(23px,3.8vw,36px);line-height:1.04;font-weight:500;letter-spacing:-.02em;color:#6b4265;margin:2px 0}.home{padding:10px 14px;min-height:46px;background:#fffaf6;border:1px solid #ead8da;text-decoration:none;color:#825c76;box-shadow:0 3px 8px #9a6c8c15;border-radius:20px;white-space:nowrap;font-size:13px;font-weight:750}.home span{margin-right:5px}
+.stage{position:relative;min-height:270px;overflow:hidden;border:1px solid #dcbab9;border-radius:30px;background:linear-gradient(180deg,#fff0e829,#f7d9ed3d),var(--background) center 43%/cover;background-color:#f5dbe5;box-shadow:var(--shadow);isolation:isolate;padding:12px 14px 5px}
+.stage:before{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#f8e7dc36 55%,#f8e0de8c);pointer-events:none;z-index:-1}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.stage-label{display:flex;align-items:center;gap:8px;color:#77496b;text-shadow:0 1px #fff;font:700 13px var(--font);background:#fffaf2c9;border:1px solid #e8c7c7;border-radius:99px;padding:7px 11px}.beatlights{display:flex;gap:5px;background:#fff8f1ba;padding:8px 10px;border:1px solid #f4d2d3;border-radius:50px}.beatlights i{height:7px;width:7px;border-radius:100%;background:#d7b6c8}.beatlights i.on{background:#bd769c;box-shadow:0 0 6px #f4bfd1}
+.band{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:9px auto 0;max-width:1060px;align-items:end}
+.member{position:relative;padding:0;min-width:0;display:grid;grid-template-rows:1fr auto;justify-items:stretch;--accent:#d2a7cc;--tile:#fff2f8}.animal{min-width:0;width:100%;height:clamp(146px,20vw,227px);position:relative;background:transparent;display:flex;align-items:flex-end;justify-content:center;isolation:isolate;touch-action:manipulation;overflow:visible;padding:0 1px 5px}.animal:after{content:"";position:absolute;width:72%;height:10%;left:14%;bottom:0;background:#996b8396;filter:blur(8px);border-radius:50%;opacity:.25;z-index:-1}.petimg{width:100%;height:95%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 4px #a37c823d);transform-origin:center 96%}.member.active .petimg{animation:bop var(--beat,.52s) ease-in-out infinite alternate}.member[data-pet="1"].active .petimg{animation-name:hop}.member[data-pet="2"].active .petimg{animation-name:wiggle}.member[data-pet="3"].active .petimg{animation-name:sway}.member[data-pet="4"].active .petimg{animation-name:hop;animation-delay:-.13s}.member[data-pet="5"].active .petimg{animation-name:sway;animation-delay:-.15s}.member.muted .petimg{filter:saturate(.6) opacity(.77);animation:none}.member.selected .animal:before,.member.over .animal:before{content:"";position:absolute;inset:5px 1px 0;border-radius:45% 45% 22% 22%;border:2px dashed #bb85ac;background:radial-gradient(ellipse,#fff5bf7d,#fffae600 75%);box-shadow:0 0 15px #fff3d4;z-index:-1}.member.over .animal:before{border-style:solid;border-color:#c49b4a;background:#ffe8b860}.music-note{position:absolute;top:3%;right:5%;font:bold 20px Georgia;color:#b56da2;text-shadow:0 1px #fff;opacity:0;pointer-events:none}.member.active:not(.muted) .music-note{animation:note 1s ease-in-out infinite}.label{position:relative;border:1px solid #e6c6d3;border-radius:17px;background:#fff9f4e8;padding:5px 3px 6px;margin-top:3px;box-shadow:0 3px 9px #996a8e12;min-width:0;min-height:70px;text-align:center}.selected .label{border-color:#b782b0;box-shadow:inset 0 0 0 1px #c893c0a0,0 3px 9px #a8739930}.name{display:block;font-size:clamp(11px,1.3vw,15px);font-weight:850;line-height:1.25;color:#754e70}.assigned{min-height:24px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:clamp(9px,1vw,12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9b7590}.assigned img{width:20px;height:20px}.small-ctl{display:flex;justify-content:center;gap:4px;padding-top:1px}.small-ctl button{height:44px;min-width:44px;padding:0 5px;border-radius:12px;background:#f4e5ef;border:1px solid #ead2e4;color:#896380;font-size:16px;line-height:1;display:grid;place-items:center}.small-ctl button[aria-pressed=true]{background:#e2c7dc;color:#73436e;border-color:#c7a2c4}
+.transport{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:13px 0 11px;padding:10px;background:#fffbf6;border:1px solid #f0dfda;border-radius:22px;box-shadow:0 4px 14px #b0849820}.buttons{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.ctl{border:1px solid #ead3dc;border-radius:14px;min-height:45px;padding:9px 13px;white-space:nowrap;background:#fff3f6;color:#805674;font-weight:750;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 4px #ad88a10a}.ctl svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}.ctl.primary{background:linear-gradient(145deg,#d6a0cd,#b182ba);color:#fff;border-color:#aa80b6;min-width:118px;justify-content:center}.ctl.primary.active{background:#b9789f}.ctl.recording{background:#fce0e3;border-color:#df798a;color:#a7415a}.ctl.star{background:#fff4db;color:#987242;border-color:#ead6a9}.settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.slider{display:grid;gap:2px;font-size:10px;color:#95708a;font-weight:800}.slider label{display:flex;justify-content:space-between;gap:5px}.slider input{width:100px;accent-color:#b986b5;margin:0;min-height:20px}.status{display:flex;gap:6px;align-items:center;margin:0 4px 11px;font-size:13px;color:#916c87;min-height:22px}.status .hintSpark{color:#c39b58}
+.palette{background:#fffaf6;border:1px solid #eaddd8;border-radius:23px;padding:12px 15px 15px;box-shadow:var(--shadow)}.palette-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}.section-title{font:500 23px Georgia,serif;color:#775369;margin:0}.tabs{display:flex;gap:6px;overflow:auto;scrollbar-width:none;flex-wrap:wrap}.tab{height:41px;border-radius:100px;background:#faeff6;border:1px solid #ecdce6;color:#936e91;font-weight:800;font-size:13px;padding:0 13px;white-space:nowrap}.tab[aria-selected=true]{background:#ead0e6;border-color:#d6aed7;color:#71466f}.sound-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:10px}.pad{position:relative;min-height:96px;border-radius:19px;border:1px solid #ead3de;box-shadow:inset 0 1px #fff,0 3px 6px #a8809410;background:linear-gradient(145deg,#fffcf8,var(--pad));padding:5px 3px 5px;display:grid;place-items:center;grid-template-rows:52px auto;text-align:center;touch-action:none;cursor:grab}.pad:hover,.pad:focus-visible{border-color:#c28eba}.pad:active{cursor:grabbing}.pad .iconArt{width:57px;height:52px;filter:drop-shadow(0 2px 2px #be8f9b20)}.pad span{color:#78536e;font-weight:750;font-size:11px;line-height:1.15;display:flex;align-items:center;justify-content:center;min-height:24px}.pad.chosen{box-shadow:inset 0 0 0 2px #bc8db8;background:#f5e1ef}.pad .listen{position:absolute;right:5px;top:5px;font-size:11px;color:#a57b9d}.drag-ghost{position:fixed;z-index:90;width:80px;height:84px;transform:translate(-50%,-55%);pointer-events:none;opacity:.92;box-shadow:0 10px 20px #85678e50;will-change:transform}.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.library-tools button{flex:1;min-width:132px}.voice-remove{padding:10px 12px;border:1px solid #e6c6d9;border-radius:12px;background:#fff0f3;color:#9e5579;min-height:44px;font-weight:700;grid-column:1/-1}.footer{display:flex;justify-content:center;margin-top:15px;font-size:11px;color:#b08aa0}.dialog{width:min(92vw,470px);border-radius:26px;border:1px solid #e8c9d7;padding:22px;background:#fffaf7;box-shadow:0 18px 70px #62455c48;color:var(--plum)}.dialog::backdrop{background:#59485873;backdrop-filter:blur(4px)}.dialog h2{font:500 25px Georgia;margin:0 0 10px}.dialog p{font-size:14px;color:#93748b;line-height:1.5}.dialog .buttons{margin-top:13px}.voicebox{display:grid;place-items:center;background:radial-gradient(circle,#fff6de,#f4e2eb);height:120px;border-radius:20px;border:1px solid #eedcdb;font-size:42px}.voicebox.recording{animation:pulse 1s infinite alternate}.dialog input{width:100%;padding:12px;border:1px solid #e1c5d6;border-radius:12px;background:white;color:#79516e;font:inherit}.list{max-height:46vh;overflow:auto;display:grid;gap:8px}.listrow{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 10px;background:#f9edf4;border-radius:16px;color:#865b7b}.listrow button{min-height:42px;padding:6px 12px}.listrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:700}
+@keyframes bop{from{transform:translateY(0) scale(1.015,.985)}to{transform:translateY(-7px) scale(.99,1.018)}}@keyframes hop{from{transform:translateY(0) scale(1.02,.98)}to{transform:translateY(-13px) scale(.99,1.015)}}@keyframes wiggle{from{transform:rotate(-2deg) translateY(-2px)}to{transform:rotate(2deg) translateY(-6px)}}@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg) translateY(-4px)}}@keyframes note{0%{opacity:0;transform:translate(0,5px) rotate(-8deg)}30%{opacity:1}100%{opacity:0;transform:translate(7px,-24px) rotate(12deg)}}@keyframes pulse{to{box-shadow:inset 0 0 30px #f0a6bc}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:850px){.sound-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.stage{min-height:220px}.transport{justify-content:center}.settings{justify-content:center}}
+@media(max-width:620px){.shell{padding-top:8px}.stage{border-radius:22px;padding:8px 8px 7px}.band{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 9px;max-width:440px;margin-top:5px}.animal{height:111px}.label{min-height:72px;padding:4px}.small-ctl button{height:44px;min-width:40px}.music-note{font-size:16px}.sound-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.pad{min-height:82px;grid-template-rows:44px auto}.pad .iconArt{width:47px;height:43px}.palette{padding:10px}.tab{height:40px;font-size:12px;padding:0 10px}.slider input{width:120px}.brand{gap:7px}.crest{width:40px;height:40px}.eyebrow{font-size:9px}.home{font-size:12px;padding:9px 10px}.stage-label{font-size:11px}.beatlights{gap:4px}.beatlights i{height:6px;width:6px}.transport{padding:8px;gap:8px}.ctl{min-height:45px;padding:8px 10px}.ctl.primary{min-width:100px}.status{font-size:12px}}
+@media(max-width:365px){.sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.brand .eyebrow{display:none}.title{font-size:21px}}
+
+/* Polished 3D-rendered musicians. Only face sprites, with sound-driven mouth and paw motion. */
+.stage{background-position:center 68%;background-image:linear-gradient(180deg,#fff8eb20,#e9c9de24),var(--background);border:1px solid #e8c9cd;box-shadow:inset 0 0 24px #fff5ecad,0 12px 30px #946e9e2b}
+.animal{height:clamp(132px,16vw,202px);padding:0;align-items:center}
+.animal:after{width:60%;left:20%;bottom:8%;opacity:.14}
+.portrait{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 6px 6px #79557c26);pointer-events:none}
+.medallion{stroke:#f9e3da;stroke-width:2}.medallionInner{fill:var(--accent);fill-opacity:.15;stroke:#fff9f0b3;stroke-width:1.8}.faceBob image{filter:drop-shadow(0 4px 3px #8f6c8425)}
+.selected .medallion{stroke:#bb8fbd;stroke-width:3;filter:drop-shadow(0 0 7px #fff4d9)}.over .medallion{stroke:#e1a94c;stroke-width:4;filter:drop-shadow(0 0 10px #ffe6aa)}
+.member.selected .animal:before,.member.over .animal:before{display:none}
+.faceBob{transform-origin:100px 100px;transition:transform .11s ease-out}
+.member.singing .faceBob{transform:translateY(-1.5px) scale(1.012)}
+.mouthRest,.mouthOpen{transition:opacity .075s linear}.mouthRest{opacity:1}.mouthOpen{opacity:0}
+.member.singing .mouthRest{opacity:0}.member.singing .mouthOpen{opacity:1}
+.tapPad{opacity:0;transition:opacity .12s}.rhythmFace .tapPad{opacity:1}.tapPaw{opacity:0;transform-origin:150px 177px;transform:translate(-3px,-10px) rotate(-13deg);transition:transform .08s ease-out,opacity .12s}
+.rhythmFace .tapPaw{opacity:1}.rhythmFace.striking .tapPaw{transform:translate(0,0) rotate(5deg)}
+.rhythmFace.striking .faceBob{transform:translateY(1px) scale(1.014,.992)}
+.pawShadow{fill:#8a657d;opacity:.12}.tapSpark{opacity:0;transition:opacity .12s}.striking .tapSpark{opacity:1}
+.member.muted .portrait{filter:saturate(.6) opacity(.77)}
+.member.previewing .music-note{animation:note .8s ease-in-out infinite}
+.footer{align-items:center;gap:7px;flex-wrap:wrap;text-align:center}.creditButton{color:#8f6084;text-decoration:underline;background:transparent;padding:6px;min-height:44px;font-size:11px}
+.creditLine{margin:0;padding:6px;border-bottom:1px solid #efdfdf;font-size:12px!important}.creditLine a{color:#8f6084}
+@media(max-width:620px){.animal{height:clamp(100px,28vw,130px)}}
+@media(prefers-reduced-motion:reduce){.faceBob,.tapPaw{transform:none!important}}
+
+.member .label{background:linear-gradient(160deg,#fffdf9f5,#f7e3efea);box-shadow:inset 0 1px 3px #fff,0 4px 9px #996a8e1c;border-color:#ecd0db}
+.member.selected .label{box-shadow:inset 0 0 0 1px #e0b2d8,0 4px 10px #b88eae27}
+.member .small-ctl button{background:linear-gradient(150deg,#fff8fb,#f0d7e9);box-shadow:inset 0 1px #fff,0 2px 3px #a87b9b14}
+.member .small-ctl button[aria-pressed=true]{background:linear-gradient(150deg,#e7c9e2,#d9aed6);box-shadow:inset 0 1px 3px #98699726}
+@media(max-width:620px){.animal{height:clamp(107px,31vw,136px)}}
+/* STUDIO_MOTION_V35 — animate the portrait, never the surrounding control. */
+.faceMotion{transform-origin:0 0;pointer-events:none}
+.gesturePaw{opacity:0;pointer-events:none;transition:opacity .10s linear}
+.member.waving .gesturePaw{opacity:1}
+.performanceSpark{opacity:0;pointer-events:none;transition:opacity .14s linear}
+.member.accenting .performanceSpark{opacity:.9}
+.member[data-pet="4"] .performanceSpark{fill:#fff0a8;stroke:#fffaf0;filter:drop-shadow(0 0 2px #f4cb85)}
+.member[data-pet="5"] .performanceSpark{fill:#ffbca8;stroke:#fff6e8}
+.member[data-pet="2"] .performanceSpark{fill:#f4d18e;stroke:#fff9e6}
+.member.performing .medallionInner{fill-opacity:.24}
+.member.performing .medallion{stroke:#f6dfa9;stroke-width:2.5}
+.member.selected.performing .medallion{stroke:#b991ba;stroke-width:3}
+.member.performing .music-note{animation-duration:var(--beat,.6s)}
+.member[data-pet="0"] .music-note{color:#bd78a0}
+.member[data-pet="1"] .music-note{color:#9684c6}
+.member[data-pet="2"] .music-note{color:#c28b56}
+.member[data-pet="3"] .music-note{color:#77a28d}
+.member[data-pet="4"] .music-note{color:#81a6cf}
+.member[data-pet="5"] .music-note{color:#b97fae}
+@media(prefers-reduced-motion:reduce){.faceMotion,.gesturePaw{transform:none!important}.performanceSpark{display:none!important}.gesturePaw{opacity:0!important}}
+/* STUDIO_CONCERT_V36 */
+.ctl.loop, .ctl.dj, .ctl.concert{min-height:44px;background:linear-gradient(145deg,#fff8eb,#f9e4ed);border-color:#e9cfdd;color:#845572}
+.ctl.loop[aria-pressed=true],.ctl.dj[aria-pressed=true]{background:linear-gradient(145deg,#b989bc,#9d70a5);color:white;border-color:#97689f;box-shadow:0 3px 8px #ad82af50}
+.ctl.concert{background:linear-gradient(145deg,#fff5d5,#f5d6b3);border-color:#e5c597;color:#8b643d}
+.studyTips{display:flex;flex-wrap:wrap;gap:6px;margin:-3px 1px 9px;color:#865d7d;font-size:12px}
+.studyTips span{padding:5px 9px;border-radius:20px;background:#fff9f4;border:1px solid #eddae4}
+.loopBadge{position:absolute;right:5px;top:3px;min-width:16px;height:16px;border-radius:50%;padding:2px;background:#efe2f6;color:#81539e;font-weight:850;font-size:12px;line-height:1;display:none;pointer-events:none}
+.member[data-loop] .loopBadge{display:inline}
+.member[data-loop] .assigned{color:#825da1}
+body.djMode .stage{box-shadow:inset 0 0 25px #f7deb9bd,0 6px 26px #bb90cf50}
+@media(max-width:620px){.studyTips{font-size:11px;gap:3px}.studyTips span{padding:4px 7px}.ctl.loop,.ctl.dj,.ctl.concert{padding:8px 10px}.tab{height:44px}}
+.listrow .sendConcert{min-height:44px}
+.voice-controls{display:grid;gap:7px;margin:12px 0 0}.voice-controls[hidden]{display:none}.voice-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #e8d2df;background:#fff2f8;border-radius:14px;padding:8px}.voice-row .voice-title{font-weight:700;font-size:13px;overflow-wrap:anywhere;flex:1;min-width:55px}.voice-level{display:flex;gap:6px;align-items:center;flex:2;min-width:145px;font-size:12px}.voice-level input{flex:1;min-width:55px;width:100%;accent-color:#b77aaa;touch-action:pan-y}.voice-level output{min-width:36px;font-variant-numeric:tabular-nums}.voice-row .ctl{min-height:44px;padding:8px 10px}.voice-draft-level{margin:10px 0 14px;min-height:44px}.pad[data-loading]{outline:2px solid #d5b286;outline-offset:-2px}.pad[data-loading] .listen{color:#bc8f68}.voice-row .voice-listen{white-space:nowrap}.voice-row .voice-del{min-width:44px}.voice-controls h3{margin:0;font:500 19px Georgia,serif;color:#775369}
+
+/* STUDIO_PHONE_V51 — a touch-first stage with one musician control strip.
+   Portrait <=480px and short phone landscape only. Tablet keeps original layout. */
+.phone-member-controls{display:none}
+@media (max-width:480px), (max-height:500px) and (max-width:980px) and (orientation:landscape){
+ body{padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));overflow-x:hidden;overscroll-behavior-y:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .shell{padding:6px 0 12px;width:100%;min-width:0}
+ .top{gap:6px;margin-bottom:7px;min-width:0}
+ .brand{gap:6px;min-width:0}.brand>div:last-child{min-width:0}
+ .crest{width:32px;height:32px;flex:0 0 32px;font-size:19px;border-radius:11px}
+ .eyebrow{display:none}.title{font-size:clamp(17px,5vw,25px);line-height:1.04}
+ .home{min-height:44px;padding:8px 9px;border-radius:13px;font-size:12px;display:flex;align-items:center;gap:4px;flex:none}.home span{margin:0}
+ .stage{padding:7px;border-radius:19px;min-height:0}
+ .stage-top{gap:4px;align-items:center}
+ .stage-label{min-width:0;gap:4px;font-size:11px;padding:6px 7px;line-height:1.15}
+ #selectedCaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .beatlights{flex:none;padding:6px;gap:3px}.beatlights i{height:5px;width:5px}
+ .band{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 5px;max-width:none;margin:4px 0 0}
+ .animal{height:clamp(72px,24vw,105px);padding:0;overflow:hidden}
+ .animal:after{display:none}.portrait{filter:none;overflow:visible}
+ .label,.member .label{min-height:34px;padding:3px 2px;margin:0;border-radius:10px;overflow:hidden}
+ .name{font-size:11px;line-height:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .assigned{min-height:14px;max-height:14px;font-size:10px;line-height:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .assigned span{display:inline}
+ .loopBadge{top:1px;right:2px;min-width:10px;height:10px;padding:0;line-height:10px;font-size:10px}
+ .member .small-ctl{display:none}
+ .phone-member-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:5px;align-items:center;margin-top:6px;padding:3px 4px;background:#fff9f4e8;border:1px solid #e6c6d3;border-radius:12px}
+ .phone-member-name{font-size:11px;min-width:0;overflow-wrap:anywhere;line-height:1.2;font-weight:800;padding:0 3px}
+ .phone-member-controls button{width:44px;height:44px;border-radius:10px;background:#f4e5ef;border:1px solid #ead2e4;color:#896380;font-size:17px}
+ .phone-member-controls button[aria-pressed=true]{background:#e2c7dc;color:#73436e;border-color:#c7a2c4}
+ .transport{display:grid;grid-template-columns:minmax(0,1fr);margin:7px 0 6px;padding:6px;gap:6px;border-radius:16px}
+ .transport>.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+ .transport .ctl{min-width:0;min-height:44px;padding:5px 3px;white-space:normal;line-height:1.15;justify-content:center;text-align:center;font-size:11px;overflow-wrap:anywhere;gap:2px;border-radius:10px}
+ .transport .ctl.primary{min-width:0}
+ .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;min-width:0}
+ .slider{font-size:11px;min-width:0;gap:0}.slider input{width:100%;min-height:30px}
+ .studyTips{display:none}.status{font-size:11px;line-height:1.3;margin:0 2px 6px;min-height:22px}
+ .palette{padding:8px;border-radius:16px;min-width:0}
+ .palette-head{display:block;margin:0}
+ .section-title{font-size:20px;margin:0 0 5px}
+ .tabs{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain;touch-action:pan-x;padding:1px 0;max-width:100%}
+ .tab{height:44px;flex:none;padding:0 10px;font-size:11px}
+ .sound-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+ .pad{min-height:76px;padding:4px 2px;grid-template-rows:40px auto;min-width:0;touch-action:pan-y;cursor:pointer;border-radius:12px}
+ .pad .iconArt{width:43px;height:39px}.pad span{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+ .library-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+ .library-tools .ctl{min-width:0;min-height:44px;padding:6px;white-space:normal;justify-content:center;text-align:center;font-size:12px}
+ .library-tools #download{grid-column:1/-1}
+ .voice-row{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:5px;padding:6px}
+ .voice-row .voice-title{min-width:0;font-size:11px}.voice-row .voice-listen{padding:6px;font-size:11px}
+ .voice-row .voice-level{grid-area:2/1/3/4;min-height:44px;min-width:0}
+ .voice-row .voice-del{grid-area:1/3;min-width:44px}
+ .voice-level input{touch-action:pan-y}
+ .footer{font-size:10px;margin-top:8px}
+ .dialog{width:min(calc(100vw - 24px),470px);padding:12px;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);overflow:auto;border-radius:18px}
+ .dialog h2{font-size:21px;margin:0 0 6px}.dialog p{font-size:12px;line-height:1.35;margin:5px 0 8px}
+ .dialog input:not([type=range]){font-size:16px;min-height:44px}
+ .dialog .buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+ .dialog .buttons .ctl{font-size:12px;min-width:0;white-space:normal;justify-content:center;min-height:44px;padding:6px}
+ .dialog .voicebox{height:70px;font-size:28px}
+ .voice-draft-level{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:3px;margin:6px 0;min-width:0}
+ .voice-draft-level label{grid-column:1/-1}.voice-draft-level input{min-width:0;height:36px;padding:0}
+ .listrow{flex-wrap:wrap;gap:4px;padding:5px}.listrow span{flex:1 0 100%;white-space:normal;overflow-wrap:anywhere}.listrow button{min-height:44px;font-size:12px;min-width:44px}
+}
+@media (min-width:380px) and (max-width:480px){.sound-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-height:500px) and (min-width:481px) and (max-width:980px) and (orientation:landscape){
+ .shell{max-width:100%}.top{margin-bottom:5px}
+ .band{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .animal{height:clamp(60px,19vh,100px)}
+ .phone-member-controls{grid-template-columns:minmax(0,1fr) repeat(3,44px)}
+ .transport>.buttons{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .sound-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .library-tools{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .library-tools #download{grid-column:auto}
+}
+</style></head><body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="crest" aria-hidden="true">♫</div><div><div class="eyebrow">Облачная подружка · звукостудия</div><h1 class="title">Оркестр облаков</h1></div></div><a class="home" href="game.html"><span>♜</span> В замок</a></header>
+<main>
+<section class="stage" aria-label="Сказочная сцена"><div class="stage-top"><div class="stage-label"><span>✧</span> <span id="selectedCaption">Выбери музыканта</span></div><div class="beatlights" aria-hidden="true" id="beats"></div></div><div id="band" class="band"></div><div class="phone-member-controls"><span class="phone-member-name" id="phonePetName"></span><button type="button" id="phoneMute" aria-label="Звук выбранного питомца">♪</button><button type="button" id="phoneSolo" aria-label="Слушать только выбранного питомца">★</button><button type="button" id="phoneRemove" aria-label="Убрать звук выбранного питомца">×</button></div></section>
+<div class="transport"><div class="buttons"><button id="play" class="ctl primary" aria-pressed="false">▶ Играть</button><button id="random" class="ctl star">✧ Чудо-микс</button><button id="djMode" class="ctl dj" aria-pressed="false">🎧 Диджей</button><button id="loopSelected" class="ctl loop" aria-pressed="false" title="Повторять звук выбранного питомца">🔁 Непрерывно</button><button id="reset" class="ctl">↺ Заново</button><button id="liveRecord" class="ctl" aria-pressed="false">● Запись песни</button></div><div class="settings"><div class="slider"><label for="tempo">Темп <span id="tempoVal">100</span></label><input id="tempo" type="range" min="72" max="140" value="100" step="2"></div><div class="slider"><label for="volume">Громкость <span id="volVal">60%</span></label><input id="volume" type="range" min="0" max="100" value="60"></div></div></div>
+<div class="studyTips" aria-hidden="true"><span>① Выбери питомца и звук</span><span>🔁 Повторяй звук без долгих пауз</span><span>🎧 Меняй звуки на ходу</span><span>🎵 На бал — сохрани свою музыку в замок</span></div><div class="status" role="status"><span class="hintSpark">✦</span><span id="status">Выбери питомца и нажми на звук. 🔁 повторяет его, 🎧 меняет музыку на ходу.</span></div>
+<section class="palette" aria-label="Библиотека звуков"><div class="palette-head"><h2 class="section-title">Сундучок звуков</h2><div class="tabs" role="tablist" id="tabs"></div></div><div class="sound-grid" id="pads"></div><section class="voice-controls" id="voiceControls" aria-label="Громкость своих записей" hidden></section><div class="library-tools"><button class="ctl" id="mic">🎙 Мой голос</button><button class="ctl" id="saveMix">♡ Сохранить мелодию</button><button class="ctl" id="openMix">🎵 Мои мелодии</button><button class="ctl concert" id="saveConcert">🎵 На бал!</button><button class="ctl" id="download">↓ Скачать WAV</button></div></section>
+<footer class="footer"><span>Записи CC0 / общественное достояние и авторские эффекты · личные записи хранятся на устройстве</span><button class="creditButton" id="soundCredits">Источники звуков</button></footer>
+</main></div>
+<dialog id="voiceDialog" class="dialog"><h2>Запиши свой звук</h2><p>Спой, скажи «мяу» или постучи по столу. Микрофон включится только после твоего разрешения. Запись останется здесь.</p><div id="voiceBox" class="voicebox">♫</div><p id="voiceStatus">До 6 секунд на один звук.</p><label for="voiceName">Имя звука</label><input id="voiceName" maxlength="28" value="Мой звук"><div class="voice-level voice-draft-level"><label for="voiceLevel">Громкость моего голоса</label><input id="voiceLevel" type="range" min="0" max="200" value="120" step="5" disabled><output id="voiceLevelVal" for="voiceLevel">120%</output></div><div class="buttons"><button class="ctl primary" id="voiceRec">● Записать</button><button class="ctl" id="voicePlay" disabled>▶ Слушать</button><button class="ctl" id="voiceSave" disabled>♡ В сундучок</button><button class="ctl" id="voiceClose">Закрыть</button></div></dialog>
+<dialog id="mixDialog" class="dialog"><h2>Мои мелодии</h2><p>Выбери сохранённый оркестр.</p><div id="mixList" class="list"></div><div class="buttons"><button id="mixClose" class="ctl">Закрыть</button></div></dialog>
+<dialog id="creditsDialog" class="dialog"><h2>Источники звуков</h2><p>Записи из свободных библиотек и оригинальные эффекты. Источники и условия использования приведены ниже.</p><div class="list" id="creditList"></div><div class="buttons"><button id="creditsClose" class="ctl">Закрыть</button></div></dialog><script>const ART={"background":"./assets/18c39d1e207500896666c237ce0be1ce631bd28f953015a564253c02bb9ceba4.webp","portraits3d":{"cat":{"rest":"./assets/cc1c4be20b1bf7d2cc525a5bdb343c29d99106c072f7f8cc07972d6a10e069c4.webp","open":"./assets/667059e5dadaca6eb8a9b5809345ae9f36bccc837d33d0b35763e15c750e272c.webp","paw":"./assets/707da58c411d7095e87b73a474a9fe9b992da8932f28bc7ca84008e1e6dc0caf.webp"},"rabbit":{"rest":"./assets/c509bc9140c394c8b0b8ecc6d8ed3bfc089883850dd7d30f8803694ea8b0aeda.webp","open":"./assets/3dd651e9ae3b4745f4673b977a84b97a6c160d8575ec4235946c58d7425b8cd9.webp","paw":"./assets/383ff36eeb216f798925b9be96c317558d5c4504d0fb59e8b4bc7a9823def659.webp"},"dog":{"rest":"./assets/6749bc45f83af4de8876b24c528810d4ce39df68a61f4df1495ca19f6be42e69.webp","open":"./assets/f21d8aaca379908a9e65ae70a95e74b0ef116a6473d2f4d077d712d18ac760a3.webp","paw":"./assets/46e68a232c4933ffb315e0c5de8580e2c216e94c1f4e2e9d3683a267b4c91446.webp"},"sheep":{"rest":"./assets/91e323cb790764dc7ab8b616c14d7dd60efcebe435a39be58979e06fd8cf04cd.webp","open":"./assets/0e3cd3df59c00a513c7afe5a2b97bb76fcc29c927aa744bc0fe75ee1f6de023d.webp","paw":"./assets/1b5d35d2ae027b6f6cb8ec75b05d4bdf266ace066dffd4a66cdca1508b43d764.webp"},"unicorn":{"rest":"./assets/8a63671863d77e290258839e55bdadfacd76638ce443d16242a8109761818566.webp","open":"./assets/2bfffc227b139b9baebef5518f38965d92082b399672afd5f322dc69b86c76f1.webp","paw":"./assets/fb3c72a6b23378176dcf78555b4079f7453489b052072fcfa638e4f022133ca8.webp"},"dragon":{"rest":"./assets/be69f49bc6fa9a1762996c51f3b362a735cbbb42122fb42db1fa5a6dae0e4474.webp","open":"./assets/794be6d2cf13041ee6dc0b2a6af77a29096f5f597563aec56384c7aef8aaf2ed.webp","paw":"./assets/b6b8db7f27e7252f71bd60c8fc5d35cc3e8bd9ff03bc25757e704bcbb4f68d11.webp"}}};</script>
+<script>'use strict';
+// quality-sound-v36 — Licensed CC0/public-domain recordings; all 28 v35 additions now use genuine recordings and no artificial oscillators.
+const PETS=[
+ {id:'cat',name:'Пушинка',timbre:'мягкий голос',register:0,c:'#f3d9e8',tone:.22},
+ {id:'rabbit',name:'Зайчик',timbre:'высокий голос',register:12,c:'#e6d9f6',tone:.56},
+ {id:'dog',name:'Щенок',timbre:'весёлый голос',register:0,c:'#ffe8cb',tone:.82},
+ {id:'sheep',name:'Овечка',timbre:'бархатный голос',register:-12,c:'#dceee0',tone:.12},
+ {id:'unicorn',name:'Единорог',timbre:'звонкий голос',register:12,c:'#d9e9fa',tone:.36},
+ {id:'dragon',name:'Дракончик',timbre:'низкий голос',register:-12,c:'#f4d8ed',tone:.94}
+];
+const PET_DEFAULT_SOUNDS=['meow','funPop','woof','baa','bell','funBoing'];
+const CATS=[['beat','Ритм','#f8dfcf'],['music','Мелодия','#e8d9f5'],['animal','Животные','#dcead4'],['magic','Волшебство','#d8e9f8'],['nature','Природа','#f1e7ce'],['fun','Смешные звуки','#ffe1b9'],['voice','Мои звуки','#f4d9e6']];
+const soundRows=[
+ ['kick','Большой барабан','beat','drum'],['snare','Малый барабан','beat','drum'],['clap','Хлопки','beat','clap'],['hat','Тарелки','beat','cymbal'],['shaker','Маракас','beat','shaker'],['tamb','Бубен','beat','tamb'],['beatbox','Битбокс','beat','mouth'],['wood','Деревяшки','beat','wood'],
+ ['piano','Пианино','music','piano'],['harp','Арфа','music','harp'],['flute','Флейта','music','flute'],['violin','Скрипка','music','violin'],['ukulele','Укулеле','music','violin'],['xylophone','Ксилофон','music','xylo'],['bell','Колокольчики','music','bell'],['bass','Контрабас','music','violin'],['accordion','Гармонь','music','accordion'],['jewsharp','Варган (хомус)','music','khomus'],['celesta','Челеста (синтез)','music','piano'],['whistle','Свистулька (блокфлейта)','music','flute'],['kalimba','Калимба','music','xylo'],
+ ['meow','Мяу','animal','cat'],['woof','Гав','animal','dog'],['baa','Бе-е','animal','sheep'],['neigh','И-го-го','animal','horse'],['chirp','Птичка','animal','bird'],['purr','Мурлыканье','animal','cat'],['frog','Квакушка','animal','frog'],['duck','Кря-кря','animal','duck'],
+ ['spark','Искорки','magic','star'],['fairy','Волшебная арфа','magic','star'],['bubbles','Мыльные пузыри','magic','bubble'],['windchime','Звон ветра','magic','bell'],['dream','Сонное облачко','magic','cloud'],['comet','Падающая звезда','magic','star'],['rainbow','Радуга','magic','rainbow'],['crystal','Кристаллы','magic','gem'],
+ ['rain','Дождик','nature','rain'],['waves','Море','nature','wave'],['leaves','Листья','nature','leaf'],['water','Ручеёк','nature','wave'],['wind','Ветер','nature','cloud'],['crickets','Сверчки','nature','bird'],['fire','Костёр','nature','fire'],['steps','Шаги','nature','wood']
+];
+soundRows.push(...[["castanet","Деревянные клавесы","beat","castanet"],["bongo","Бонго","beat","drum"],["cowbell","Ковбелл","beat","cowbell"],["cabasa","Кабаса","beat","shaker"],["toyDrum","Барабанчик дарбука","beat","drum"],["musicBox","Мини-колокольчики","music","musicbox"],["marimba","Маримба","music","xylo"],["toyPiano","Звонкое пианино","music","piano"],["pluckBass","Щипковая струна","music","violin"],["toyOrgan","Орган","music","piano"],["steelpan","Вибрафон","music","xylo"],["bottleFlute","Окарина","music","bottle"],["funPop","Поп! (лопнул пузырёк)","fun","bubble"],["funBoing","Боинг! (флексатон)","fun","spring"],["funSqueak","Игрушечная пищалка","fun","toy"],["funBloop","Буль-буль","fun","bubble"],["funZip","Волшебный взлёт","fun","rocket"],["funClick","Щёлк!","fun","castanet"],["funToyHorn","Игрушечный гудок","fun","horn"],["funToyDuck","Игрушечный паровоз","fun","horn"],["funGiggle","Хи-хи-хи (смех)","fun","smile"],["funTada","Та-да! (перезвон)","fun","star"],["funBubble","Лопаем пузырчатую плёнку","fun","bubble"],["funWindup","Заводная игрушка","fun","windup"],["funRubber","Тук по гуиро","fun","toy"],["funSpring","Большая пружина","fun","spring"],["funWhirl","Трещотка гуиро","fun","windup"],["funRobot","Вибраслэп","fun","robot"]]);
+const soundMap=new Map(soundRows.map(([id,name,cat,icon])=>[id,{id,name,cat,icon}]));
+const rate=32000,TAU=Math.PI*2;
+// Lossless signed 16-bit mono PCM, cached same-origin bank requested on first audio action.
+const RECORDINGS={"kick":{"root":null,"sr":22050,"offset":0,"length":28664},"snare":{"root":null,"sr":22050,"offset":28664,"length":24254},"clap":{"root":null,"sr":22050,"offset":52918,"length":19844},"hat":{"root":null,"sr":22050,"offset":72762,"length":13230},"shaker":{"root":null,"sr":22050,"offset":85992,"length":11700},"tamb":{"root":null,"sr":22050,"offset":97692,"length":26460},"wood":{"root":null,"sr":22050,"offset":124152,"length":15434},"piano":{"root":60,"sr":22050,"offset":139586,"length":105840},"harp":{"root":72,"sr":22050,"offset":245426,"length":105840},"flute":{"root":60,"sr":22050,"offset":351266,"length":123478},"violin":{"root":60,"sr":22050,"offset":474744,"length":123478},"ukulele":{"root":60,"sr":22050,"offset":598222,"length":79380},"xylophone":{"root":72,"sr":22050,"offset":677602,"length":61738},"bell":{"root":72,"sr":22050,"offset":739340,"length":74970},"bass":{"root":33,"sr":22050,"offset":814310,"length":88200},"accordion":{"root":62,"sr":22050,"offset":902510,"length":69154},"whistle":{"root":72,"sr":22050,"offset":971664,"length":20790},"windchime":{"root":null,"sr":22050,"offset":992454,"length":97020},"crystal":{"root":72,"sr":22050,"offset":1089474,"length":70560},"kalimba":{"root":69,"sr":22050,"offset":1160034,"length":61738},"waves":{"root":null,"sr":22050,"offset":1221772,"length":132300},"steps":{"root":null,"sr":22050,"offset":1354072,"length":28664},"leaves":{"root":null,"sr":22050,"offset":1382736,"length":97020},"crickets":{"root":null,"sr":22050,"offset":1479756,"length":132300},"meow":{"root":null,"sr":32000,"offset":1612056,"length":30080},"woof":{"root":null,"sr":32000,"offset":1642136,"length":17280},"baa":{"root":null,"sr":32000,"offset":1659416,"length":55040},"neigh":{"root":null,"sr":32000,"offset":1714456,"length":96640},"chirp":{"root":null,"sr":32000,"offset":1811096,"length":76160},"purr":{"root":null,"sr":32000,"offset":1887256,"length":143360},"frog":{"root":null,"sr":32000,"offset":2030616,"length":22400},"duck":{"root":null,"sr":32000,"offset":2053016,"length":46080},"jewsharp":{"root":null,"sr":22050,"offset":2099096,"length":50714},"rain":{"root":null,"sr":22050,"offset":2149810,"length":132300},"water":{"root":null,"sr":22050,"offset":2282110,"length":132300},"wind":{"root":null,"sr":22050,"offset":2414410,"length":132300},"fire":{"root":null,"sr":22050,"offset":2546710,"length":132300}};
+const SAMPLE_CREDITS=[{"name":"Большой барабан","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v3_rr1_Sum.wav"},{"name":"Малый барабан","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201/Snare2_HitNS_v4_rr1_Mid.wav"},{"name":"Хлопки","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav"},{"name":"Тарелки","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v2_rr1_Mid.wav"},{"name":"Маракас","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerDouble_Down_rr1.wav"},{"name":"Бубен","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav"},{"name":"Деревяшки","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Woodblock/wood_click2_mp.wav"},{"name":"Пианино","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav"},{"name":"Арфа","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_C5_mf1.wav"},{"name":"Флейта","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav"},{"name":"Скрипка","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_p.wav"},{"name":"Укулеле","author":"Mateusz Dąbrowski / FreePats","license":"CC0 1.0","url":"https://github.com/freepats/ukulele1/blob/86d345f6f7b79a106ace98eca0da19b087786dba/samples/C4.flac"},{"name":"Ксилофон","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Xylophone/Hard%20Mallets/Xylo_Hard_C5_pp_01_far.wav"},{"name":"Колокольчики","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_C5_02.wav"},{"name":"Контрабас","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav"},{"name":"Гармонь","author":"Jeff Stauffer; FreePats; processing michael02022","license":"CC0 1.0","url":"https://github.com/freepats/button-accordion-HN/blob/d70d16456fd99305d1c24c612b205ab38846eb0f/Button%20Accordion%20HN%20D4.flac"},{"name":"Свистулька (блокфлейта)","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder/Staccato/SopRecorder_Stac_C5_rr1_Main.wav"},{"name":"Звон ветра","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Mark%20Trees/Legacy/windchimes_asc1.wav"},{"name":"Кристаллы","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Bell%20Tree/Individual/BellTree_Hit_C5_rr1_Mid.wav"},{"name":"Калимба","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya/Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav"},{"name":"Море","author":"earthcalling","license":"Public domain","url":"https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg"},{"name":"Шаги","author":"tball74","license":"Public domain","url":"https://commons.wikimedia.org/wiki/File:Forest_track_3.ogg"},{"name":"Листья","author":"tball74","license":"Public domain","url":"https://commons.wikimedia.org/wiki/File:Forest_track_3.ogg"},{"name":"Сверчки","author":"Mysid","license":"Public domain","url":"https://commons.wikimedia.org/wiki/File:Grasshoppers.ogg"},{"name":"Мяу","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/petit-miaulement-d-un-chat-s0494.html"},{"name":"Гав","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/aboiement-petit-chien-s0612.html"},{"name":"Бе-е","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/mouton-5-s2347.html"},{"name":"И-го-го","author":"DenisChardonnet","license":"CC0 1.0","url":"https://lasonotheque.org/hennissement-de-cheval-s0284.html"},{"name":"Птичка","author":"Le tiroir du fond","license":"CC0 1.0","url":"https://lasonotheque.org/merle-noir-22-s3495.html"},{"name":"Мурлыканье","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/ronronnement-de-chat-s0436.html"},{"name":"Квакушка","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/une-grenouille-s0819.html"},{"name":"Кря-кря","author":"DenisChardonnet","license":"CC0 1.0","url":"https://lasonotheque.org/canards-s0276.html"},{"name":"Варган (хомус)","author":"Schwicky","license":"Public domain","url":"https://commons.wikimedia.org/wiki/File:Jew%27s_harp_example.ogg"},{"name":"Дождик","author":"ezwa","license":"Public domain","url":"https://commons.wikimedia.org/wiki/File:Rain_%281%29.ogg"},{"name":"Ручеёк","author":"Ksd5","license":"CC0 1.0","url":"https://commons.wikimedia.org/wiki/File:Swale.ogg"},{"name":"Ветер","author":"Tvabutzku1234","license":"CC0 1.0","url":"https://commons.wikimedia.org/wiki/File:Howling_wind.ogg"},{"name":"Костёр","author":"Dma62","license":"CC0 1.0","url":"https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav"},{"name":"Деревянные клавесы","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claves/Claves1_Hit_v2_rr1_Mid.wav"},{"name":"Бонго","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav"},{"name":"Ковбелл","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Cowbells/Cowbell1_Hit_v2_rr1_Mid.wav"},{"name":"Кабаса","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Cabasa/Cabasa1_Rub_v2_rr1_Mid.wav"},{"name":"Барабанчик дарбука","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Darbuka/Darbuka_1_hit_vl2_rr1.wav"},{"name":"Мини-колокольчики","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Glockenspiel/glock_soft_C5_02.wav"},{"name":"Маримба","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav"},{"name":"Звонкое пианино","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Yamaha/Sustains/Upright1_Sus_C5_vl2_rr1.wav"},{"name":"Щипковая струна","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl2_rr1.wav"},{"name":"Орган","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ/8%27/RenOrgan_8foot_Room_C4_rr1.wav"},{"name":"Вибрафон","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_C5_v1_rr1_Main.wav"},{"name":"Окарина","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Small/Sustain/ocarina_C5_sustain0.wav"},{"name":"Боинг! (флексатон)","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Flexatone/flexatone1.wav"},{"name":"Волшебный взлёт","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Mark%20Trees/Legacy/windchimes_fastAsc1.wav"},{"name":"Щёлк!","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Slapstick/slapstick_quiet_rr1.wav"},{"name":"Игрушечный паровоз","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Train%20Whistle%2C%20Toy/Main_TrainLow_Short-001.wav"},{"name":"Та-да! (перезвон)","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hand%20Chimes/sus_C5_r01_main.wav"},{"name":"Заводная игрушка","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Ratchet/Ratchet1_Crank_rr1_Mid.wav"},{"name":"Тук по гуиро","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Guiro/Guiro_Hit_rr1_Mid.wav"},{"name":"Трещотка гуиро","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Guiro/Guiro_Fast_rr1_Mid.wav"},{"name":"Вибраслэп","author":"Versilian Studios LLC","license":"CC0 1.0","url":"https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Vibraslap/Legacy/vibraslap_rr1.wav"},{"name":"Поп! (лопнул пузырёк)","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/bulles-eclatent-s1074.html"},{"name":"Игрушечная пищалка","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/pouet-de-jouet-s0427.html"},{"name":"Буль-буль","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/bulle-d-eau-2-s0183.html"},{"name":"Игрушечный гудок","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/klaxon-jouet-s1085.html"},{"name":"Хи-хи-хи (смех)","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/rires-d-enfants-s1660.html"},{"name":"Лопаем пузырчатую плёнку","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/papier-bulle-eclatements-s0462.html"},{"name":"Большая пружина","author":"Joseph SARDIN","license":"CC0 1.0","url":"https://lasonotheque.org/gros-ressort-s0206.html"}];
+/* STUDIO_SOUND_PACK_V35 */
+Object.assign(RECORDINGS,{"castanet":{"root":null,"sr":32000,"offset":2679010,"length":20480},"bongo":{"root":null,"sr":32000,"offset":2699490,"length":35200},"cowbell":{"root":null,"sr":32000,"offset":2734690,"length":41600},"cabasa":{"root":null,"sr":32000,"offset":2776290,"length":25600},"toyDrum":{"root":null,"sr":32000,"offset":2801890,"length":35200},"musicBox":{"root":72,"sr":32000,"offset":2837090,"length":83200},"marimba":{"root":60,"sr":32000,"offset":2920290,"length":80000},"toyPiano":{"root":72,"sr":32000,"offset":3000290,"length":80000},"pluckBass":{"root":38,"sr":32000,"offset":3080290,"length":73600},"toyOrgan":{"root":60,"sr":32000,"offset":3153890,"length":92800},"steelpan":{"root":72,"sr":32000,"offset":3246690,"length":86400},"bottleFlute":{"root":72,"sr":32000,"offset":3333090,"length":73600},"funBoing":{"root":null,"sr":32000,"offset":3406690,"length":49920},"funZip":{"root":null,"sr":32000,"offset":3456610,"length":70400},"funClick":{"root":null,"sr":32000,"offset":3527010,"length":13292},"funToyDuck":{"root":null,"sr":32000,"offset":3540302,"length":57600},"funTada":{"root":72,"sr":32000,"offset":3597902,"length":70400},"funWindup":{"root":null,"sr":32000,"offset":3668302,"length":51200},"funRubber":{"root":null,"sr":32000,"offset":3719502,"length":28800},"funWhirl":{"root":null,"sr":32000,"offset":3748302,"length":51200},"funRobot":{"root":null,"sr":32000,"offset":3799502,"length":54400},"funPop":{"root":null,"sr":32000,"offset":3853902,"length":12800},"funSqueak":{"root":null,"sr":32000,"offset":3866702,"length":17280},"funBloop":{"root":null,"sr":32000,"offset":3883982,"length":61440},"funToyHorn":{"root":null,"sr":32000,"offset":3945422,"length":11520},"funGiggle":{"root":null,"sr":32000,"offset":3956942,"length":104320},"funBubble":{"root":null,"sr":32000,"offset":4061262,"length":15360},"funSpring":{"root":null,"sr":32000,"offset":4076622,"length":71680}});
+const NEW_EFFECTS={"castanet":{"pattern":[0,3,6,8,11,14],"notes":[],"root":null,"amp":0.55,"cat":"beat","base":null},"bongo":{"pattern":[0,3,5,8,11,13],"notes":[],"root":null,"amp":0.59,"cat":"beat","base":null},"cowbell":{"pattern":[0,4,7,8,12,15],"notes":[],"root":null,"amp":0.43,"cat":"beat","base":null},"cabasa":{"pattern":[1,3,5,7,9,11,13,15],"notes":[],"root":null,"amp":0.39,"cat":"beat","base":null},"toyDrum":{"pattern":[0,4,8,12,14],"notes":[],"root":null,"amp":0.57,"cat":"beat","base":null},"musicBox":{"pattern":[0,3,6,8,11,14],"notes":[0,4,7,0,9,4],"root":72,"amp":0.38,"cat":"music","base":72},"marimba":{"pattern":[0,2,5,8,10,13,15],"notes":[0,7,4,0,9,7,4],"root":60,"amp":0.48,"cat":"music","base":60},"toyPiano":{"pattern":[0,4,7,8,10,14],"notes":[0,4,7,9,7,4],"root":72,"amp":0.37,"cat":"music","base":72},"pluckBass":{"pattern":[0,3,6,8,11,14],"notes":[0,0,7,-3,-3,5],"root":38,"amp":0.53,"cat":"music","base":48},"toyOrgan":{"pattern":[0,4,8,12],"notes":[0,7,9,4],"root":60,"amp":0.4,"cat":"music","base":60},"steelpan":{"pattern":[0,3,6,8,11,14],"notes":[0,7,4,9,7,4],"root":72,"amp":0.41,"cat":"music","base":60},"bottleFlute":{"pattern":[0,3,6,10,13],"notes":[7,4,7,9,4],"root":72,"amp":0.41,"cat":"music","base":60},"funPop":{"pattern":[0,4,7,10,15],"notes":[],"root":null,"amp":0.54,"cat":"fun","base":null},"funBoing":{"pattern":[0,8],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null},"funSqueak":{"pattern":[0,5,8,13],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null},"funBloop":{"pattern":[0,8],"notes":[],"root":null,"amp":0.43,"cat":"fun","base":null},"funZip":{"pattern":[0,8],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null},"funClick":{"pattern":[0,5,8,13],"notes":[],"root":null,"amp":0.43,"cat":"fun","base":null},"funToyHorn":{"pattern":[0,6,10],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null},"funToyDuck":{"pattern":[0,8],"notes":[],"root":null,"amp":0.42,"cat":"fun","base":null},"funGiggle":{"pattern":[0,8],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null},"funTada":{"pattern":[0,8],"notes":[0,7],"root":72,"amp":0.45,"cat":"fun","base":72},"funBubble":{"pattern":[0,5,10],"notes":[],"root":null,"amp":0.44,"cat":"fun","base":null},"funWindup":{"pattern":[0,8],"notes":[],"root":null,"amp":0.4,"cat":"fun","base":null},"funRubber":{"pattern":[0,6,10],"notes":[],"root":null,"amp":0.42,"cat":"fun","base":null},"funSpring":{"pattern":[0,8],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null},"funWhirl":{"pattern":[0,8],"notes":[],"root":null,"amp":0.36,"cat":"fun","base":null},"funRobot":{"pattern":[0,8],"notes":[],"root":null,"amp":0.38,"cat":"fun","base":null}};
+const sampleCache=new Map();
+const sampleAliases={fairy:'harp',spark:'bell',crystal:'crystal',rainbow:'crystal',dream:'flute'};
+const sampleKey=id=>sampleAliases[id]||id;
+// Each recording is a separate immutable small PCM clip; no whole-bank wait.
+const samplePending=new Map();
+function ensureSample(key,priority='high'){
+ if(!RECORDINGS[key]||sampleCache.has(key))return Promise.resolve();
+ if(samplePending.has(key))return samplePending.get(key);
+ const entry=RECORDINGS[key];
+ const promise=fetch('./assets/studio-v50/'+key+'.pcm',{credentials:'same-origin',cache:'default',priority}).then(async r=>{if(!r.ok)throw Error('Не удалось загрузить звук. Попробуй снова.');const bytes=await r.arrayBuffer();
+  if(bytes.byteLength!==entry.length)throw Error('Звук повреждён. Попробуй снова.');
+  const view=new DataView(bytes),data=new Float32Array(bytes.byteLength/2);
+  for(let i=0;i<data.length;i++)data[i]=view.getInt16(i*2,true)/32768;
+  sampleCache.set(key,{data,root:entry.root,sr:entry.sr||22050});
+ }).finally(()=>{samplePending.delete(key);setPadLoading(key,false)});
+ samplePending.set(key,promise);setPadLoading(key,true);return promise;
+}
+let voiceLoadTask=null;
+async function ensureSound(id,priority='high'){if(!id)return;if(id.startsWith('voice-')){if(!voices.has(id))await voiceLoadTask;if(!voices.has(id))throw Error('Эта запись ещё недоступна.');return;}return ensureSample(sampleKey(id),priority);}
+function setPadLoading(key,active){for(const b of document.querySelectorAll('.pad[data-sound]'))if(sampleKey(b.dataset.sound)===key){b.toggleAttribute('data-loading',active);b.setAttribute('aria-busy',String(active));}}
+function licensedSample(key){return sampleCache.get(key)||null;}
+function soundReady(id){return !id||!RECORDINGS[sampleKey(id)]||sampleCache.has(sampleKey(id));}
+async function ensureRows(r){const solo=r.some(x=>x.solo&&x.sound&&!x.muted);await Promise.all(r.filter(x=>x.sound&&!x.muted&&(!solo||x.solo)).map(x=>ensureSound(x.sound)));}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+const offsets=[0,7,9,4,0,9,7,4];
+const REAL_ANIMALS=new Set(['meow','woof','baa','neigh','chirp','purr','frog','duck']);
+const animalPitch=[-.35,1.35,.2,-1.35,.85,-2.05];
+const animalAmp={meow:.64,woof:.57,baa:.62,neigh:.58,chirp:.58,purr:.66,frog:.60,duck:.60};
+
+function makeBuffer(id,pet,bpm,voice=null,oneShot=false){
+ const beat=60/bpm,step=beat/2,petInfo=PETS[pet],tone=petInfo.tone,reg=petInfo.register,len=Math.round(rate*beat*8),out=new Float32Array(len);
+ let seed=12713+pet*137+id.split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+ const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return ((seed>>>0)/4294967296)*2-1;};
+ function add(index,val){if(index>=0&&index<len)out[index]+=val;}
+ // Pitch and timbre change with the animal, while the arrangement remains in key.
+ function sampled(key,t,dur,amp,semitones,ambient=false){
+  const sample=licensedSample(key);if(!sample)return false;
+  const data=sample.data,start=Math.round(t*rate),speed=Math.pow(2,semitones/12)*sample.sr/rate,n=Math.min(Math.round(dur*rate),len-start);
+  if(n<=0)return true;
+  const maxN=ambient?n:Math.min(n,Math.floor((data.length-2)/speed));
+  let prev=0,coeff=.22+tone*.70,realAnimal=REAL_ANIMALS.has(key);
+  const cross=Math.min(1200,Math.floor(data.length/6)),period=Math.max(2,data.length-cross-2);
+  for(let i=0;i<maxN;i++){
+   let x=i*speed; if(ambient)x%=period;
+   const a=Math.floor(x),frac=x-a;let v=(data[a]||0)*(1-frac)+(data[a+1]||0)*frac;
+   // Blend a tail into the beginning instead of clicking on long-recording loops.
+   if(ambient&&x<cross){const mix=x/cross;v=v*mix+(data[Math.min(data.length-1,period+a)]||0)*(1-mix);}
+   prev+=coeff*(v-prev);
+   const env=Math.min(1,(i+1)/(ambient?400:45),(maxN-i)/(ambient?800:Math.min(800,Math.max(120,maxN*.14))));
+   // Animal calls stay natural: essentially dry audio, no wavering tremolo or heavy filtering.
+   const timbre=(realAnimal||Object.hasOwn(NEW_EFFECTS,key)) ? v*(.93+tone*.055)+prev*(.07-tone*.055) : (prev*(1-tone*.32)+v*(tone*.32))*(1+.012*Math.sin(TAU*(3+tone*3)*i/rate));
+   add(start+i,timbre*amp*env);
+  }
+  return true;
+ }
+ function note(t,m,dur,amp,style='soft',glide=0){
+  const key=sampleKey(id),s=licensedSample(key);
+  if(s&&s.root!=null){sampled(key,t,dur,amp*1.1,m+reg-s.root);return;}
+
+  const n=Math.max(2,Math.floor(dur*rate)),start=Math.round(t*rate),pitch=hz(m+reg),att=style==='bow'||style==='air'?.065:.008;
+  let phase=0,mod=0;const variant=1+tone*.7;
+  for(let i=0;i<n&&start+i<len;i++){
+   const x=i/rate,k=i/n,fade=Math.min(1,x/att,(n-i)/(rate*.05)),decay=style==='pluck'||style==='bell'?Math.exp(-k*3.1):style==='bow'||style==='air'?Math.pow(Math.sin(Math.PI*k),.52):Math.exp(-k*1.25);
+   phase+=TAU*pitch*(1+glide*k+(.003+tone*.003)*Math.sin(TAU*(4+tone*3)*x))/rate;
+   const s=Math.sin(phase),h=Math.sin(phase*2+tone*.34),third=Math.sin(phase*3.01),pop=Math.sin(phase+Math.sin(phase*variant)*.9*(1-k));
+   let y=style==='bell'?.65*s+.19*Math.sin(phase*2.7)+.13*Math.sin(phase*4.15):
+    style==='pluck'?.63*s+.22*h+.10*third:
+    style==='bow'?.52*s+.22*h+.15*third+.055*Math.sin(phase*4):
+    style==='air'?.84*s+.08*h+.015*rnd():
+    style==='voice'?.52*pop+.24*h+.11*third:style==='bass'?.78*s+.14*h: .72*s+.14*h+.09*third;
+   // Different overtone balances for the six animals, without drifting out of key.
+   y=y*(1-.18*tone)+.15*tone*Math.sin(phase*2.01)+.048*(1-tone)*Math.sin(phase*4);
+   add(start+i,y*amp*fade*decay);
+  }
+ }
+ function hit(t,type,amp=.6){
+  const start=Math.round(t*rate),duration={kick:.25,snare:.22,clap:.15,hat:.085,shaker:.14,tamb:.19,wood:.13,beatbox:.16,steps:.15}[type]||.12;
+  if(licensedSample(type)){sampled(type,t,Math.min(.8,beat*.95),amp,reg*.26+(tone-.5)*3);return;}
+  const n=Math.round(duration*rate);let phase=0,last=0;
+  for(let i=0;i<n&&start+i<len;i++){
+   const x=i/rate,k=i/n,fade=Math.min(1,i/32,(n-i)/450),noise=rnd(),hi=noise-last;last=noise;
+   let y=0;
+   if(type==='kick'){phase+=TAU*(46+tone*37+160*Math.exp(-x*39))/rate;y=.92*Math.sin(phase)*Math.exp(-x*16)+noise*.10*Math.exp(-x*100);}
+   else if(type==='snare')y=(noise*.68+Math.sin(TAU*(160+tone*100)*x)*.35*Math.exp(-x*25))*Math.exp(-x*19);
+   else if(type==='clap')y=hi*.45*(Math.exp(-Math.abs(x-.014)*135)+Math.exp(-Math.abs(x-.038)*135)+.4*Math.exp(-x*17));
+   else if(type==='hat'||type==='shaker')y=hi*.37*Math.exp(-k*(type==='hat'?6:3))*(.7+tone*.3);
+   else if(type==='tamb')y=(noise*.26+.25*Math.sin(TAU*(1050+tone*500)*x)+.18*Math.sin(TAU*1669*x))*Math.exp(-x*18);
+   else if(type==='beatbox')y=(Math.sin(TAU*(75+tone*68)*x-x*x*280)*.60+hi*.26)*Math.exp(-x*23);
+   else y=(Math.sin(TAU*(410+tone*450)*x)*.55+.22*Math.sin(TAU*(820+tone*300)*x)+noise*.13)*Math.exp(-x*36);
+   add(start+i,y*amp*fade);
+  }
+ }
+ const at=(p,fn)=>p.forEach((v,i)=>fn(v*step,i,v));
+ const melody=(pattern,style,base=60,d=.88,amp=.55)=>at(pattern,(t,i,v)=>note(t,base+offsets[i%offsets.length],Math.min(d*beat,(16-v)*step),amp,style));
+ if(voice){ // Recorded sample is resampled into the animal's register and loop stays beat-aligned.
+  const every=[0,8],ratio=Math.pow(2,reg/12)*(1+tone*.045);
+  at(every,t=>{
+   const start=Math.round(t*rate),n=Math.min(Math.floor(voice.length/ratio*rate/voice.sampleRate),Math.floor(beat*3.9*rate));
+   for(let i=0;i<n;i++){const u=i/rate*voice.sampleRate*ratio,j=Math.floor(u),a=u-j;const sm=(voice.data[j]||0)*(1-a)+(voice.data[j+1]||0)*a;add(start+i,sm*.78*Math.min(1,i/200,(n-i)/500));}
+  });
+ }else if(NEW_EFFECTS[id]){
+  const cfg=NEW_EFFECTS[id];
+  const sample=licensedSample(id);
+  const pattern=oneShot?[0]:cfg.pattern;
+  at(pattern,(t,i,v)=>{
+   const next=pattern[i+1]??16;
+   // Natural acoustics: musical samples stay in key, toy sounds retain near-original pitch.
+   // Preserve the laugh's human quality, rather than pitch-shifting it into an exaggerated squeak.
+   let pitch=(cfg.base??cfg.root??60)+(cfg.notes[i%Math.max(1,cfg.notes.length)]||0)+reg;
+   while(pitch>84)pitch-=12; while(pitch<40)pitch+=12;
+   const shift=cfg.root!=null?pitch-cfg.root:
+     id==='funGiggle'?[-.28,.45,.12,-.45,.29,-.6][pet]:
+     [-.4,1.15,.18,-1.15,.72,-1.45][pet];
+   const length=sample.data.length/sample.sr/Math.pow(2,shift/12);
+   // Keep rhythm aligned at all BPMs; let melodic tails ring through the next sound for warmth.
+   const bound=(cfg.root!=null?Math.min((16-v)*step,(next-v+2.6)*step):(next-v)*step*.99);
+   sampled(id,t,Math.min(length,bound),cfg.amp*(i%2?.86:1),shift);
+  });
+ }else if(['meow','woof','baa','neigh','chirp','purr','frog','duck','jewsharp','windchime'].includes(id)&&licensedSample(id)){
+  const patterns={meow:[0,6,10],woof:[0,3,8,13],baa:[0,8],neigh:[0],chirp:[0,8],purr:[0],frog:[0,4,8,12],duck:[0,5,10],jewsharp:[0,3,6,8,11,14],windchime:[0,8]};
+  const pattern=oneShot?[0]:patterns[id];at(pattern,(t,i,v)=>{
+   const next=pattern[i+1]??16,maximum=(next-v)*step*.98,real=REAL_ANIMALS.has(id);
+   const shift=real?animalPitch[pet]+(oneShot?0:(i%2?.13:-.13)):reg*.22+(tone-.5)*2;
+   const a=licensedSample(id),duration=a.data.length/a.sr/Math.pow(2,shift/12);
+   // No repeated clipping of a bird phrase or a dog's bark. At high tempo, leave sufficient beat spacing.
+   sampled(id,t,Math.min(maximum,duration),real?animalAmp[id]:.58,shift);
+  });
+ }else if(['rain','water','waves','wind','fire','leaves','crickets'].includes(id)&&licensedSample(id)){
+  sampled(id,0,len/rate,.29,reg*.13+(tone-.5)*2,true);
+ }else if(['kick','snare','clap','hat','shaker','tamb','beatbox','wood','steps'].includes(id)){
+  const patterns={kick:[0,4,7,8,12,15],snare:[4,12],clap:[4,12,15],hat:[0,2,4,6,8,10,12,14],shaker:[1,3,5,7,9,11,13,15],tamb:[2,6,10,14],beatbox:[0,3,5,8,11,13],wood:[0,3,10,15],steps:[0,4,8,12]};
+  at(patterns[id],(t,i)=>hit(t,id,i%2?.46:.63));
+ }else if(id==='bass'){at([0,4,8,12],(t,i)=>note(t,48+[0,7,9,5][i],beat*1.3,.52,'bass'));}
+ else if(id==='piano'||id==='celesta'){melody([0,2,4,7,8,10,12,15],id==='piano'?'pluck':'bell',60,.7,.52);}
+ else if(id==='harp'||id==='fairy'){melody([0,1,3,5,8,9,11,14],'pluck',60,1.1,.42);}
+ else if(id==='flute'||id==='whistle'){melody([1,4,7,10,13],'air',60,1.3,.42);}
+ else if(id==='violin'){melody([0,4,8,12],'bow',60,1.8,.43);}
+ else if(id==='ukulele'){at([0,3,6,8,11,14],(t,i)=>{const chord=i<3?[60,64,67]:[57,60,64];chord.forEach((m,j)=>note(t+j*.018,m,beat*.69,.28,'pluck'));});}
+ else if(id==='xylophone'||id==='bell'||id==='crystal'||id==='spark'||id==='windchime'){melody(id==='spark'?[1,7,9,15]:[2,5,8,13],'bell',72,.9,.34);}
+ else if(id==='kalimba'){melody([0,2,5,8,10,13,15],'pluck',64,.9,.42);}
+ else if(id==='accordion'){melody([0,3,6,8,11,14],'voice',60,.9,.35);}
+ else if(id==='jewsharp'){at([0,2,5,8,10,13],(t,i)=>note(t,48+(i%3)*7,beat*.58,.56,'voice',-.05));}
+ else if(id==='meow'||id==='woof'||id==='baa'||id==='neigh'||id==='chirp'||id==='purr'||id==='frog'||id==='duck'){
+  const params={meow:[60,.80,-.18,[0,6,10]],woof:[47,.31,-.27,[0,3,8,13]],baa:[54,.96,-.06,[2,9]],neigh:[56,1.4,-.23,[0,8]],chirp:[76,.25,.27,[1,3,6,10,14]],purr:[43,.65,.025,[0,4,8,12]],frog:[47,.46,-.10,[2,6,10,14]],duck:[53,.35,-.10,[0,3,9,13]]}[id];
+  at(params[3],(t,i,v)=>{note(t,params[0]+[0,4,7,0][i%4],Math.min(params[1]*beat,(16-v)*step),.45,id==='chirp'?'air':'voice',params[2]);if(id==='woof'||id==='duck'||id==='frog')hit(t,'wood',.10);});
+ }else if(id==='bubbles'||id==='comet'||id==='rainbow'){at([0,3,6,9,12,15],(t,i,v)=>note(t,72+offsets[i],Math.min(beat*.55,(16-v)*step),.32,'bell',id==='comet'?-.38:.18));}
+ else if(id==='dream'){[60,64,67,72].forEach((m,i)=>note(i*beat*.15,m,beat*3.8,.15,'air'));[57,60,64,69].forEach((m,i)=>note(beat*4+i*beat*.15,m,beat*3.5,.15,'air'));}
+ else {
+  let prev=0,last=0;for(let i=0;i<len;i++){const x=i/rate,k=i/len,v=rnd(),f=Math.min(1,k*35,(1-k)*35);prev=prev*.96+v*.04;
+   const n=id==='waves'?prev*(.32+.25*Math.sin(TAU*x/2.5)):id==='wind'?prev*(.28+.13*Math.sin(TAU*x*.49)):id==='rain'?(v-last)*.075+prev*.15:id==='leaves'?v*.06*(.5+.5*Math.sin(TAU*x*.9)):id==='fire'?(Math.abs(v)>.985?v*.21:0)+prev*.14:id==='water'?prev*.18+.03*Math.sin(TAU*x*(600+tone*200)):id==='crickets'?Math.sin(TAU*x*(2050+tone*650))*.06*Math.pow(Math.max(0,Math.sin(TAU*x*3)),7):0;
+   add(i,n*f);last=v;}
+  if(id==='water')melody([2,5,10,13],'bell',72,.24,.14);
+ }
+ // Preserve headroom and eliminate seam clicks.
+ const ramp=Math.min(130,Math.floor(len/4));for(let i=0;i<ramp;i++){out[i]*=i/ramp;out[len-1-i]*=i/ramp;}
+ let peak=0,energy=0;for(const x of out){peak=Math.max(peak,Math.abs(x));energy+=x*x;}const rms=Math.sqrt(energy/len);const level=rms>0?clamp((voice?.13:.05)/rms,.65,voice?3.5:2.4):1;const g=Math.min(level,.86/Math.max(.00001,peak));if(Math.abs(g-1)>.001)for(let i=0;i<len;i++)out[i]*=g;
+ return out;
+}
+const voices=new Map();
+let audio=null,master=null,bus=null,recordDest=null,playing=false,startAt=0,bpm=100,volume=.6,djMode=false;
+const sources=new Map(),cache=new Map(),trackLoads=new Map();let playEpoch=0;
+const voiceLevel=id=>clamp(Number.isFinite(voices.get(id)?.level)?voices.get(id).level:1.2,0,2);
+const trackGain=id=>id?.startsWith('voice-')?.76*voiceLevel(id):id==='meow'?.50:.32;
+function makeContext(){
+ if(audio)return audio;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Этот браузер не поддерживает звук.');
+ audio=new AC();master=audio.createGain();master.gain.value=volume*.8;
+ bus=audio.createDynamicsCompressor();bus.threshold.value=-16;bus.knee.value=20;bus.ratio.value=5;bus.attack.value=.012;bus.release.value=.25;
+ const ceiling=audio.createWaveShaper();const curve=new Float32Array(4097);for(let i=0;i<curve.length;i++){const x=i/(curve.length-1)*2-1,a=Math.abs(x);curve[i]=Math.sign(x)*(a<=.90?a:.90+.08*Math.tanh((a-.90)/.08));}ceiling.curve=curve;ceiling.oversample='none';
+ master.connect(bus);bus.connect(ceiling);ceiling.connect(audio.destination);recordDest=audio.createMediaStreamDestination();ceiling.connect(recordDest);return audio;
+}
+async function wake(){const a=makeContext();if(a.state==='suspended'||a.state==='interrupted')await a.resume();return a;}
+// Repeat mode makes a dense, continuous background from a short source.
+function makeContinuousBuffer(id,pet,tempo,voice=null){
+ const len=Math.round(rate*60/tempo*8),out=new Float32Array(len);
+ const sample=voice?{data:voice.data,sr:voice.sampleRate,root:null}:licensedSample(sampleKey(id));
+ let raw=sample?.data,sr=sample?.sr||rate;
+ if(!raw?.length){
+  raw=makeBuffer(id,pet,tempo,voice,true);sr=rate;
+ }
+ let peak=0;for(let i=0;i<raw.length;i++)peak=Math.max(peak,Math.abs(raw[i]));
+ if(!peak)return out;
+ // Remove silent padding but preserve natural reverb and transient.
+ let first=0,last=raw.length-1,gate=peak*.018;
+ while(first<last&&Math.abs(raw[first])<gate)first++;
+ while(last>first&&Math.abs(raw[last])<gate)last--;
+ if(!sample){const silence=Math.round(sr*.065);let quiet=0;for(let j=first;j<last;j++){quiet=Math.abs(raw[j])<gate?quiet+1:0;if(quiet>=silence&&j-first>sr*.09){last=j-quiet+1;break;}}}
+ first=Math.max(0,first-Math.round(sr*.015));last=Math.min(raw.length-1,last+Math.round(sr*.035));
+ const shift=sample?.root!=null?((12-(sample.root%12))%12+6)%12-6:((id==='funGiggle'?[-.28,.45,.12,-.45,.29,-.6]:[-.4,1.15,.18,-1.15,.72,-1.45])[pet]||0);
+ const speed=sr/rate*Math.pow(2,shift/12),clipLen=Math.max(1,Math.min(len+Math.round(rate*.03),Math.floor((last-first+1)/speed)));
+ const clip=new Float32Array(clipLen);
+ for(let j=0;j<clipLen;j++){const v=first+j*speed,a=Math.floor(v),f=v-a;clip[j]=(raw[a]||0)*(1-f)+(raw[a+1]||0)*f;}
+ // Long effects overlap smoothly; very short transient sounds keep a musical pulse.
+ const repeats=clamp(Math.round(len/Math.max(rate*.15,clipLen*.9)),1,32);
+ const interval=len/repeats,overlap=Math.max(1,Math.min(Math.round(rate*.025),Math.round(clipLen*.08),Math.round(interval*.15)));
+ for(let c=0;c<repeats;c++){
+  const start=Math.round(c*interval),next=c===repeats-1?len:Math.round((c+1)*interval);
+  const dur=Math.min(clipLen,next-start+overlap);
+  for(let j=0;j<dur;j++){
+   const fadeIn=Math.min(1,j/overlap),fadeOut=Math.min(1,(dur-1-j)/overlap);
+   const v=clip[j]*Math.max(0,Math.min(fadeIn,fadeOut));out[(start+j)%len]+=v;
+  }
+ }
+ // Keep the layer gentle with bounded gain, preserving the original recording.
+ let power=0,mx=0;for(const x of out){power+=x*x;mx=Math.max(mx,Math.abs(x));}
+ const gain=Math.min(voice?3.5:1.7,(voice?.14:.065)/Math.max(.0001,Math.sqrt(power/len)),.85/Math.max(.0001,mx));
+ for(let j=0;j<len;j++)out[j]*=gain;
+ return out;
+}
+function makeTrackBuffer(id,pet,tempo,voice,continuous){return continuous?makeContinuousBuffer(id,pet,tempo,voice):makeBuffer(id,pet,tempo,voice);}
+function bufferFor(id,pet,continuous=false){
+ const key=id+'|'+pet+'|'+bpm+'|'+Number(continuous);
+ if(cache.has(key)){const b=cache.get(key);cache.delete(key);cache.set(key,b);return b;}
+ if(id.startsWith('voice-')&&!voices.has(id))throw Error('Этот голос ещё не загружен.');
+ const data=makeTrackBuffer(id,pet,bpm,voices.get(id)?.pcm,continuous),buf=audio.createBuffer(1,data.length,rate);buf.copyToChannel(data,0);cache.set(key,buf);
+ if(cache.size>22)cache.delete(cache.keys().next().value);return buf;
+}
+function stopTrack(i,fast=false){
+ const row=sources.get(i);if(!row)return;
+ try{const t=audio.currentTime,fade=(!fast&&djMode)?.14:.045;row.gain.gain.cancelScheduledValues(t);row.gain.gain.setTargetAtTime(0,t,fade/5);row.src.stop(t+fade);}catch{}
+ sources.delete(i);
+}
+function startTrack(i,id,muted,solo,anySolo,continuous=false){
+ stopTrack(i);
+ if(!id||muted||(anySolo&&!solo))return;
+ const buffer=bufferFor(id,i,continuous),src=audio.createBufferSource(),gain=audio.createGain();
+ src.buffer=buffer;src.loop=true;src.connect(gain);gain.connect(master);
+ const now=audio.currentTime,when=Math.max(startAt,now+.025),fade=djMode?.12:.03,offset=((when-startAt)%buffer.duration+buffer.duration)%buffer.duration;
+ gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(trackGain(id),when+fade);
+ src.start(when,offset);sources.set(i,{src,gain,id,continuous});
+ src.onended=()=>{try{src.disconnect();gain.disconnect();}catch{}};
+}
+let latestTrackRows=[];
+function syncTracks(rows){
+ latestTrackRows=rows;
+ if(!playing||!audio||audio.state==='closed')return;const any=rows.some(x=>x.solo&&x.sound&&!x.muted);
+ rows.forEach((r,i)=>{
+  const need=r.sound&&!r.muted&&(!any||r.solo),continuous=!!r.continuous;
+  if(!need){trackLoads.delete(i);stopTrack(i);return;}
+  if(sources.get(i)?.id===r.sound&&sources.get(i)?.continuous===continuous){trackLoads.delete(i);return;}
+  const id=r.sound,signature=id+'|'+continuous+'|'+bpm;
+  if(trackLoads.get(i)?.signature===signature)return;
+  stopTrack(i);const ticket={signature};trackLoads.set(i,ticket);const epoch=playEpoch;
+  // Defer CPU arrangement work; taps, selection and stop remain usable during downloads.
+  ensureSound(id).then(()=>new Promise(ok=>setTimeout(ok,0))).then(()=>{
+   if(!playing||epoch!==playEpoch||trackLoads.get(i)!==ticket)return;
+   trackLoads.delete(i);const live=latestTrackRows[i],soloNow=latestTrackRows.some(x=>x.solo&&x.sound&&!x.muted);if(!live||live.sound!==id||live.muted||(soloNow&&!live.solo)||!!live.continuous!==continuous)return;startTrack(i,id,false,false,false,continuous);if(trackLoads.size===0)status('Твой оркестр играет! Можно менять звуки прямо сейчас.');
+  }).catch(e=>{if(trackLoads.get(i)===ticket){trackLoads.delete(i);status(e.message||'Звук не загрузился. Нажми ещё раз.');}});
+ });
+}
+function stopAll(){playEpoch++;trackLoads.clear();for(const i of [...sources.keys()])stopTrack(i,true);playing=false;}
+let previews=[],previewEpoch=0,currentPreview=null;
+function stopPreviews(){previewEpoch++;for(const s of previews)try{s.stop();}catch{}previews=[];currentPreview=null;}
+async function preview(id,pet,continuous=false){
+ stopPreviews();const epoch=previewEpoch;
+ await wake();if(epoch!==previewEpoch||playing||document.hidden)return null;if(!soundReady(id))status('♪ Загружаю '+(sound(id)?.name||'звук')+'…');
+ await ensureSound(id);if(epoch!==previewEpoch||playing||document.hidden)return null;
+ let b,duration;
+ if(!continuous&&((REAL_ANIMALS.has(id)||(NEW_EFFECTS[id]?.cat==='fun'&&NEW_EFFECTS[id]?.root==null))&&licensedSample(id))){
+  const a=licensedSample(id),shift=REAL_ANIMALS.has(id)?animalPitch[pet]:
+    id==='funGiggle'?[-.28,.45,.12,-.45,.29,-.6][pet]:[-.4,1.15,.18,-1.15,.72,-1.45][pet];
+  const speed=Math.pow(2,shift/12),x=makeBuffer(id,pet,100,null,true),n=Math.ceil((a.data.length/a.sr/speed+.05)*rate);
+  b=audio.createBuffer(1,n,rate);b.copyToChannel(x.subarray(0,n),0);duration=b.duration;
+ }else{b=bufferFor(id,pet,continuous);duration=Math.min(b.duration,id.startsWith('voice-')?5:2.4);}
+ const src=audio.createBufferSource(),g=audio.createGain();src.buffer=b;src.connect(g);g.connect(master);
+ const gain=id.startsWith('voice-')?.85*voiceLevel(id):id==='meow'?1:.75;g.gain.value=gain;
+ const start=audio.currentTime+.012;if(NEW_EFFECTS[id]){g.gain.setValueAtTime(gain,start);g.gain.setValueAtTime(gain,start+Math.max(0,duration-.04));g.gain.linearRampToValueAtTime(0,start+duration);}
+ src.start(start);src.stop(start+duration);previews.push(src);currentPreview={id,gain:g,base:id.startsWith('voice-')?.85:id==='meow'?1:.75};
+ src.onended=()=>{try{src.disconnect();g.disconnect();}catch{};previews=previews.filter(x=>x!==src);if(currentPreview?.gain===g)currentPreview=null;};
+ if(epoch===previewEpoch)status(volume===0?'Громкость на нуле. Подними ползунок «Громкость».':PETS[pet].name+' играет: '+(sound(id)?.name||'звук')+'.');
+ return {b,start,end:start+duration};
+}
+async function rawVoicePreview(pcm,id,level){
+ stopPreviews();const epoch=previewEpoch;await wake();if(epoch!==previewEpoch||document.hidden)return;
+ const b=audio.createBuffer(1,pcm.length,pcm.sampleRate);b.copyToChannel(pcm.data,0);
+ const src=audio.createBufferSource(),g=audio.createGain();src.buffer=b;g.gain.value=.95*level;src.connect(g);g.connect(master);src.start();previews.push(src);currentPreview={id,gain:g,base:.95};
+ src.onended=()=>{previews=previews.filter(x=>x!==src);if(currentPreview?.gain===g)currentPreview=null;src.disconnect();g.disconnect();};
+}
+function liveVoiceGain(id,level){if(!audio)return;const now=audio.currentTime;for(const track of sources.values())if(track.id===id)track.gain.gain.setTargetAtTime(trackGain(id),now,.025);if(currentPreview?.id===id)currentPreview.gain.gain.setTargetAtTime(currentPreview.base*level,now,.025);}
+function waveFile(data,sampleRate){
+ const buf=new ArrayBuffer(44+data.length*2),v=new DataView(buf),s=(i,t)=>[...t].forEach((c,j)=>v.setUint8(i+j,c.charCodeAt(0)));
+ s(0,'RIFF');v.setUint32(4,buf.byteLength-8,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sampleRate,true);v.setUint32(28,sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,data.length*2,true);for(let i=0;i<data.length;i++)v.setInt16(44+2*i,clamp(data[i],-1,1)*32767,true);return new Blob([buf],{type:'audio/wav'});
+}
+</script>
+<script>const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
+const stateKey='cloudCastle.soundBands.v1',mixKey='cloudCastle.soundMixes.v1';
+let current=read(stateKey,{}),rows=PETS.map((_,i)=>({sound:typeof current?.rows?.[i]?.sound==='string'?current.rows[i].sound:null,muted:!!current?.rows?.[i]?.muted,solo:!!current?.rows?.[i]?.solo,continuous:!!current?.rows?.[i]?.continuous})),selected=clamp(Number(current.selected)||0,0,PETS.length-1),category='beat';
+bpm=clamp(Number(current.bpm)||100,72,140);volume=clamp(Number.isFinite(current.volume)?current.volume:.6,0,1);
+const status=t=>{$('status').textContent=t;};function persist(){save(stateKey,{rows,selected,bpm,volume});}
+function sound(id){return soundMap.get(id)||voices.get(id);}
+const svgs={
+ drum:'<ellipse cx="46" cy="27" rx="27" ry="12" fill="#ffefdc"/><path d="M19 27v25q26 15 54 0V27c-13 13-39 13-54 0Z" fill="#d59393"/><path d="M20 31l14 24 13-20 13 20 12-24M20 53q26 15 53 0" fill="none" stroke="#fff1d2" stroke-width="2.8"/><path d="M25 14l45 12M70 14L34 27" stroke="#9e795f" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="14" r="4" fill="#f3cf96"/><circle cx="70" cy="14" r="4" fill="#f3cf96"/>',
+ clap:'<path d="M28 56Q9 35 19 29L30 39 22 17q2-6 7-2l11 18-3-22q5-6 8 1l8 24 5-12q5-4 8 2l-1 22q-5 15-19 14Z" fill="#f5c5a6"/><path d="M63 48q13-8 9-17l-3-7M59 16l6-9M72 18l9-5M15 22l-5-7" fill="none" stroke="#a97a70" stroke-width="3" stroke-linecap="round"/>',
+ cymbal:'<ellipse cx="48" cy="35" rx="33" ry="9" fill="#dba85f"/><ellipse cx="48" cy="29" rx="33" ry="9" fill="#ffe1a0"/><path d="M48 22v-9M48 38v25M34 65l14-4 14 4M20 28q27 3 55 0" stroke="#a78064" fill="none" stroke-width="2.6"/><ellipse cx="48" cy="20" rx="8" ry="4" fill="#e1ae67"/>',
+ shaker:'<path d="M29 32l-7 29q3 6 9 2l11-25M58 31l9 29q6 4 9-2L66 29" fill="#d9a475"/><ellipse cx="36" cy="23" rx="14" ry="19" transform="rotate(18 36 23)" fill="#f2bcaf"/><ellipse cx="61" cy="22" rx="14" ry="19" transform="rotate(-18 61 22)" fill="#b4d7b6"/><path d="M25 19l21 8M50 24l21-7" stroke="#fff2bc" stroke-width="6"/>',
+ tamb:'<ellipse cx="48" cy="37" rx="30" ry="26" fill="#d59d76"/><ellipse cx="48" cy="35" rx="25" ry="21" fill="#fff3db"/><g fill="#eacb87"><ellipse cx="25" cy="21" rx="6" ry="4"/><ellipse cx="70" cy="21" rx="6" ry="4"/><ellipse cx="24" cy="50" rx="6" ry="4"/><ellipse cx="72" cy="50" rx="6" ry="4"/></g><path d="M48 22l4 9 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#e9bace"/>',
+ mouth:'<path d="M15 38q18-17 33-9 17-8 32 9-15 20-32 19-17 1-33-19Z" fill="#dc8a9e"/><path d="M21 39q28 10 54 0-22 13-54 0Z" fill="#fff0e7"/><path d="M36 17q8-11 13 0 7-11 14 0" fill="none" stroke="#dec78e" stroke-width="2.5"/>',
+ wood:'<rect x="17" y="13" width="21" height="46" rx="9" fill="#dcae84" transform="rotate(-27 28 36)"/><rect x="55" y="13" width="21" height="46" rx="9" fill="#e8c09b" transform="rotate(30 66 36)"/><path d="M27 21l8 32M66 21L59 53" stroke="#f8e4bc" stroke-width="3"/>',
+ piano:'<path d="M14 24q33-25 66 0v34H14z" fill="#cfa8d8"/><path d="M16 33h62v28H16z" fill="#fff5df"/><path d="M23 33v27M31 33v27M39 33v27M47 33v27M55 33v27M63 33v27M71 33v27" stroke="#bd9b9d"/><path d="M29 33v13M45 33v13M53 33v13M69 33v13" stroke="#825f91" stroke-width="4"/><path d="M21 59v8M72 59v8" stroke="#865e84" stroke-width="4"/>',
+ harp:'<path d="M25 61Q41 55 67 61M27 59l7-47Q65 15 68 61M34 12q-14-10-10 0" stroke="#b18654" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M37 18v40M43 22v36M49 29v29M55 38v20M61 49v9" stroke="#e9c985" stroke-width="1.7"/><path d="M33 63q16 4 35 0" stroke="#f4d9a2" stroke-width="3"/>',
+ flute:'<path d="M14 54L78 15" stroke="#d09c64" stroke-width="12" stroke-linecap="round"/><path d="M14 51L78 12" stroke="#fff0c4" stroke-width="3" stroke-linecap="round"/><path d="M19 51l5-3M35 41l2-1M46 35l2-1M57 28l2-1M68 21l2-1" stroke="#886b65" stroke-width="4" stroke-linecap="round"/>',
+ violin:'<path d="M43 32q-14-12-17 1-1 8 8 9-11 5-10 15 4 16 24 8 17-9 8-20 10-11-2-14l-2-2 12-24-5-3-14 27z" fill="#e0b689"/><path d="M58 7L42 52M62 9L46 54" stroke="#9b735b" stroke-width="1.5"/><path d="M35 49l16 5" stroke="#73595d" stroke-width="2.5"/><path d="M74 8L60 66" stroke="#a38270" stroke-width="3" stroke-linecap="round"/>',
+ xylo:'<path d="M19 54l52-40M19 62L79 25" stroke="#b78e72" stroke-width="4"/><g stroke-width="1.5"><rect x="14" y="39" width="18" height="24" rx="6" transform="rotate(-28 23 51)" fill="#f3b2b9"/><rect x="28" y="31" width="18" height="25" rx="6" transform="rotate(-28 37 43)" fill="#f7d99d"/><rect x="43" y="22" width="18" height="26" rx="6" transform="rotate(-28 52 35)" fill="#b9dacc"/><rect x="57" y="14" width="18" height="26" rx="6" transform="rotate(-28 66 27)" fill="#c7c3ee"/></g><path d="M21 9l42 48" stroke="#906b62" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="9" r="5" fill="#f3d09a"/>',
+ bell:'<path d="M32 17q16-10 31 0l6 27 9 10H17l9-10z" fill="#efcf91"/><path d="M38 20q10-6 19-2M29 44h36M18 54h58" stroke="#fff1c8" stroke-width="3" fill="none"/><circle cx="48" cy="59" r="6" fill="#ce9d67"/><path d="M42 13q6-10 12 0" stroke="#b58a54" stroke-width="4" fill="none"/>',
+ accordion:'<rect x="11" y="18" width="22" height="43" rx="6" fill="#d19bbc"/><rect x="65" y="18" width="20" height="43" rx="6" fill="#c3acd9"/><path d="M33 22h32v35H33z" fill="#f0c995"/><path d="M38 22v35M44 22v35M50 22v35M56 22v35M62 22v35" stroke="#b48b75" stroke-width="2"/><path d="M17 25h10M17 32h10M17 39h10M17 46h10M17 53h10" stroke="#fff3df" stroke-width="3"/><g fill="#fff2d6"><circle cx="74" cy="29" r="3"/><circle cx="74" cy="40" r="3"/><circle cx="74" cy="50" r="3"/></g>',
+ khomus:'<path d="M39 58c-12-6-21-17-20-30C19 9 31 3 46 10c17-10 30 1 31 18 2 17-10 27-21 32M42 55l-9-29q-2-4 3-5M54 55l10-29q1-4-3-5" stroke="#c5a2a3" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M49 13v46l10 3" stroke="#936d87" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ star:'<path d="M48 7l11 22 25 4-18 17 4 23-22-12-22 12 4-23-18-17 25-4z" fill="#ffe3a2"/><path d="M48 16l7 18 19 2-14 11 4 18-16-9-16 9 4-18-14-11 19-2z" fill="#fff6d8" stroke="none"/><path d="M16 10v12M10 16h12M77 12v13M70 18h14" stroke="#d7a5cb" stroke-width="2.4"/>',
+ bubble:'<circle cx="30" cy="40" r="22" fill="#d7eef6"/><circle cx="66" cy="25" r="14" fill="#f3d9ed"/><circle cx="69" cy="54" r="12" fill="#dbe9df"/><path d="M17 34q2-8 11-10M58 23q2-5 6-6M64 50l4-3" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>',
+ cloud:'<path d="M18 52q-10-18 6-23 5-22 23-19 14 0 18 17 17-3 19 13 3 16-15 19H31q-9 0-13-7z" fill="#eee7f5"/><path d="M26 39q3-10 14-9M55 26q6 1 8 7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ rainbow:'<path d="M16 62v-9a32 32 0 0164 0v9" fill="none" stroke="#e4a6b0" stroke-width="9"/><path d="M26 62V53a22 22 0 0144 0v9" stroke="#eed49b" stroke-width="9" fill="none"/><path d="M36 62v-9a12 12 0 0124 0v9" stroke="#a9cdb9" stroke-width="9" fill="none"/><ellipse cx="16" cy="63" rx="14" ry="8" fill="#fff5ea"/><ellipse cx="80" cy="63" rx="14" ry="8" fill="#fff5ea"/>',
+ gem:'<path d="M48 5l27 17 5 26-32 23L16 48l5-26z" fill="#b4d8e6"/><path d="M48 5L35 25l13 46 13-46z" fill="#e0f2f4"/><path d="M21 22l14 3 13-20 13 20 14-3M16 48l19-23M80 48L61 25" stroke="#91bfcf" fill="none"/>',
+ rain:'<path d="M19 41q-8-13 6-19 8-19 23-14 14-3 21 15 14 1 15 10-1 13-16 14H29q-8 0-10-6z" fill="#d8e3f0"/><path d="M27 51l-5 11M44 48l-4 18M60 51l-5 11M74 48l-5 13" stroke="#8ebbd3" stroke-width="4" stroke-linecap="round"/>',
+ wave:'<path d="M7 39q17-20 34-4 16 15 34-5 9 1 13 14v20H7Z" fill="#add3df"/><path d="M11 45q15-13 30-3 15 12 31-4M14 56q16-9 31 0t30-3" stroke="#f6f7ed" stroke-width="3" stroke-linecap="round" fill="none"/>',
+ leaf:'<path d="M48 61Q11 56 15 28Q23 14 53 15q10-6 25-10 2 38-18 49-6 5-12 7z" fill="#b0d1a7"/><path d="M35 67q13-22 37-45M45 47L26 37M54 38l4-20" stroke="#739f80" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ fire:'<path d="M48 8q-8 21-4 30 11-8 16-19 26 27 9 43-16 17-35 5-24-17-14-39 7 11 14 15-1-18 14-35z" fill="#f1b18d"/><path d="M48 40q16 14 12 24-11 10-22-2-3-9 10-22z" fill="#ffe5ab"/>',
+ bird:'<path d="M22 49q-8-25 8-35 16-8 25 9 21 5 23 23-6 22-35 22-20 0-21-19z" fill="#b9d9e3"/><path d="M20 34l-12 8 15 4" fill="#edb780"/><circle cx="32" cy="30" r="4" fill="#906e7d"/><path d="M39 46q10-10 24-2-5 13-18 13z" fill="#d9e9ee"/><path d="M44 68v5M57 68v5" stroke="#b18c75" stroke-width="2"/>',
+ duck:'<path d="M36 43q-10-27 5-37 16-6 21 11 4 8 0 13 14 7 23 22-6 16-37 17Q21 65 15 56l10-15z" fill="#f3d28b"/><path d="M40 23l-20 6 17 10" fill="#dfa47c"/><circle cx="46" cy="20" r="3" fill="#906e7d"/><path d="M51 46q10-3 17 8-9 8-21 3" fill="#fff0be"/>',
+ frog:'<path d="M19 55q-7-16 4-25-3-19 11-20 10 0 14 9 4-9 14-9 14 1 11 20 11 9 4 25-10 15-29 15T19 55z" fill="#b9d9a4"/><circle cx="34" cy="26" r="4" fill="#7c956d"/><circle cx="62" cy="26" r="4" fill="#7c956d"/><path d="M35 48q13 14 26 0" stroke="#77956e" stroke-width="2.5" fill="none"/>',
+ voice:'<rect x="37" y="8" width="22" height="42" rx="11" fill="#d4afe0"/><path d="M29 32v7q0 20 19 20t19-20v-7M48 59v10M36 70h24" stroke="#ab7da8" stroke-width="4" fill="none" stroke-linecap="round"/>'
+};
+Object.assign(svgs,{"castanet":"<path d=\"M23 17 Q38 10 43 29 L42 58 Q23 72 12 50 L14 29Z\" fill=\"#c88a65\"/><path d=\"M58 14 Q76 12 85 31 L82 52 Q69 69 53 55 L51 31Z\" fill=\"#e1ae78\"/><path d=\"M22 30 Q31 41 37 29 M61 31 Q68 39 76 29 M41 12 Q49 3 55 15\" fill=\"none\" stroke=\"#573d49\" stroke-width=\"2.8\"/>","cowbell":"<path d=\"M29 15Q48 7 67 15l15 47H15Z\" fill=\"#e3b87c\"/><ellipse cx=\"48\" cy=\"61\" rx=\"33\" ry=\"8\" fill=\"#9d7663\"/><path d=\"M35 17l-9 37M30 50h34\" stroke=\"#f8eaca\" fill=\"none\" stroke-width=\"3\"/><path d=\"M41 12V6h14v6\" stroke=\"#b18669\" fill=\"none\" stroke-width=\"4\"/>","musicbox":"<rect x=\"14\" y=\"34\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#cba4d5\"/><path d=\"M15 34l9-15h45l12 15z\" fill=\"#f3dbe9\"/><rect x=\"18\" y=\"40\" width=\"60\" height=\"19\" rx=\"6\" fill=\"#fcebd4\"/><path d=\"M42 20l5-12 5 12 12 2-9 7 4 11-12-7-11 7 4-11-9-7z\" fill=\"#e4b76a\"/><circle cx=\"70\" cy=\"50\" r=\"3\" fill=\"#b78e87\"/>","bottle":"<path d=\"M39 10h19v16l13 17v18q-23 13-46 0V43l14-17Z\" fill=\"#addbcf\"/><path d=\"M30 48q18 5 36 0v12q-19 10-36 0Z\" fill=\"#7dc4df\"/><path d=\"M41 12h15M37 39l-4 9\" stroke=\"#fff9df\" fill=\"none\" stroke-width=\"4\"/><path d=\"M67 11q8-10 15-1M67 19q8-3 13 3\" stroke=\"#d7a4ce\" stroke-width=\"2.5\" fill=\"none\"/>","spring":"<path d=\"M23 57Q42 74 64 58M26 51q42 16 42 1T28 37q-12-9 36-8t2-11L29 16\" stroke=\"#bd83be\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"24\" cy=\"15\" r=\"7\" fill=\"#f8d8a2\"/><circle cx=\"66\" cy=\"60\" r=\"7\" fill=\"#a6d9cd\"/>","toy":"<path d=\"M23 41c-12-21 7-30 20-20 18-21 43-6 34 14 9 23-8 36-30 31C24 71 8 55 23 41Z\" fill=\"#efb6c5\"/><ellipse cx=\"48\" cy=\"43\" rx=\"17\" ry=\"14\" fill=\"#fde7df\"/><circle cx=\"42\" cy=\"40\" r=\"3\" fill=\"#875a76\"/><circle cx=\"55\" cy=\"40\" r=\"3\" fill=\"#875a76\"/><path d=\"M43 49q6 5 12 0\" fill=\"none\" stroke=\"#875a76\" stroke-width=\"2\"/>","rocket":"<path d=\"M44 56q-22 4-28 15l14-26M61 52q4 12 20 9l-10-25\" fill=\"#e9b3c5\"/><path d=\"M27 48Q24 22 66 8q18 37-14 52Z\" fill=\"#c4b5e5\"/><circle cx=\"55\" cy=\"30\" r=\"10\" fill=\"#c5e8e8\"/><path d=\"M26 50q-7 6-16 21l25-13\" fill=\"#f1c57d\"/>","horn":"<path d=\"M15 36h17l43-22v49L32 45H15z\" fill=\"#e8bc79\"/><ellipse cx=\"77\" cy=\"38\" rx=\"8\" ry=\"25\" fill=\"#b88972\"/><rect x=\"11\" y=\"32\" width=\"19\" height=\"15\" rx=\"6\" fill=\"#dc99a8\"/><path d=\"M47 29l13-7M47 46l12 7\" stroke=\"#fce7bf\" fill=\"none\" stroke-width=\"3\"/>","smile":"<circle cx=\"48\" cy=\"37\" r=\"30\" fill=\"#ffe1a0\"/><path d=\"M25 29q8-11 15 0M56 29q8-11 15 0\" stroke=\"#8a6c76\" fill=\"none\" stroke-width=\"3\"/><path d=\"M30 40q18 18 36 0-5 24-18 25-13 0-18-25Z\" fill=\"#c289a0\"/><path d=\"M38 52q10 6 20 0\" stroke=\"#fff1df\" stroke-width=\"5\"/>","windup":"<path d=\"M47 7v15l-16 8-7 18 24 22 24-22-7-18-16-8V7Z\" fill=\"#bcaddf\"/><ellipse cx=\"48\" cy=\"35\" rx=\"31\" ry=\"13\" fill=\"#f2baaf\"/><ellipse cx=\"48\" cy=\"31\" rx=\"31\" ry=\"11\" fill=\"#f8dba5\"/><path d=\"M49 10h20v7\" stroke=\"#b38b70\" fill=\"none\" stroke-width=\"6\"/><path d=\"M24 50q24 12 48 0\" stroke=\"#fff3ba\" stroke-width=\"3\" fill=\"none\"/>","robot":"<rect x=\"18\" y=\"20\" width=\"60\" height=\"48\" rx=\"13\" fill=\"#bdb3df\"/><rect x=\"28\" y=\"27\" width=\"40\" height=\"28\" rx=\"9\" fill=\"#d9eae8\"/><circle cx=\"40\" cy=\"38\" r=\"5\" fill=\"#886b8e\"/><circle cx=\"56\" cy=\"38\" r=\"5\" fill=\"#886b8e\"/><path d=\"M41 48h14M48 20V9\" stroke=\"#8c779a\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"48\" cy=\"9\" r=\"5\" fill=\"#f6c885\"/><rect x=\"9\" y=\"34\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#e0b0c5\"/><rect x=\"76\" y=\"34\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#e0b0c5\"/>"});
+function iconArt(kind){
+ if(ART.portraits3d?.[kind]?.rest)return '<img class="iconArt" alt="" src="'+ART.portraits3d[kind].rest+'">';
+ if(kind==='horse'&&ART.portraits3d?.unicorn?.rest)return '<img class="iconArt" alt="" src="'+ART.portraits3d.unicorn.rest+'">';
+ return '<svg class="iconArt" aria-hidden="true" viewBox="0 0 96 76" xmlns="http://www.w3.org/2000/svg"><g stroke="#b88d87" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">'+(svgs[kind]||svgs.star)+'</g></svg>';
+}
+const tabGrid=$('tabs'),band=$('band'),pads=$('pads');document.querySelector('.stage').style.setProperty('--background','url("'+ART.background+'")');
+function statusPet(i){status(PETS[i].name+' · '+PETS[i].timbre+'. Выбери звук из сундучка.');}
+// Original 3D-rendered animation sprites, isolated on transparent backgrounds.
+// Keep the two mouth poses registered in the same 200x200 portrait coordinate space.
+function faceArt(id){
+ const pose=ART.portraits3d?.[id];
+ if(!pose)return '<span aria-hidden="true">✧</span>';
+ return '<svg class="portrait" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs>'
+ +'<radialGradient id="glass-'+id+'" cx=".34" cy=".2" r=".82"><stop offset="0" stop-color="#fffaf4" stop-opacity=".93"/><stop offset=".58" stop-color="#fff3ef" stop-opacity=".8"/><stop offset="1" stop-color="#c5aed2" stop-opacity=".56"/></radialGradient>'
+ +'<radialGradient id="pad-'+id+'" cx=".35" cy=".12" r="1"><stop offset="0" stop-color="#fffaf3"/><stop offset=".6" stop-color="#f3d9db"/><stop offset="1" stop-color="#bc94bf"/></radialGradient></defs>'
+ +'<circle class="medallion" cx="100" cy="93" r="82" fill="url(#glass-'+id+')"/><circle class="medallionInner" cx="100" cy="93" r="77"/>'
+ +'<g class="faceMotion"><g class="faceBob"><image class="mouthRest" x="5" y="0" width="190" height="180" href="'+pose.rest+'"/><image class="mouthOpen" x="5" y="0" width="190" height="180" href="'+pose.open+'"/></g></g>'
+ +'<g class="tapPad"><ellipse cx="157" cy="187" rx="26" ry="6" fill="#795777" opacity=".15"/><ellipse cx="157" cy="176" rx="26" ry="12" fill="url(#pad-'+id+')" stroke="#e9c7d0" stroke-width="1"/><ellipse cx="157" cy="172" rx="24" ry="8" fill="#fff1ea" stroke="#fff9f0" stroke-width="1"/><path d="M137 177q20 9 40 0" fill="none" stroke="#c5a6bf" stroke-width="1.2"/></g>'
+ +'<g class="tapPaw"><image x="122" y="128" width="67" height="62" href="'+pose.paw+'"/></g>'
+ +'<g class="gesturePaw"><image x="129" y="115" width="62" height="57" href="'+pose.paw+'"/></g>'
+ +'<g class="performanceSpark" fill="#f3d9ac" stroke="#fff9ee" stroke-width=".8"><path d="M25 42l2.8 7.5 7.5 2.8-7.5 2.8-2.8 7.5-2.8-7.5-7.5-2.8 7.5-2.8z"/><path d="M177 31l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><circle cx="185" cy="65" r="2.1"/><circle cx="15" cy="74" r="1.8"/></g>'
+ +'<g class="tapSpark" fill="#ffd782" stroke="#fff9dd" stroke-width=".9"><path d="M180 153l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M192 144l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g></svg>';
+}
+
+function renderBand(){
+ band.innerHTML='';PETS.forEach((pet,i)=>{
+  const div=document.createElement('div');div.className='member'+(selected===i?' selected':'');div.dataset.pet=i;div.dataset.motion=PET_MOVES[i];div.style.setProperty('--accent',pet.c);
+  const animal=document.createElement('button');animal.type='button';animal.className='animal';animal.setAttribute('aria-label',pet.name+', '+pet.timbre);animal.setAttribute('aria-pressed',String(selected===i));
+  animal.innerHTML=faceArt(pet.id)+'<span class="music-note" aria-hidden="true">♫</span>';
+  animal.onclick=async()=>{
+   selected=i;
+   const row=rows[i],id=row.sound||PET_DEFAULT_SOUNDS[i];
+   if(!row.sound){await assign(id,i);return;}
+   syncUI();persist();statusPet(i);
+   try{
+    if(!playing){await portraitPreview(id,i);return;}
+    if(row.muted){row.muted=false;changed();}
+    await wake();syncTracks(rows);
+    if(rows.some(r=>r.solo&&r.sound&&!r.muted)&&!row.solo)status('Сейчас включено соло другого питомца. Нажми ★ у '+pet.name+', чтобы слушать её или его.');
+   }catch(e){status(e.message||'Не удалось воспроизвести звук.');}
+  };
+  const label=document.createElement('div');label.className='label';
+  label.innerHTML='<span class="name">'+pet.name+'</span><span class="assigned"></span><span class="loopBadge" aria-label="Непрерывное повторение">∞</span><div class="small-ctl"><button class="mute" title="Выключить или включить" aria-label="Звук: '+pet.name+'">♪</button><button class="solo" title="Слушать только его" aria-label="Соло: '+pet.name+'">★</button><button class="remove" title="Убрать звук" aria-label="Убрать звук: '+pet.name+'">×</button></div>';
+  label.querySelector('.mute').onclick=()=>{rows[i].muted=!rows[i].muted;changed();};label.querySelector('.solo').onclick=()=>{rows[i].solo=!rows[i].solo;changed();};label.querySelector('.remove').onclick=()=>{rows[i]={sound:null,muted:false,solo:false};changed();};
+  div.append(animal,label);band.append(div);
+ });syncUI();
+}
+const phoneView=matchMedia('(max-width:480px), (max-height:500px) and (max-width:980px) and (orientation:landscape)');
+for(const [id,cls] of [['phoneMute','mute'],['phoneSolo','solo'],['phoneRemove','remove']])$(id).onclick=()=>band.children[selected]?.querySelector('.'+cls)?.click();
+function syncUI(){
+ const activeSolo=rows.some(x=>x.sound&&x.solo&&!x.muted);
+ for(const d of band.children){const i=+d.dataset.pet,r=rows[i],s=sound(r.sound);d.classList.toggle('selected',selected===i);d.classList.toggle('active',playing&&!!s&&!r.muted&&(!activeSolo||r.solo));d.classList.toggle('muted',r.muted||activeSolo&&!r.solo);d.querySelector('.animal').setAttribute('aria-pressed',String(selected===i));
+  const tag=d.querySelector('.assigned');const label=s?.name||'Выбери звук';if(tag.dataset.name!==label){tag.replaceChildren();if(s){const txt=document.createElement('span');txt.textContent=label;tag.append(txt);}else tag.textContent=label;tag.dataset.name=label;}
+  for(const [name,tr] of [['mute',r.muted],['solo',r.solo]]){const b=d.querySelector('.'+name);b.disabled=!s;b.setAttribute('aria-pressed',String(tr));if(name==='mute')b.textContent=r.muted?'♩':'♪';}
+  d.querySelector('.remove').disabled=!s;d.toggleAttribute('data-loop',!!s&&!!r.continuous);
+ }
+ const ph=band.children[selected];$('phonePetName').textContent=PETS[selected].name+' · '+(sound(rows[selected].sound)?.name||'Выбери звук');
+ for(const [id,cls] of [['phoneMute','mute'],['phoneSolo','solo'],['phoneRemove','remove']]){const dest=$(id),src=ph?.querySelector('.'+cls);if(src){dest.disabled=src.disabled;dest.textContent=src.textContent;if(src.hasAttribute('aria-pressed'))dest.setAttribute('aria-pressed',src.getAttribute('aria-pressed'));}}
+ $('selectedCaption').textContent=PETS[selected].name+' · '+(rows[selected].continuous?'🔁 Непрерывно':PETS[selected].timbre);
+ $('loopSelected').setAttribute('aria-pressed',String(!!rows[selected].continuous));$('loopSelected').setAttribute('aria-label','Непрерывно: '+PETS[selected].name);
+ $('djMode').setAttribute('aria-pressed',String(djMode));document.body.classList.toggle('djMode',djMode);
+ $('play').textContent=playing?'■ Стоп':'▶ Играть';$('play').classList.toggle('active',playing);$('play').setAttribute('aria-pressed',String(playing));
+ for(const b of pads.children)b.classList.toggle('chosen',rows[selected].sound===b.dataset.sound);
+ document.documentElement.style.setProperty('--beat',60/bpm+'s');
+}
+function changed(){try{syncTracks(rows);}catch(e){status(e.message);}syncUI();persist();}
+function renderTabs(){
+ const prevScroll=tabGrid.scrollLeft;tabGrid.innerHTML='';for(const [id,title] of CATS){const b=document.createElement('button');b.className='tab';b.textContent=title;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(category===id));b.onclick=()=>{category=id;renderTabs();renderPads()};tabGrid.append(b);}tabGrid.scrollLeft=prevScroll;
+}
+function renderPads(){
+ pads.innerHTML='';const group=category==='voice'?[...voices.values()]:[...soundMap.values()].filter(s=>s.cat===category);$('voiceControls').hidden=category!=='voice'||!group.length;$('voiceControls').replaceChildren();
+ if(!group.length){const p=document.createElement('p');p.style.gridColumn='1/-1';p.textContent='Запиши своё «ля-ля», хлопок или любой звук. Его смогут исполнять все питомцы.';pads.append(p);return;}
+ const color=CATS.find(x=>x[0]===category)[2];for(const s of group){
+  const b=document.createElement('button');b.className='pad';b.type='button';b.style.setProperty('--pad',color);b.dataset.sound=s.id;b.setAttribute('aria-label',s.name);b.toggleAttribute('data-loading',samplePending.has(sampleKey(s.id)));b.setAttribute('aria-busy',String(samplePending.has(sampleKey(s.id))));b.innerHTML=iconArt(s.icon)+'<span></span><i class="listen" aria-hidden="true">♪</i>';b.querySelector('span').textContent=s.name;
+  b.addEventListener('pointerdown',dragStart);b.addEventListener('pointermove',dragMove);b.addEventListener('pointerup',dragUp);b.addEventListener('pointercancel',dragCancel);b.addEventListener('click',e=>{if(lastDrop?.button===b&&Date.now()-lastDrop.time<500){lastDrop=null;return;}assign(s.id,selected);});pads.append(b);
+ }
+ if(category==='voice'){
+  const box=$('voiceControls'),title=document.createElement('h3');title.textContent='Громкость каждой записи';box.append(title);
+  for(const s of group){
+   const line=document.createElement('div');line.className='voice-row';const name=document.createElement('span');name.className='voice-title';name.textContent=s.name;
+   const listen=document.createElement('button');listen.className='ctl voice-listen';listen.type='button';listen.textContent='▶ Слушать';listen.setAttribute('aria-label','Прослушать: '+s.name);
+   listen.onclick=async()=>{try{await rawVoicePreview(s.pcm,s.id,voiceLevel(s.id));status('Слушаем: '+s.name);}catch(e){status(e.message||'Не удалось воспроизвести запись.');}};
+   const label=document.createElement('label');label.className='voice-level';const caption=document.createElement('span');caption.textContent='♫';caption.setAttribute('aria-hidden','true');
+   const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=200;slider.step=5;slider.value=Math.round(voiceLevel(s.id)*100);slider.setAttribute('aria-label','Громкость: '+s.name);
+   const val=document.createElement('output');val.textContent=slider.value+'%';
+   slider.oninput=()=>{s.level=+slider.value/100;val.textContent=slider.value+'%';liveVoiceGain(s.id,s.level);};
+   slider.onchange=async()=>{try{await voiceDB('readwrite',st=>st.put(s));}catch{status('Громкость изменена, но не удалось её сохранить.');}};
+   label.append(caption,slider,val);
+   const del=document.createElement('button');del.className='ctl voice-del';del.textContent='×';del.type='button';del.setAttribute('aria-label','Удалить: '+s.name);
+   del.onclick=async()=>{if(!confirm('Удалить свою запись «'+s.name+'»?'))return;
+    try{await voiceDB('readwrite',st=>st.delete(s.id));voices.delete(s.id);stopPreviews();for(const r of rows)if(r.sound===s.id){r.sound=null;r.muted=false;r.solo=false;}cache.clear();changed();renderPads();status('Запись удалена с устройства.');}catch{status('Не удалось удалить запись.');}
+   };line.append(name,listen,label,del);box.append(line);
+  }
+ }
+ syncUI();
+}
+let drag=null,lastDrop=null;
+function dragStart(e){lastDrop=null;if(e.pointerType==='touch')return;if(!e.isPrimary||e.button!==0)return;const b=e.currentTarget;drag={id:e.pointerId,x:e.clientX,y:e.clientY,b,s:b.dataset.sound,ghost:null};try{b.setPointerCapture(e.pointerId)}catch{};}
+function dragMove(e){if(drag?.id!==e.pointerId)return;const d=drag;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>10){d.ghost=d.b.cloneNode(true);d.ghost.classList.add('drag-ghost');document.body.append(d.ghost);}
+ if(!d.ghost)return;e.preventDefault();Object.assign(d.ghost.style,{left:e.clientX+'px',top:e.clientY+'px'});
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.member');for(const m of band.children)m.classList.toggle('over',m===target);
+}
+function clearDrag(){drag?.ghost?.remove();drag=null;for(const m of band.children)m.classList.remove('over');}
+function dragUp(e){if(drag?.id!==e.pointerId)return;const d=drag,m=document.elementFromPoint(e.clientX,e.clientY)?.closest('.member');clearDrag();if(!d.ghost)return;lastDrop={button:d.b,time:Date.now()};if(m)assign(d.s,+m.dataset.pet);}
+function dragCancel(){clearDrag();}
+async function assign(id,i){
+ if(!sound(id))return;selected=i;rows[i]={sound:id,muted:false,solo:false,continuous:!!rows[i].continuous};changed();status((djMode?'🎧 ':'')+PETS[i].name+' играет: '+sound(id).name+'.');
+ try{if(!playing){if(djMode||rows[i].continuous)await togglePlay();else await portraitPreview(id,i);}else{await wake();syncTracks(rows);}}catch(e){status(e.message);}
+}
+async function togglePlay(){
+ if(playing){stopAll();stopPreviews();syncUI();status('Музыка на паузе.');return;}
+ if(!rows.some(r=>r.sound)){status('Сначала выбери звук для любого питомца.');return;}
+ try{stopPreviews();playing=true;const epoch=++playEpoch;makeContext();startAt=audio.currentTime+.055;syncUI();const pending=rows.some(r=>r.sound&&!soundReady(r.sound));status(pending?'♪ Загружаю выбранные звуки… Можно менять их на ходу.':'Твой оркестр играет!');await wake();if(!playing||epoch!==playEpoch)return;syncTracks(rows);syncUI();}catch(e){stopAll();syncUI();status(e.message);}
+}
+$('play').onclick=togglePlay;
+$('djMode').onclick=async()=>{djMode=!djMode;syncUI();if(djMode&&!playing&&rows.some(r=>r.sound))await togglePlay();status(djMode?'🎧 Ты диджей! Нажимай на разные звуки, музыка меняется на ходу.':'Режим диджея выключен.');};
+$('loopSelected').onclick=async()=>{const r=rows[selected];r.continuous=!r.continuous;if(r.continuous&&r.sound)r.muted=false;changed();if(r.continuous&&r.sound&&!playing){await togglePlay();}status(r.continuous?'🔁 '+PETS[selected].name+' повторяет свой звук. Нажми ещё раз, чтобы вернуть обычный ритм.':PETS[selected].name+' снова играет обычный ритм.');};
+$('random').onclick=async()=>{const choices=[['kick','bongo','toyDrum'],['musicBox','marimba','toyPiano','piano'],['funPop','funBoing','funBloop','funClick','funSpring'],['pluckBass','bass','accordion','jewsharp'],['bell','fairy','steelpan','bottleFlute'],['funGiggle','funRobot','funToyDuck','funTada','funSqueak','funToyHorn']];for(let i=0;i<rows.length;i++){const a=choices[i];rows[i]={sound:a[Math.floor(Math.random()*a.length)],muted:false,solo:false};}changed();if(!playing)await togglePlay();status('✨ Сундучок собрал маленькую песню. Меняй её как захочешь!');};
+$('reset').onclick=()=>{stopAll();stopPreviews();rows=rows.map(()=>({sound:null,muted:false,solo:false}));bpm=100;$('tempo').value=bpm;$('tempoVal').textContent=bpm;changed();status('Сцена готова к новой песне.');};
+$('tempo').value=bpm;$('tempoVal').textContent=bpm;$('volume').value=Math.round(volume*100);$('volVal').textContent=Math.round(volume*100)+'%';
+$('tempo').oninput=e=>{$('tempoVal').textContent=e.target.value;};$('tempo').onchange=e=>{const was=playing;stopAll();stopPreviews();bpm=+e.target.value;cache.clear();persist();if(was)togglePlay();else syncUI();};
+$('volume').oninput=e=>{volume=+e.target.value/100;$('volVal').textContent=e.target.value+'%';if(master)master.gain.setTargetAtTime(volume*.8,audio.currentTime,.025);persist();};
+const dots=$('beats');for(let i=0;i<8;i++)dots.append(document.createElement('i'));let lastBeat=-1;
+// Drive mouth/paw motion from the actual PCM envelope of the playing loops.
+const envelopes=new WeakMap();let previewPose=null;
+function amplitudeEnvelope(buf){
+ let e=envelopes.get(buf);if(e)return e;
+ const d=buf.getChannelData(0),win=Math.max(1,Math.floor(buf.sampleRate*.025)),env=new Float32Array(Math.ceil(d.length/win));let peak=0;
+ for(let j=0;j<env.length;j++){let v=0,start=j*win,end=Math.min(d.length,start+win);for(let n=start;n<end;n+=2)v+=d[n]*d[n];v=Math.sqrt(v/Math.max(1,Math.ceil((end-start)/2)));env[j]=v;peak=Math.max(peak,v);}
+ e={env,win,peak:Math.max(.0001,peak)};envelopes.set(buf,e);return e;
+}
+async function portraitPreview(id,i){
+ const info=await preview(id,i,!!rows[i]?.continuous);if(!audio||playing||!info)return;
+ previewPose={i,id,...info};
+}
+// Six separate choreographies on the audio clock: shake, hop, nod, rock, waltz, punch.
+// SVG transforms affect only the creature, so all buttons, portraits and touch targets stay steady.
+const PET_MOVES=['shake','hop','nod','rock','waltz','punch'];
+const FUN_STRIKES=new Set(['funPop','funBoing','funBloop','funZip','funClick','funBubble','funWindup','funRubber','funSpring']);
+const motionReduced=matchMedia('(prefers-reduced-motion: reduce)');
+const motionCache=new WeakMap();
+function studioMotion(i,phase,energy,rhythm){
+ const pulse=Math.max(0,Math.sin(Math.PI*(phase%1))),cycle=Math.sin(TAU*phase),half=Math.sin(Math.PI*phase);
+ const strength=Math.max(0,Math.min(1,energy));let x=0,y=0,angle=0,sx=1,sy=1,wave=0,spark=false;
+ switch(i){
+  case 0: // Pusinka: playful head shake and tiny cheek sway, alternating left/right.
+   x=8*half*strength; y=-4*pulse*strength; angle=12*half*strength;break;
+  case 1: // Rabbit: a springy hop with a soft landing and long ears bouncing with the head.
+   y=-16*pulse*strength;x=2.3*half*strength;angle=2.5*half*strength;
+   sx=1+.052*Math.cos(TAU*phase)*strength;sy=1-.065*Math.cos(TAU*phase)*strength;break;
+  case 2: // Puppy: two quick nods on every beat, then an occasional paw wave when singing.
+   y=-4+(-7*Math.abs(Math.sin(TAU*phase)))*strength;y*=strength;
+   angle=4.5*Math.sin(TAU*phase*2)*strength;sx=1+.035*cycle*strength;sy=1-.035*cycle*strength;
+   if(!rhythm&&phase%4>=2&&phase%4<3.05)wave=1; spark=strength>.68&&pulse>.7;break;
+  case 3: // Sheep: a slower side-to-side swing, like a lullaby.
+   x=5*Math.sin(TAU*phase/4)*strength;y=-4*pulse*strength;angle=8*Math.sin(TAU*phase/4)*strength;
+   sx=1+.018*half*strength;sy=1-.018*half*strength;break;
+  case 4: // Unicorn: an elegant sweeping bow, lift, and tiny star at strong accents.
+   x=5*Math.cos(Math.PI*phase)*strength;y=-11*pulse*strength;angle=9*half*strength;
+   sx=1+.025*pulse*strength;sy=1+.025*pulse*strength;spark=strength>.55&&pulse>.48;break;
+  case 5: // Little dragon: spring forward on the downbeat, rock back, hit the drum or lift a paw.
+   const hit=Math.pow(Math.max(0,Math.cos(TAU*phase)),2);
+   y=(4*hit-5*pulse)*strength;x=2.5*half*strength;angle=-7*half*strength;
+   sx=1+.065*hit*strength;sy=1-.075*hit*strength;
+   if(!rhythm&&phase%2<.68)wave=1;spark=strength>.65&&hit>.65;break;
+ }
+ return {x,y,angle,sx,sy,wave,spark};
+}
+function syncMotion(card,i,phase,amp,rhythm,moving){
+ let m=motionCache.get(card);
+ if(!m){m={head:card.querySelector('.faceMotion'),paw:card.querySelector('.gesturePaw'),energy:0,stamp:null,pawStamp:null};motionCache.set(card,m);}
+ const active=moving&&!motionReduced.matches;
+ // Smooth the energy, but stop almost immediately when a track is muted/stopped.
+ const target=active?Math.min(1,.22+Math.sqrt(Math.max(0,amp))*.78):0;
+ m.energy=active?m.energy*.58+target*.42:0;
+ const k=studioMotion(i,phase,m.energy,rhythm),n=v=>Math.round(v*100)/100;
+ const stamp=active?'translate('+n(k.x)+' '+n(k.y)+') rotate('+n(k.angle)+' 100 103) translate(100 103) scale('+n(k.sx)+' '+n(k.sy)+') translate(-100 -103)':'';
+ if(stamp!==m.stamp){if(stamp)m.head?.setAttribute('transform',stamp);else m.head?.removeAttribute('transform');m.stamp=stamp;}
+ const wave=active&&!!k.wave&&m.energy>.38;
+ card.classList.toggle('performing',moving);
+ card.classList.toggle('waving',wave);
+ card.classList.toggle('accenting',active&&k.spark);
+ const pawStamp=wave?'translate(-6 -10) rotate('+n(-22+19*Math.sin(TAU*phase*2))+' 150 162)':'';
+ if(pawStamp!==m.pawStamp){if(pawStamp)m.paw?.setAttribute('transform',pawStamp);else m.paw?.removeAttribute('transform');m.pawStamp=pawStamp;}
+}
+let lastVisualTime=-100;
+function visualize(timestamp){
+ if(!document.hidden&&timestamp-lastVisualTime>=30){
+  lastVisualTime=timestamp;
+  const now=audio?.currentTime||0,beat=playing&&audio&&now>=startAt?Math.floor((now-startAt)/(60/bpm))%8:-1;
+  if(beat!==lastBeat){[...dots.children].forEach((n,i)=>n.classList.toggle('on',i===beat));lastBeat=beat;}
+  if(previewPose&&(playing||now>=previewPose.end||!previews.length))previewPose=null;
+  for(const d of band.children){
+   const i=+d.dataset.pet,p=playing?sources.get(i):null,q=!playing&&previewPose?.i===i?previewPose:null;
+   const buf=p?.src?.buffer||q?.b,id=p?.id||q?.id,t=p?now-startAt:q?now-q.start:0;
+   const rhythm=!!id&&(sound(id)?.cat==='beat'||id==='steps'||FUN_STRIKES.has(id)||sound(id)?.rhythm===true);
+   let amp=0;
+   if(buf&&t>=0){const e=amplitudeEnvelope(buf),j=Math.min(e.env.length-1,Math.floor((t%buf.duration)*buf.sampleRate/e.win));amp=Math.max(e.env[j]||0,e.env[Math.max(0,j-1)]*.72)/e.peak;}
+   const moving=!!buf&&(t>=0)&&(!p||d.classList.contains('active'));
+   d.classList.toggle('previewing',!!q);d.classList.toggle('rhythmFace',moving&&rhythm);
+   d.classList.toggle('striking',moving&&rhythm&&amp>.18);
+   d.classList.toggle('singing',moving&&!rhythm&&amp>.12);
+   syncMotion(d,i,Math.max(0,t)/(60/bpm),amp,rhythm,moving);
+  }
+ }
+ requestAnimationFrame(visualize);
+}
+requestAnimationFrame(visualize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAll();stopPreviews();if(liveRecorder?.state==='recording')liveRecorder.stop();if(micRecorder?.state==='recording')micRecorder.stop();syncUI();}});
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);}
+function renderSong(rowsToRender,tempo,vol,loops=1){
+ const one=Math.round(rate*60/tempo*8),length=one*loops,out=new Float32Array(length),solo=rowsToRender.some(x=>x.solo&&x.sound&&!x.muted);
+ let count=0;
+ for(let i=0;i<rowsToRender.length;i++){const r=rowsToRender[i];if(!r.sound||r.muted||solo&&!r.solo||!sound(r.sound))continue;
+  const data=makeTrackBuffer(r.sound,i,tempo,voices.get(r.sound)?.pcm,!!r.continuous);count++;
+  for(let j=0;j<length;j++)out[j]+=data[j%data.length]*trackGain(r.sound)*vol*.8;
+ }
+ if(!count)throw Error('Сначала собери мелодию.');
+ for(let j=0;j<length;j++)out[j]=Math.tanh(out[j]*1.3);
+ return out;
+}
+$('download').onclick=async()=>{
+ try{const snapshot=rows.map(r=>({...r}));await ensureRows(snapshot);downloadBlob(waveFile(renderSong(snapshot,bpm,volume,4),rate),'orkestr-oblakov.wav');status('Мелодия подготовлена в WAV.');}
+ catch(e){status(e.message);}
+};
+const CONCERT_DB='cloudCastleConcert.v1';
+function openConcertDB(){return new Promise((ok,no)=>{const req=indexedDB.open(CONCERT_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('songs'))req.result.createObjectStore('songs',{keyPath:'id'});};req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onblocked=()=>no(Error('Закрой старую вкладку игры.'));});}
+async function putConcert(song){
+ const db=await openConcertDB();try{await new Promise((ok,no)=>{
+  const t=db.transaction('songs','readwrite'),st=t.objectStore('songs'),q=st.getAllKeys();let problem=null;
+  q.onsuccess=()=>{if(q.result.length>=20&&!q.result.includes(song.id)){problem=Error('В замке уже 20 песен.');t.abort();return;}st.put(song);};
+  t.oncomplete=ok;t.onerror=()=>no(t.error||problem);t.onabort=()=>no(problem||t.error||Error('Не сохранилось.'));
+ });}finally{db.close();}
+}
+function concertName(){return 'Мой концерт · '+new Date().toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+let concertBusy=false;
+async function saveForBall(mix=null){
+ if(concertBusy)return;
+ concertBusy=true;$('saveConcert').disabled=true;
+ try{
+  const tempo=mix?clamp(Number(mix.bpm)||100,72,140):bpm,vol=mix&&Number.isFinite(mix.volume)?clamp(mix.volume,0,1):volume;
+  const tracks=(mix?.rows||rows).slice(0,PETS.length).map(r=>({...r}));
+  if(vol<=0)throw Error('Сначала включи громкость.');
+  await ensureRows(tracks);const pcm=renderSong(tracks,tempo,vol,1);
+  const stamp=Date.now(),id='mix-'+(mix?.id??stamp),name=mix?.name||concertName();
+  await putConcert({id,name,createdAt:Date.now(),blob:waveFile(pcm,rate),duration:pcm.length/rate,bpm:tempo});
+  if(!mix){
+   const list=read(mixKey,[]);if(Array.isArray(list)&&list.length<20){list.unshift({id:stamp,name,rows:tracks.map(r=>({...r})),bpm:tempo,volume:vol});save(mixKey,list);}
+  }
+  status('🎵 Песня сохранена! В замке нажми ♫ → «Моя музыка».');
+  if($('mixDialog').open)$('mixDialog').close();
+ }catch(e){status('Не получилось отправить песню на бал: '+(e.message||'хранилище недоступно'));}
+ finally{concertBusy=false;$('saveConcert').disabled=false;}
+}
+$('saveConcert').onclick=()=>saveForBall();
+function mime(){if(!window.MediaRecorder)return null;return ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported?.(x))||'';}
+function recorder(stream){const m=mime();return m?new MediaRecorder(stream,{mimeType:m}):new MediaRecorder(stream);}
+let liveRecorder=null,liveTimeout=0;
+$('liveRecord').onclick=async()=>{
+ if(liveRecorder?.state==='recording'){liveRecorder.stop();return;}
+ if(!rows.some(r=>r.sound)){status('Выбери звуки для записи.');return;}
+ if(!window.MediaRecorder){status('Запись выступления недоступна в этом браузере. Можно скачать WAV.');return;}
+ try{await wake();if(!playing)await togglePlay();if(!playing)throw Error('Музыка не запущена');const parts=[];liveRecorder=recorder(recordDest.stream);liveRecorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data);};
+ liveRecorder.onstop=()=>{clearTimeout(liveTimeout);$('liveRecord').classList.remove('recording');$('liveRecord').setAttribute('aria-pressed','false');$('liveRecord').textContent='● Запись песни';const type=liveRecorder.mimeType||parts[0]?.type||'audio/webm';if(parts.length){const ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';downloadBlob(new Blob(parts,{type}),'oblachny-koncert.'+ext);status('Выступление сохранено как аудиофайл.');}};
+ liveRecorder.start();$('liveRecord').classList.add('recording');$('liveRecord').setAttribute('aria-pressed','true');$('liveRecord').textContent='■ Сохранить запись';status('Идёт запись музыки, можно менять звуки. До 2 минут.');liveTimeout=setTimeout(()=>{if(liveRecorder.state==='recording')liveRecorder.stop();},120000);
+ }catch(e){status('Не удалось начать запись. Воспользуйся WAV.');}
+};
+function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open('cloudCastleSoundStudio',1);r.onupgradeneeded=()=>r.result.createObjectStore('voices',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});}
+async function voiceDB(mode,run){const db=await openDB();try{return await new Promise((ok,no)=>{const t=db.transaction('voices',mode),r=run(t.objectStore('voices'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error||Error('Хранилище недоступно'));});}finally{db.close();}}
+// Level normalization: remove DC offset, analyze non-silent frames, raise quiet voice with a peak ceiling.
+// No irreversible clipping or replacement of recordings; preserve the normalized PCM for all future playback.
+function normalizeVoice(pcm){
+ if(pcm?.normalizedVersion===1)return pcm;
+ const d=new Float32Array(pcm.data.length);let mean=0;for(const x of pcm.data)mean+=Number.isFinite(x)?x:0;mean/=Math.max(1,d.length);
+ let peak=0;for(let i=0;i<d.length;i++){d[i]=(Number.isFinite(pcm.data[i])?pcm.data[i]:0)-mean;peak=Math.max(peak,Math.abs(d[i]));}
+ let power=0,count=0;const gate=Math.max(.001,peak*.05);for(const x of d)if(Math.abs(x)>=gate){power+=x*x;count++;}
+ const rms=Math.sqrt(power/Math.max(1,count)),gain=Math.min(24,.19/Math.max(.0001,rms),.86/Math.max(.0001,peak));
+ const fade=Math.min(Math.floor(d.length/2),Math.floor(pcm.sampleRate*.008));
+ for(let i=0;i<d.length;i++)d[i]*=gain*Math.min(1,(i+1)/Math.max(1,fade),(d.length-i)/Math.max(1,fade));
+ return {...pcm,data:d,length:d.length,normalizedVersion:1,sourcePeak:peak};
+}
+async function localPCM(blob){
+ makeContext();const a=await audio.decodeAudioData(await blob.arrayBuffer());const d=new Float32Array(Math.min(a.length,Math.floor(a.sampleRate*6)));
+ for(let c=0;c<a.numberOfChannels;c++){const ch=a.getChannelData(c);for(let i=0;i<d.length;i++)d[i]+=ch[i]/a.numberOfChannels;}
+ if(!d.length)throw Error('Пустой звук.');return normalizeVoice({data:d,sampleRate:a.sampleRate,length:d.length});
+}
+async function loadVoices(){try{const all=await voiceDB('readonly',s=>s.getAll());for(const x of all.slice(0,8))if(x?.pcm?.data?.length)voices.set(x.id,{...x,pcm:normalizeVoice(x.pcm),level:clamp(Number.isFinite(x.level)?x.level:1.2,0,2),cat:'voice',icon:'voice'});}catch{}rows.forEach(r=>{if(r.sound&&!sound(r.sound))r.sound=null;});if(category==='voice')renderPads();syncUI();}
+// Start only a tiny subset after first paint; all remaining calls are demand-loaded and cached.
+function prewarmSounds(){if(document.hidden)return;let likely=rows.map(r=>r.sound).filter(id=>id&&RECORDINGS[sampleKey(id)]);likely=[...new Set([...likely,'meow','kick','snare'])].slice(0,3);for(const id of likely)ensureSound(id,'low').catch(()=>{});}
+let micRecorder=null,micStream=null,micTimer=0,draftPCM=null,draftBlob=null,micPending=false,dialogToken=0,draftLevel=1.2;
+function releaseMic(){if(micStream){for(const tr of micStream.getTracks())tr.stop();micStream=null;}}
+function resetVoiceUI(){draftBlob=draftPCM=null;draftLevel=1.2;$('voiceLevel').value=120;$('voiceLevelVal').textContent='120%';$('voiceLevel').disabled=true;$('voicePlay').disabled=true;$('voiceSave').disabled=true;$('voiceStatus').textContent='До 6 секунд на один звук.';$('voiceRec').textContent='● Записать';$('voiceRec').disabled=false;$('voiceBox').classList.remove('recording');}
+$('mic').onclick=()=>{stopAll();stopPreviews();syncUI();resetVoiceUI();dialogToken++;$('voiceDialog').showModal();};
+$('voiceRec').onclick=async()=>{
+ if(micRecorder?.state==='recording'){micRecorder.stop();return;}
+ if(micPending)return;if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('voiceStatus').textContent='Для микрофона нужно открыть игру по HTTPS в поддерживаемом браузере.';return;}
+ micPending=true;$('voiceRec').disabled=true;const token=dialogToken;
+ try{
+  await wake();const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  if(token!==dialogToken||!$('voiceDialog').open){stream.getTracks().forEach(x=>x.stop());return;}
+  micStream=stream;draftBlob=draftPCM=null;const chunks=[];micRecorder=recorder(stream);
+  micRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  micRecorder.onstop=async()=>{clearTimeout(micTimer);releaseMic();if(token!==dialogToken||!$('voiceDialog').open)return;$('voiceBox').classList.remove('recording');$('voiceRec').textContent='● Записать';$('voiceRec').disabled=false;try{draftBlob=new Blob(chunks,{type:micRecorder.mimeType||chunks[0]?.type});draftPCM=await localPCM(draftBlob);if(token!==dialogToken||!$('voiceDialog').open)return;$('voiceLevel').disabled=false;$('voicePlay').disabled=false;$('voiceSave').disabled=voices.size>=8;$('voiceStatus').textContent=voices.size>=8?'В сундучке уже восемь записей.':draftPCM.sourcePeak<.002?'Запись очень тихая. Попробуй говорить ближе к микрофону.':'Послушай, настрой громкость и сохрани звук.';}catch{$('voiceStatus').textContent='Запись не получилась, попробуй ещё раз.';}};
+  micRecorder.start();$('voiceRec').textContent='■ Готово';$('voiceRec').disabled=false;$('voiceBox').classList.add('recording');$('voiceStatus').textContent='Записываю…';micTimer=setTimeout(()=>{if(micRecorder.state==='recording')micRecorder.stop();},6000);
+ }catch(e){releaseMic();$('voiceStatus').textContent='Микрофон не включён. Можно играть готовыми звуками.';$('voiceRec').disabled=false;}finally{micPending=false;}
+};
+$('voiceLevel').oninput=e=>{draftLevel=+e.target.value/100;$('voiceLevelVal').textContent=e.target.value+'%';liveVoiceGain('voice-draft',draftLevel);};
+$('voicePlay').onclick=async()=>{if(!draftPCM)return;try{await rawVoicePreview(draftPCM,'voice-draft',draftLevel);}catch{$('voiceStatus').textContent='Не удалось прослушать запись.';}};
+$('voiceSave').onclick=async()=>{if(!draftPCM||voices.size>=8)return;const id='voice-'+Date.now().toString(36),name=$('voiceName').value.trim().slice(0,28)||'Мой звук';const row={id,name,pcm:draftPCM,level:draftLevel,icon:'voice',cat:'voice'};try{await voiceDB('readwrite',s=>s.put(row));voices.set(id,row);$('voiceDialog').close();category='voice';renderTabs();renderPads();status('Звук сохранён! Попробуй его на разных питомцах.');}catch{$('voiceStatus').textContent='Браузер не разрешил сохранить запись.';}};
+$('voiceClose').onclick=()=>$('voiceDialog').close();$('voiceDialog').addEventListener('close',()=>{dialogToken++;if(micRecorder?.state==='recording')micRecorder.stop();releaseMic();stopPreviews();});
+$('saveMix').onclick=()=>{if(!rows.some(r=>r.sound)){status('Сначала собери песенку.');return;}const list=read(mixKey,[]);const data=Array.isArray(list)?list:[];if(data.length>=20){status('В альбоме 20 мелодий. Можно удалить старую.');return;}data.unshift({id:Date.now(),name:'Мелодия '+new Date().toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),rows:rows.map(r=>({...r})),bpm,volume});status(save(mixKey,data)?'♡ Мелодия сохранена в альбоме.':'Не удалось сохранить мелодию.');};
+function renderMix(){const list=$('mixList');list.innerHTML='';const data=read(mixKey,[]);if(!Array.isArray(data)||!data.length){list.textContent='Пока здесь нет мелодий.';return;}for(const m of data){const r=document.createElement('div');r.className='listrow';const name=document.createElement('span');name.textContent=m.name;const open=document.createElement('button');open.className='ctl';open.textContent='▶';open.setAttribute('aria-label','Воспроизвести '+m.name);open.onclick=()=>{stopAll();rows=PETS.map((_,i)=>({sound:sound(m.rows?.[i]?.sound)?m.rows[i].sound:null,muted:!!m.rows?.[i]?.muted,solo:!!m.rows?.[i]?.solo,continuous:!!m.rows?.[i]?.continuous}));bpm=clamp(Number(m.bpm)||100,72,140);volume=clamp(Number(m.volume)||.6,0,1);$('tempo').value=bpm;$('tempoVal').textContent=bpm;$('volume').value=Math.round(volume*100);$('volVal').textContent=Math.round(volume*100)+'%';if(master)master.gain.value=volume*.8;cache.clear();$('mixDialog').close();changed();togglePlay();};const del=document.createElement('button');del.className='ctl';del.textContent='×';del.setAttribute('aria-label','Удалить '+m.name);del.onclick=()=>{save(mixKey,data.filter(x=>x.id!==m.id));renderMix();};const send=document.createElement('button');send.className='ctl sendConcert';send.textContent='🎵 На бал';send.setAttribute('aria-label','На бал: '+m.name);send.onclick=()=>saveForBall(m);r.append(name,open,send,del);list.append(r);}}
+$('openMix').onclick=()=>{renderMix();$('mixDialog').showModal();};$('mixClose').onclick=()=>$('mixDialog').close();
+$('soundCredits').onclick=()=>{
+ const box=$('creditList');box.replaceChildren();
+ const list=typeof SAMPLE_CREDITS!=='undefined'&&Array.isArray(SAMPLE_CREDITS)?SAMPLE_CREDITS:[];
+ for(const c of list){const line=document.createElement('p');line.className='creditLine';const title=document.createElement('strong');title.textContent=c.name||c.id||'Звук';line.append(title,document.createTextNode(' — '+(c.author||'')+' · '+(c.license||'')));if(c.url){const a=document.createElement('a');a.textContent='Источник ↗';a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';line.append(' ',a);}box.append(line);}
+ $('creditsDialog').showModal();
+};
+$('creditsClose').onclick=()=>$('creditsDialog').close();
+renderBand();renderTabs();renderPads();voiceLoadTask=loadVoices();if(window.requestIdleCallback)requestIdleCallback(prewarmSounds,{timeout:600});else setTimeout(prewarmSounds,180);
+</script>
+</body></html>
