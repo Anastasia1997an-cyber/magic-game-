@@ -377,6 +377,7 @@ jobs:
           cp release-v53-23/KITCHEN-SOUND-CREDITS.md _site/
           python3 release-v53-24/kitchen_game.py _site
           cp release-v53-24/KITCHEN-SOUND-CREDITS.md _site/
+          python3 release-v53-25/kitchen_plate.py _site
           python3 release-v53-13/check_quality.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
