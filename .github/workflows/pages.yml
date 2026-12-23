@@ -34,6 +34,7 @@ on:
       - 'release-v53-6/**'
       - 'release-v53-7/**'
       - 'release-v53-8/**'
+      - 'release-v53-9/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -250,7 +251,26 @@ jobs:
           cp release-v53-7/VOICE-CREDITS-v5210-alphabet.md release-v53-7/alphabet-manifest.json _site/
           python3 release-v53-8/studio_first_paint.py _site/sound.html
           python3 release-v53-8/room_visual.py _site/game.html
-          python3 release-v53-8/cache_routes.py _site
+          python3 release-v53-9/studio_blink.py _site/sound.html
+          cat release-v53-9/national-assets-part-*.bin > /tmp/national-v539.zip
+          echo 'a9c49e314073f2262e3bcfe91b362c84df346f1d5e19ec78e0d5859c289b43a9  /tmp/national-v539.zip' | sha256sum -c -
+          python3 - <<'NATIONAL'
+          import re, json
+          from zipfile import ZipFile
+          from pathlib import Path
+          catalog=json.loads(Path('release-v53-9/new-costumes.json').read_text())
+          expect={Path(record['art'][pose]['url']).name for record in catalog['records'].values() for pose in ('idle','sit')}
+          with ZipFile('/tmp/national-v539.zip') as archive:
+              names=archive.namelist()
+              assert len(names)==64 and len(set(names))==64 and set(names)==expect
+              for name in names:
+                  assert re.fullmatch(r'costume-national-[A-Za-z0-9]+-(idle|sit)\.webp',name),name
+                  raw=archive.read(name);assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+                  (Path('_site/assets')/name).write_bytes(raw)
+          NATIONAL
+          python3 release-v53-9/catalog_patch.py _site/game.html _site/school.html
+          cp release-v53-9/NATIONAL-COSTUMES-SOURCES.md _site/
+          python3 release-v53-9/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
