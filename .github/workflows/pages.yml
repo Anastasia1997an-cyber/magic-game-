@@ -35,6 +35,7 @@ on:
       - 'release-v53-7/**'
       - 'release-v53-8/**'
       - 'release-v53-9/**'
+      - 'release-v53-10/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -270,7 +271,8 @@ jobs:
           NATIONAL
           python3 release-v53-9/catalog_patch.py _site/game.html _site/school.html
           cp release-v53-9/NATIONAL-COSTUMES-SOURCES.md _site/
-          python3 release-v53-9/cache_routes.py _site
+          python3 release-v53-10/seated_pose.py _site/game.html
+          python3 release-v53-10/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
