@@ -42,6 +42,7 @@ on:
       - 'release-v53-14/**'
       - 'release-v53-15/**'
       - 'release-v53-16/**'
+      - 'release-v53-17/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -355,6 +356,7 @@ jobs:
           python3 release-v53-15/check_mammoth.py _site
           python3 release-v53-15/check_layouts.py _site
           python3 release-v53-16/wardrobe_labels.py _site
+          python3 release-v53-17/wardrobe_room_scale.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
