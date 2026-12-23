@@ -31,6 +31,7 @@ on:
       - 'release-v53-3/**'
       - 'release-v53-4/**'
       - 'release-v53-5/**'
+      - 'release-v53-6/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -219,7 +220,11 @@ jobs:
           python3 release-v53-4/weather.py _site/game.html
           python3 release-v53-4/floor_theme.py _site/game.html
           python3 release-v53-5/free_life.py _site/game.html
-          python3 release-v53-5/cache_routes.py _site
+          python3 release-v53-6/rain_visibility.py _site/game.html
+          python3 release-v53-6/weather_pets.py _site/game.html
+          python3 release-v53-6/npc_friends.py _site/game.html
+          python3 release-v53-6/party_dress_fix.py _site/game.html
+          python3 release-v53-6/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
