@@ -361,6 +361,10 @@ jobs:
           python3 release-v53-18/ella_visibility.py _site
           python3 release-v53-18/mira_seating.py _site
           python3 release-v53-18/version.py _site
+          cp release-v53-19/assets/visit-journey-*.webp _site/assets/
+          test "$(find _site/assets -name 'visit-journey-*.webp' | wc -l)" -eq 3
+          python3 release-v53-19/visit_journey.py _site
+          python3 release-v53-19/version.py _site
           python3 release-v53-13/check_quality.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
