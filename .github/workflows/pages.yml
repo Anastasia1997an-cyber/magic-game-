@@ -15,6 +15,7 @@ on:
       - 'release-v51-7/**'
       - 'release-v51-8/**'
       - 'release-v51-9/**'
+      - 'release-v52/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -110,7 +111,33 @@ jobs:
           python3 release-v51-7/furniture_art.py _site/game.html
           python3 release-v51-8/lamp_alignment.py _site/game.html
           python3 release-v51-9/room_theme_bridge.py _site/game.html
-          python3 release-v51-9/cache_routes.py _site
+          cp release-v52/assets/*.webp _site/assets/
+          cat release-v52/living-part-*.bin > castle-living-v52.zip
+          echo '06482221a2a84a980a1b7b4c93eb2a49400ddccb5cfd410e236e10c78dc788ad  castle-living-v52.zip' | sha256sum --check
+          cat release-v52/layered-art-part* > castle-layered-v52.zip
+          echo 'a3adb2e5f048606f6d174422e2bff6fb36f329d7e357bd604d59e419e9f8721f  castle-layered-v52.zip' | sha256sum --check
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import re
+          for archive,kind in [('castle-living-v52.zip','living'),('castle-layered-v52.zip','layered')]:
+              with ZipFile(archive) as z:
+                  for path in z.namelist():
+                      name=Path(path).name
+                      if kind=='layered' and path in ('patch.py','pack.json'):
+                          dst=Path('/tmp/castle-layered-v52')/name
+                          dst.parent.mkdir(exist_ok=True)
+                      elif re.fullmatch(r'(?:royal|furniture)-v52-[a-zA-Z0-9-]+-[12]\.webp',name):
+                          dst=Path('_site/assets')/name
+                      else:
+                          raise SystemExit('Unexpected new furniture file: '+path)
+                      dst.write_bytes(z.read(path))
+          PY
+          python3 release-v52/living.py _site/game.html
+          python3 release-v52/swing.py _site/game.html
+          python3 /tmp/castle-layered-v52/patch.py _site/game.html
+          python3 release-v52/furniture_labels.py _site/game.html
+          python3 release-v52/cache_routes.py _site
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:

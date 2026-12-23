@@ -1,0 +1,38 @@
+{
+  "chair": {
+    "1": "./assets/furniture-v52-chair-1.webp",
+    "2": "./assets/furniture-v52-chair-2.webp"
+  },
+  "sofa": {
+    "1": "./assets/furniture-v52-sofa-1.webp",
+    "2": "./assets/furniture-v52-sofa-2.webp"
+  },
+  "table": {
+    "1": "./assets/furniture-v52-table-1.webp",
+    "2": "./assets/furniture-v52-table-2.webp"
+  },
+  "teapot": {
+    "1": "./assets/furniture-v52-teapot-1.webp",
+    "2": "./assets/furniture-v52-teapot-2.webp"
+  },
+  "petbed": {
+    "1": "./assets/furniture-v52-petbed-1.webp",
+    "2": "./assets/furniture-v52-petbed-2.webp"
+  },
+  "pillow": {
+    "1": "./assets/furniture-v52-pillow-1.webp",
+    "2": "./assets/furniture-v52-pillow-2.webp"
+  },
+  "chest": {
+    "1": "./assets/furniture-v52-chest-1.webp",
+    "2": "./assets/furniture-v52-chest-2.webp"
+  },
+  "lamp": {
+    "1": "./assets/furniture-v52-lamp-1.webp",
+    "2": "./assets/furniture-v52-lamp-2.webp"
+  },
+  "cloudNest": {
+    "1": "./assets/furniture-v52-petbed-1.webp",
+    "2": "./assets/furniture-v52-petbed-2.webp"
+  }
+}
