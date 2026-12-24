@@ -55,6 +55,7 @@ on:
       - 'release-v53-41/**'
       - 'release-v53-42/**'
       - 'release-v53-43/**'
+      - 'release-v53-44/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -456,6 +457,7 @@ jobs:
           mkdir -p /tmp/castle-care-v543
           unzip -q /tmp/castle-care-v543.zip -d /tmp/castle-care-v543
           python3 /tmp/castle-care-v543/install.py _site
+          python3 release-v53-44/install.py _site
           test "$(find _site/assets -name 'porcelain-care-*' | wc -l)" -eq 20
           test "$(find _site/assets -name 'porcelain-mira-v543-*.webp' | wc -l)" -eq 6
           test "$(find _site/assets -name 'ck-eat-*.webp' | wc -l)" -eq 19
@@ -466,7 +468,7 @@ jobs:
           s=Path('_site/culture.html').read_text()
           assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s
           g=Path('_site/game.html').read_text()
-          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54'))
+          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544'))
           for i,script in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',g,re.S)):
               if script.strip():
                   f=Path('/tmp/castle-v543-script-'+str(i)+'.js');f.write_text(script)
@@ -477,12 +479,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.43/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v543.py
-          python3 /tmp/platform-pack-v543.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.44/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v544.py
+          python3 /tmp/platform-pack-v544.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-43
+          name: castle-platform-drafts-v53-44
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
