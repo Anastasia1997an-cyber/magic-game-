@@ -56,6 +56,7 @@ on:
       - 'release-v53-42/**'
       - 'release-v53-43/**'
       - 'release-v53-44/**'
+      - 'release-v53-45/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -461,14 +462,29 @@ jobs:
           test "$(find _site/assets -name 'porcelain-care-*' | wc -l)" -eq 20
           test "$(find _site/assets -name 'porcelain-mira-v543-*.webp' | wc -l)" -eq 6
           test "$(find _site/assets -name 'ck-eat-*.webp' | wc -l)" -eq 19
+          cat release-v53-45/core/part-*.bin > /tmp/porcelain-mode-v545.zip
+          echo 'ec471c2c91830917d894512deea2f266fd5e6883023dc7f41582531c938145db  /tmp/porcelain-mode-v545.zip' | sha256sum -c -
+          mkdir -p /tmp/porcelain-mode-v545
+          unzip -q /tmp/porcelain-mode-v545.zip -d /tmp/porcelain-mode-v545
+          python3 /tmp/porcelain-mode-v545/install.py _site
+          cat release-v53-45/mira/part-*.bin > /tmp/porcelain-mira-v545.zip
+          echo '59abb90f56293b71908e2e27f430f9d84ebd4c1af28771fe1510f206e613fa89  /tmp/porcelain-mira-v545.zip' | sha256sum -c -
+          mkdir -p /tmp/porcelain-mira-v545
+          unzip -q /tmp/porcelain-mira-v545.zip -d /tmp/porcelain-mira-v545
+          python3 /tmp/porcelain-mira-v545/install.py _site
+          sed -i 's/53\.44/53.45/g' _site/index.html _site/sw.js
+          test "$(find _site/assets -name 'porcelain-cook-*.webp' | wc -l)" -eq 6
+          test "$(find _site/assets -name 'ck-eat-mira-classic-*.webp' | wc -l)" -eq 2
+          test "$(find _site/assets -name 'porcelain-mira-v545-*.webp' | wc -l)" -eq 9
+          test "$(find _site/assets -name 'porcelainice-*.webp' -o -name 'porcelaingarden-*.webp' -o -name 'porcelainmoon-*.webp' -o -name 'porcelaingold-*.webp' | wc -l)" -eq 12
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
           from pathlib import Path
           import re, subprocess
           s=Path('_site/culture.html').read_text()
-          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s
+          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s and 'KITCHEN_PORCELAIN_MODE_V545' in s and 'KITCHEN_BG_MUSIC_V545' in s
           g=Path('_site/game.html').read_text()
-          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544'))
+          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544','PORCELAIN_PREMIUM_PREVIEW_V1','PORCELAIN_CARE_CONTINUITY_V2'))
           for i,script in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',g,re.S)):
               if script.strip():
                   f=Path('/tmp/castle-v543-script-'+str(i)+'.js');f.write_text(script)
@@ -479,12 +495,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.44/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v544.py
-          python3 /tmp/platform-pack-v544.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.45/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v545.py
+          python3 /tmp/platform-pack-v545.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-44
+          name: castle-platform-drafts-v53-45
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
