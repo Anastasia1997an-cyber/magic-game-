@@ -54,6 +54,7 @@ on:
       - 'release-v53-40/**'
       - 'release-v53-41/**'
       - 'release-v53-42/**'
+      - 'release-v53-43/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -450,6 +451,13 @@ jobs:
           unzip -q /tmp/kitchen-meal-v541.zip -d /tmp/kitchen-meal-v541
           python3 /tmp/kitchen-meal-v541/install.py _site
           python3 release-v53-42/order_layout.py _site
+          cat release-v53-43/part-*.bin > /tmp/castle-care-v543.zip
+          echo '7b124724012885589934dd0ef8079f633aeb272150dc758a540c01e7c4c7a621  /tmp/castle-care-v543.zip' | sha256sum -c -
+          mkdir -p /tmp/castle-care-v543
+          unzip -q /tmp/castle-care-v543.zip -d /tmp/castle-care-v543
+          python3 /tmp/castle-care-v543/install.py _site
+          test "$(find _site/assets -name 'porcelain-care-*' | wc -l)" -eq 20
+          test "$(find _site/assets -name 'porcelain-mira-v543-*.webp' | wc -l)" -eq 6
           test "$(find _site/assets -name 'ck-eat-*.webp' | wc -l)" -eq 19
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
@@ -457,19 +465,24 @@ jobs:
           import re, subprocess
           s=Path('_site/culture.html').read_text()
           assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s
-          assert 'castleCustomFoodArt' in Path('_site/game.html').read_text()
+          g=Path('_site/game.html').read_text()
+          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54'))
+          for i,script in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',g,re.S)):
+              if script.strip():
+                  f=Path('/tmp/castle-v543-script-'+str(i)+'.js');f.write_text(script)
+                  subprocess.run(['node','--check',str(f)],check=True)
           assert len(list(Path('_site/assets').glob('ck-cut-*.webp')))==20
           js=re.search(r'<script[^>]*>(.*?)</script>',s,re.S).group(1)
           Path('/tmp/kitchen-detailed-check.js').write_text(js)
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.42/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v542.py
-          python3 /tmp/platform-pack-v542.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.43/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v543.py
+          python3 /tmp/platform-pack-v543.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-42
+          name: castle-platform-drafts-v53-43
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
