@@ -1,0 +1,68 @@
+/* Separate phone preview. Nothing below affects the original page or tablets. */
+#phoneCamera,#phoneMore,#phoneRoomName {display:none}
+@media (max-width:600px) and (orientation:portrait){
+ :root{
+  --m-top:calc(104px + env(safe-area-inset-top,0px));
+  --m-dock:calc(56px + env(safe-area-inset-bottom,0px))!important;
+  --m-action:56px;
+  --phone-scale:1.55;
+  --phone-shift:0px;
+  --m-board-top:var(--m-top);
+  --m-board-w:min(calc((100vw - 12px) * var(--phone-scale)), calc(max(120px,100dvh - var(--m-top) - var(--m-dock) - var(--m-action)) * 1.3383));
+  --m-board-h:calc(var(--m-board-w)*.7472);
+  --m-board-end:calc(var(--m-board-top) + var(--m-board-h));
+ }
+ /* Tall portrait phones have space for a room-filling close-up. Action shelves retain the conservative scale. */
+ :root:has(#stage:is([data-room=courtyard],[data-room=living])){--phone-scale:1.93}
+ :root[data-phone-overview],:root[data-phone-overview]:has(#stage){--phone-scale:1}
+ :root:has(#stage[data-room=kitchen]),:root:has(#stage[data-room=bathroom]),:root:has(#stage[data-room=nursery]){--m-action:164px}
+ :root:has(#stage[data-room=wardrobe]){--m-action:204px;--m-dock:calc(56px + env(safe-area-inset-bottom,0px))!important}
+ :root:has(#stage[data-room=bedroom]),:root:has(#stage[data-room=living]){--m-action:102px}
+ :root:has(#stage[data-room=pillows]){--m-action:170px}
+ #world #stage{left:calc(50% + var(--phone-shift))!important;top:var(--m-board-top)!important;border-radius:20px!important;transition:none!important}
+ #world #stage>.art{overflow:hidden!important;border-radius:inherit!important}
+ #world #stage .girl:not(.seatedPrincess):not(.vanitySeated):not(.storySitting):not(.bathing):not(.pajamaMode):not(.sleeping):not(.ridingSlide):not(.ridingSwing):not(.toyRidingHide):not(.toyReadingHero){height:min(var(--h),52%)!important}
+ #phoneCamera{
+  position:fixed;z-index:135;left:50%;top:calc(var(--m-board-end) + 5px);transform:translateX(-50%);
+  display:flex;gap:4px;padding:2px;align-items:center;background:#fff0eb;border:1px solid #e8c1d9;border-radius:24px;
+ }
+ #phoneCamera button{border:0;border-radius:20px;min-height:44px;background:white;color:#7c577c;font:700 12px system-ui;padding:0 10px;box-shadow:0 1px 5px #9e6d9d35}
+ #phoneCamera button[disabled]{opacity:.35}
+ #phoneCamera .phonePan{min-width:44px;padding:0;font-size:23px}
+ #phoneCamera #phoneZoom{min-width:77px;white-space:nowrap}
+ .nav{top:calc(var(--m-board-end) + 5px)!important}
+ #dots{display:none!important}
+ body:not([data-visiting]) .toolbar.dock,body:not([data-visiting]):has(#stage[data-room=wardrobe]) .toolbar.dock{
+ grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-template-rows:44px!important;grid-auto-rows:44px!important;gap:2px!important;padding:3px!important;
+ width:calc(100vw - 10px)!important;max-width:calc(100vw - 10px)!important;overflow:visible!important}
+ #phoneMore{display:none!important}
+ #world #stage[data-room=pillows] .playControlDock {top:calc(100% + 57px)!important;left:calc(50% - var(--phone-shift))!important;right:auto!important;transform:translateX(-50%)!important}
+ 
+ #stage :is(.actionStrip,.dayBar):not(.partyBar):not(.toyZoneControls):not(#timePopover):not(.mirrorBackBar),
+ #stage[data-room=kitchen] .pantryMenu,#stage .babyCareBar,
+ #world #stage[data-room=wardrobe].clothesOpen .wardrobePlay {
+  top:calc(100% + 57px)!important;bottom:auto!important;left:calc(50% - var(--phone-shift))!important;right:auto!important;transform:translateX(-50%)!important;
+ }
+ #stage :is(.seatBar,.partyBar,.toyZoneControls,.mirrorBackBar){left:calc(50% - var(--phone-shift))!important;right:auto!important;transform:translateX(-50%)!important;max-width:calc(100vw - 14px)!important}
+ #stage[data-room=kitchen] .pantryMenu{grid-template-columns:repeat(6,minmax(36px,1fr))!important;max-height:92px!important;overflow:auto!important}
+ #visitHUD{top:calc(var(--m-board-end) + 57px)!important}
+ #stage .castleNeedBubble,#stage .heroNeedWhisper{font-size:11px!important;line-height:1.2!important}
+ #phoneRoomName{display:none!important}
+ @media(max-width:335px){body:has(#stage[data-room=courtyard]) #petOverview{left:calc(50% + 17px)!important}}
+ @media(max-width:375px){
+  :root,:root:has(#stage[data-room=wardrobe]){--m-dock:calc(56px + env(safe-area-inset-bottom,0px))!important}
+  body:not([data-visiting]) .toolbar.dock,body:not([data-visiting]):has(#stage[data-room=wardrobe]) .toolbar.dock{grid-template-columns:repeat(5,44px)!important;width:max-content!important;gap:5px!important;}
+  #phoneMore{display:grid!important;place-items:center;font:700 11px system-ui;color:#865b86}
+  :root:not([data-phone-more]) .toolbar.dock :is(#shop,#cast,#school,#dress){display:none!important}
+  :root[data-phone-more] .toolbar.dock :is(#art,#games,#sound,#cook){display:none!important}
+ }
+ body[data-visiting] #phoneRoomName{display:none}
+ @media(max-height:650px){
+  :root{--m-action:56px;--m-top:calc(104px + env(safe-area-inset-top,0px))}
+  :root:has(#stage[data-room=wardrobe]){--m-action:204px}
+  :root:has(#stage[data-room=kitchen]),:root:has(#stage[data-room=bathroom]),:root:has(#stage[data-room=nursery]){--m-action:164px}
+
+  #phoneRoomName{display:none}
+ }
+}
+@media not ((max-width:600px) and (orientation:portrait)){ #phoneRoomName {display:none} }

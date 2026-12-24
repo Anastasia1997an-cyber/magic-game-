@@ -71,6 +71,7 @@ on:
       - 'release-v53-57/**'
       - 'release-v53-58/**'
       - 'release-v53-59/**'
+      - 'release-v53-60/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -545,7 +546,16 @@ jobs:
           node --check _site/world-costumes.js
           sed -i 's/53\.58/53.59/g' _site/index.html _site/sw.js
           test "$(find _site/assets -name 'wardrobe-closed-*.webp' | wc -l)" -eq 3
+          python3 release-v53-60/pet-story/patch.py _site/game.html _site/game.html
+          python3 release-v53-60/choir/install.py _site
+          sed -i 's/53\.59/53.60/g' _site/index.html _site/sw.js
+          python3 release-v53-60/mobile/install.py _site
           python3 release-v53-59/check_quality.py _site
+          test -s _site/mobile.html
+          test -s _site/game-mobile.html
+          grep -q 'PET_DISCOVERY_STORY_V60' _site/game.html
+          grep -q 'CLOUD_CHOIR_V1' _site/sound.html
+          grep -q 'phonePreviewCamera' _site/game-mobile.html
           python3 - <<'KITCHEN_CHECK'
           from pathlib import Path
           import re, subprocess
@@ -565,12 +575,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.59/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v559.py
-          python3 /tmp/platform-pack-v559.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.60/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v560.py
+          python3 /tmp/platform-pack-v560.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-59
+          name: castle-platform-drafts-v53-60
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
