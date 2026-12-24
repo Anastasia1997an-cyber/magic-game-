@@ -62,6 +62,7 @@ on:
       - 'release-v53-48/**'
       - 'release-v53-49/**'
       - 'release-v53-50/**'
+      - 'release-v53-51/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -507,6 +508,8 @@ jobs:
           python3 /tmp/ella-v550/install.py _site
           test "$(find _site/assets -name 'porcelain-ella-*.webp' | wc -l)" -eq 71
           sed -i 's/53\.49/53.50/g' _site/index.html _site/sw.js
+          python3 release-v53-51/install.py _site
+          sed -i 's/53\.50/53.51/g' _site/index.html _site/sw.js
           test "$(find _site/assets -name 'wardrobe-closed-*.webp' | wc -l)" -eq 3
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
@@ -515,7 +518,7 @@ jobs:
           s=Path('_site/culture.html').read_text()
           assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s and 'KITCHEN_PORCELAIN_MODE_V545' in s and 'KITCHEN_BG_MUSIC_V545' in s and 'PORCELAIN_KITCHEN_PACK_V546' in s
           g=Path('_site/game.html').read_text()
-          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544','PORCELAIN_PREMIUM_PREVIEW_V1','PORCELAIN_CARE_CONTINUITY_V2','PORCELAIN_CASTLE_PACK_V546','PORCELAIN_FURNITURE_PACK_V1','WORLD_CHEST_V547','FURNITURE_THEME_PROFILES_V548','WEATHER_TWO_COVERS_V549','PORCELAIN_ELLA_V550'))
+          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544','PORCELAIN_PREMIUM_PREVIEW_V1','PORCELAIN_CARE_CONTINUITY_V2','PORCELAIN_CASTLE_PACK_V546','PORCELAIN_FURNITURE_PACK_V1','WORLD_CHEST_V547','FURNITURE_THEME_PROFILES_V548','WEATHER_TWO_COVERS_V549','PORCELAIN_ELLA_V550','PET_BELL_PLAYROOM_REST_V551'))
           for i,script in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',g,re.S)):
               if script.strip():
                   f=Path('/tmp/castle-v543-script-'+str(i)+'.js');f.write_text(script)
@@ -526,12 +529,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.50/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v550.py
-          python3 /tmp/platform-pack-v550.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.51/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v551.py
+          python3 /tmp/platform-pack-v551.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-50
+          name: castle-platform-drafts-v53-51
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
