@@ -51,6 +51,7 @@ on:
       - 'release-v53-37/**'
       - 'release-v53-38/**'
       - 'release-v53-39/**'
+      - 'release-v53-40/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -440,12 +441,13 @@ jobs:
           python3 /tmp/kitchen-finishing-v539/install.py _site
           test "$(find _site/assets -name 'ck-base-*.webp' | wc -l)" -eq 15
           test "$(find _site/assets -name 'ck-mark-*.webp' | wc -l)" -eq 12
+          python3 release-v53-40/install.py _site
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
           from pathlib import Path
           import re, subprocess
           s=Path('_site/culture.html').read_text()
-          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s
+          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s
           assert 'castleCustomFoodArt' in Path('_site/game.html').read_text()
           assert len(list(Path('_site/assets').glob('ck-cut-*.webp')))==20
           js=re.search(r'<script[^>]*>(.*?)</script>',s,re.S).group(1)
@@ -453,12 +455,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.39/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v539.py
-          python3 /tmp/platform-pack-v539.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.40/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v540.py
+          python3 /tmp/platform-pack-v540.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-39
+          name: castle-platform-drafts-v53-40
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
