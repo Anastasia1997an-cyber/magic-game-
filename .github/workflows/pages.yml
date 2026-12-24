@@ -50,6 +50,7 @@ on:
       - 'release-v53-36/**'
       - 'release-v53-37/**'
       - 'release-v53-38/**'
+      - 'release-v53-39/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -432,24 +433,32 @@ jobs:
           unzip -q /tmp/porcelain-mira-motion-v538.zip -d /tmp/porcelain-mira-motion-v538
           python3 /tmp/porcelain-mira-motion-v538/install.py _site
           test "$(find _site/assets -name 'porcelain-mira-v538-*.webp' | wc -l)" -eq 7
+          cat release-v53-39/part-*.bin > /tmp/kitchen-finishing-v539.zip
+          echo '2b905e778fc9304696a5de653e4eaf1d71b962c2b63a01e8833f1b33974439c1  /tmp/kitchen-finishing-v539.zip' | sha256sum -c -
+          mkdir -p /tmp/kitchen-finishing-v539
+          unzip -q /tmp/kitchen-finishing-v539.zip -d /tmp/kitchen-finishing-v539
+          python3 /tmp/kitchen-finishing-v539/install.py _site
+          test "$(find _site/assets -name 'ck-base-*.webp' | wc -l)" -eq 15
+          test "$(find _site/assets -name 'ck-mark-*.webp' | wc -l)" -eq 12
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
           from pathlib import Path
           import re, subprocess
           s=Path('_site/culture.html').read_text()
-          assert 'KITCHEN_DETAILED_STEPS_V1' in s
+          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s
+          assert 'castleCustomFoodArt' in Path('_site/game.html').read_text()
           assert len(list(Path('_site/assets').glob('ck-cut-*.webp')))==20
           js=re.search(r'<script[^>]*>(.*?)</script>',s,re.S).group(1)
           Path('/tmp/kitchen-detailed-check.js').write_text(js)
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.38/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v538.py
-          python3 /tmp/platform-pack-v538.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.39/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v539.py
+          python3 /tmp/platform-pack-v539.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-38
+          name: castle-platform-drafts-v53-39
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
