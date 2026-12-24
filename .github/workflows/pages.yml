@@ -69,6 +69,7 @@ on:
       - 'release-v53-55/**'
       - 'release-v53-56/**'
       - 'release-v53-57/**'
+      - 'release-v53-58/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -532,6 +533,9 @@ jobs:
           sed -i 's/53\.55/53.56/g' _site/index.html _site/sw.js
           python3 release-v53-57/install.py _site
           sed -i 's/53\.56/53.57/g' _site/index.html _site/sw.js
+          python3 release-v53-58/castle.py _site
+          python3 release-v53-58/school.py _site
+          sed -i 's/53\.57/53.58/g' _site/index.html _site/sw.js
           test "$(find _site/assets -name 'wardrobe-closed-*.webp' | wc -l)" -eq 3
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
@@ -540,7 +544,8 @@ jobs:
           s=Path('_site/culture.html').read_text()
           assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s and 'KITCHEN_PORCELAIN_MODE_V545' in s and 'KITCHEN_BG_MUSIC_V545' in s and 'PORCELAIN_KITCHEN_PACK_V546' in s
           g=Path('_site/game.html').read_text()
-          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544','PORCELAIN_PREMIUM_PREVIEW_V1','PORCELAIN_CARE_CONTINUITY_V2','PORCELAIN_CASTLE_PACK_V546','PORCELAIN_FURNITURE_PACK_V1','WORLD_CHEST_V547','FURNITURE_THEME_PROFILES_V548','WEATHER_TWO_COVERS_V549','PORCELAIN_ELLA_V550','PET_BELL_PLAYROOM_REST_V551','CASTLE_STORY_VOICE_V551','CARE_GAZE_V556','PLAYROOM_MOVABLE_REST_V554','WARDROBE_NATION_SCROLL_V554','ELLA_NATURAL_MOUTH_V555','PET_FOCUS_ONLY_V556'))
+          assert all(x in g for x in ('castleCustomFoodArt','CASTLE_PET_CARE_V543','PORCELAIN_IDENTITY_V1','CASTLE_WEATHER_PETS_V54','castlePantryFullWidthV544','PORCELAIN_PREMIUM_PREVIEW_V1','PORCELAIN_CARE_CONTINUITY_V2','PORCELAIN_CASTLE_PACK_V546','PORCELAIN_FURNITURE_PACK_V1','WORLD_CHEST_V547','FURNITURE_THEME_PROFILES_V548','WEATHER_TWO_COVERS_V549','PORCELAIN_ELLA_V550','PET_BELL_PLAYROOM_REST_V551','CASTLE_STORY_VOICE_V551','CARE_GAZE_V556','PLAYROOM_MOVABLE_REST_V554','WARDROBE_NATION_SCROLL_V554','ELLA_NATURAL_MOUTH_V555','PET_FOCUS_ONLY_V556','CASTLE_KITCHEN_DOCK_V558'))
+          assert 'SCHOOL_SECRET_SHELF_V558' in Path('_site/school.html').read_text() and 'SCHOOL_SECRET_ROUTES_V558' in s and 'SCHOOL_MAMMOTH_RETURN_V558' in Path('_site/zoo.html').read_text()
           assert 'STUDIO_OPTIONAL_VOICE_PITCH_V556' in Path('_site/sound.html').read_text()
           for i,script in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',g,re.S)):
               if script.strip():
@@ -552,12 +557,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.57/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v557.py
-          python3 /tmp/platform-pack-v557.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.58/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v558.py
+          python3 /tmp/platform-pack-v558.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-57
+          name: castle-platform-drafts-v53-58
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
