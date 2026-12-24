@@ -53,6 +53,7 @@ on:
       - 'release-v53-39/**'
       - 'release-v53-40/**'
       - 'release-v53-41/**'
+      - 'release-v53-42/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -448,13 +449,14 @@ jobs:
           mkdir -p /tmp/kitchen-meal-v541
           unzip -q /tmp/kitchen-meal-v541.zip -d /tmp/kitchen-meal-v541
           python3 /tmp/kitchen-meal-v541/install.py _site
+          python3 release-v53-42/order_layout.py _site
           test "$(find _site/assets -name 'ck-eat-*.webp' | wc -l)" -eq 19
           python3 release-v53-13/check_quality.py _site
           python3 - <<'KITCHEN_CHECK'
           from pathlib import Path
           import re, subprocess
           s=Path('_site/culture.html').read_text()
-          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s
+          assert 'KITCHEN_DETAILED_STEPS_V1' in s and 'KITCHEN_FINISH_LOGIC_V1' in s and 'KITCHEN_CHILD_FLOW_V1' in s and 'KITCHEN_MEAL_SCENE_V1' in s and 'KITCHEN_ORDER_FIRST_V1' in s
           assert 'castleCustomFoodArt' in Path('_site/game.html').read_text()
           assert len(list(Path('_site/assets').glob('ck-cut-*.webp')))==20
           js=re.search(r'<script[^>]*>(.*?)</script>',s,re.S).group(1)
@@ -462,12 +464,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.41/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v541.py
-          python3 /tmp/platform-pack-v541.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.42/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v542.py
+          python3 /tmp/platform-pack-v542.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-41
+          name: castle-platform-drafts-v53-42
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
