@@ -1,0 +1,357 @@
+{
+  "growth-0": {
+    "url": "./assets/porcelain-ella-growth-0.webp",
+    "width": 254,
+    "height": 390
+  },
+  "growth-1": {
+    "url": "./assets/porcelain-ella-growth-1.webp",
+    "width": 241,
+    "height": 378
+  },
+  "growth-2": {
+    "url": "./assets/porcelain-ella-growth-2.webp",
+    "width": 310,
+    "height": 390
+  },
+  "growth-3": {
+    "url": "./assets/porcelain-ella-growth-3.webp",
+    "width": 222,
+    "height": 390
+  },
+  "growth-4": {
+    "url": "./assets/porcelain-ella-growth-4.webp",
+    "width": 198,
+    "height": 390
+  },
+  "growth-5": {
+    "url": "./assets/porcelain-ella-growth-5.webp",
+    "width": 206,
+    "height": 390
+  },
+  "growth-6": {
+    "url": "./assets/porcelain-ella-growth-6.webp",
+    "width": 199,
+    "height": 390
+  },
+  "gown-0": {
+    "url": "./assets/porcelain-ella-gown-0.webp",
+    "width": 274,
+    "height": 390
+  },
+  "gown-1": {
+    "url": "./assets/porcelain-ella-gown-1.webp",
+    "width": 268,
+    "height": 390
+  },
+  "gown-2": {
+    "url": "./assets/porcelain-ella-gown-2.webp",
+    "width": 274,
+    "height": 390
+  },
+  "gown-3": {
+    "url": "./assets/porcelain-ella-gown-3.webp",
+    "width": 285,
+    "height": 390
+  },
+  "gown-pink": {
+    "url": "./assets/porcelain-ella-gown-pink.webp",
+    "width": 287,
+    "height": 390
+  },
+  "ella-royal-blue": {
+    "url": "./assets/porcelain-ella-ella-royal-blue.webp",
+    "width": 295,
+    "height": 390
+  },
+  "ella-royal-violet": {
+    "url": "./assets/porcelain-ella-ella-royal-violet.webp",
+    "width": 277,
+    "height": 390
+  },
+  "ella-royal-jade": {
+    "url": "./assets/porcelain-ella-ella-royal-jade.webp",
+    "width": 279,
+    "height": 390
+  },
+  "ella-royal-play": {
+    "url": "./assets/porcelain-ella-ella-royal-play.webp",
+    "width": 243,
+    "height": 390
+  },
+  "alt-0": {
+    "url": "./assets/porcelain-ella-alt-0.webp",
+    "width": 249,
+    "height": 390
+  },
+  "alt-1": {
+    "url": "./assets/porcelain-ella-alt-1.webp",
+    "width": 245,
+    "height": 384
+  },
+  "alt-2": {
+    "url": "./assets/porcelain-ella-alt-2.webp",
+    "width": 320,
+    "height": 390
+  },
+  "alt-3": {
+    "url": "./assets/porcelain-ella-alt-3.webp",
+    "width": 232,
+    "height": 390
+  },
+  "alt-4": {
+    "url": "./assets/porcelain-ella-alt-4.webp",
+    "width": 213,
+    "height": 390
+  },
+  "alt-5": {
+    "url": "./assets/porcelain-ella-alt-5.webp",
+    "width": 226,
+    "height": 390
+  },
+  "alt-6": {
+    "url": "./assets/porcelain-ella-alt-6.webp",
+    "width": 239,
+    "height": 390
+  },
+  "extra-0a": {
+    "url": "./assets/porcelain-ella-extra-0a.webp",
+    "width": 214,
+    "height": 390
+  },
+  "extra-0b": {
+    "url": "./assets/porcelain-ella-extra-0b.webp",
+    "width": 205,
+    "height": 390
+  },
+  "extra-1": {
+    "url": "./assets/porcelain-ella-extra-1.webp",
+    "width": 240,
+    "height": 390
+  },
+  "extra-2": {
+    "url": "./assets/porcelain-ella-extra-2.webp",
+    "width": 273,
+    "height": 390
+  },
+  "extra-3": {
+    "url": "./assets/porcelain-ella-extra-3.webp",
+    "width": 232,
+    "height": 390
+  },
+  "extra-4": {
+    "url": "./assets/porcelain-ella-extra-4.webp",
+    "width": 206,
+    "height": 390
+  },
+  "extra-5": {
+    "url": "./assets/porcelain-ella-extra-5.webp",
+    "width": 216,
+    "height": 390
+  },
+  "extra-6": {
+    "url": "./assets/porcelain-ella-extra-6.webp",
+    "width": 221,
+    "height": 390
+  },
+  "sleep-0": {
+    "url": "./assets/porcelain-ella-sleep-0.webp",
+    "width": 370,
+    "height": 254
+  },
+  "sleep-1": {
+    "url": "./assets/porcelain-ella-sleep-1.webp",
+    "width": 374,
+    "height": 247
+  },
+  "sleep-2": {
+    "url": "./assets/porcelain-ella-sleep-2.webp",
+    "width": 390,
+    "height": 248
+  },
+  "sleep-3": {
+    "url": "./assets/porcelain-ella-sleep-3.webp",
+    "width": 390,
+    "height": 261
+  },
+  "sleep-4": {
+    "url": "./assets/porcelain-ella-sleep-4.webp",
+    "width": 390,
+    "height": 302
+  },
+  "sleep-5": {
+    "url": "./assets/porcelain-ella-sleep-5.webp",
+    "width": 390,
+    "height": 273
+  },
+  "sleep-6": {
+    "url": "./assets/porcelain-ella-sleep-6.webp",
+    "width": 390,
+    "height": 231
+  },
+  "growth-4-sit": {
+    "url": "./assets/porcelain-ella-growth-4-sit.webp",
+    "width": 256,
+    "height": 390
+  },
+  "alt-4-sit": {
+    "url": "./assets/porcelain-ella-alt-4-sit.webp",
+    "width": 250,
+    "height": 390
+  },
+  "extra-4-sit": {
+    "url": "./assets/porcelain-ella-extra-4-sit.webp",
+    "width": 263,
+    "height": 390
+  },
+  "growth-5-sit": {
+    "url": "./assets/porcelain-ella-growth-5-sit.webp",
+    "width": 241,
+    "height": 390
+  },
+  "alt-5-sit": {
+    "url": "./assets/porcelain-ella-alt-5-sit.webp",
+    "width": 241,
+    "height": 390
+  },
+  "extra-5-sit": {
+    "url": "./assets/porcelain-ella-extra-5-sit.webp",
+    "width": 322,
+    "height": 390
+  },
+  "growth-6-sit": {
+    "url": "./assets/porcelain-ella-growth-6-sit.webp",
+    "width": 268,
+    "height": 390
+  },
+  "alt-6-sit": {
+    "url": "./assets/porcelain-ella-alt-6-sit.webp",
+    "width": 274,
+    "height": 390
+  },
+  "extra-6-sit": {
+    "url": "./assets/porcelain-ella-extra-6-sit.webp",
+    "width": 337,
+    "height": 390
+  },
+  "gown-0-sit": {
+    "url": "./assets/porcelain-ella-gown-0-sit.webp",
+    "width": 273,
+    "height": 390
+  },
+  "gown-1-sit": {
+    "url": "./assets/porcelain-ella-gown-1-sit.webp",
+    "width": 269,
+    "height": 390
+  },
+  "gown-2-sit": {
+    "url": "./assets/porcelain-ella-gown-2-sit.webp",
+    "width": 277,
+    "height": 390
+  },
+  "gown-3-sit": {
+    "url": "./assets/porcelain-ella-gown-3-sit.webp",
+    "width": 280,
+    "height": 390
+  },
+  "gown-pink-sit": {
+    "url": "./assets/porcelain-ella-gown-pink-sit.webp",
+    "width": 269,
+    "height": 390
+  },
+  "ella-royal-blue-sit": {
+    "url": "./assets/porcelain-ella-ella-royal-blue-sit.webp",
+    "width": 276,
+    "height": 390
+  },
+  "ella-royal-violet-sit": {
+    "url": "./assets/porcelain-ella-ella-royal-violet-sit.webp",
+    "width": 280,
+    "height": 390
+  },
+  "ella-royal-jade-sit": {
+    "url": "./assets/porcelain-ella-ella-royal-jade-sit.webp",
+    "width": 272,
+    "height": 390
+  },
+  "ella-royal-play-sit": {
+    "url": "./assets/porcelain-ella-ella-royal-play-sit.webp",
+    "width": 324,
+    "height": 390
+  },
+  "growth-6-dance": {
+    "url": "./assets/porcelain-ella-growth-6-dance.webp",
+    "width": 244,
+    "height": 390
+  },
+  "alt-6-dance": {
+    "url": "./assets/porcelain-ella-alt-6-dance.webp",
+    "width": 249,
+    "height": 390
+  },
+  "extra-6-dance": {
+    "url": "./assets/porcelain-ella-extra-6-dance.webp",
+    "width": 270,
+    "height": 390
+  },
+  "gown-0-dance": {
+    "url": "./assets/porcelain-ella-gown-0-dance.webp",
+    "width": 262,
+    "height": 390
+  },
+  "gown-1-dance": {
+    "url": "./assets/porcelain-ella-gown-1-dance.webp",
+    "width": 262,
+    "height": 390
+  },
+  "gown-2-dance": {
+    "url": "./assets/porcelain-ella-gown-2-dance.webp",
+    "width": 249,
+    "height": 390
+  },
+  "gown-3-dance": {
+    "url": "./assets/porcelain-ella-gown-3-dance.webp",
+    "width": 250,
+    "height": 390
+  },
+  "gown-pink-dance": {
+    "url": "./assets/porcelain-ella-gown-pink-dance.webp",
+    "width": 277,
+    "height": 390
+  },
+  "ella-royal-blue-dance": {
+    "url": "./assets/porcelain-ella-ella-royal-blue-dance.webp",
+    "width": 246,
+    "height": 390
+  },
+  "ella-royal-violet-dance": {
+    "url": "./assets/porcelain-ella-ella-royal-violet-dance.webp",
+    "width": 263,
+    "height": 390
+  },
+  "ella-royal-jade-dance": {
+    "url": "./assets/porcelain-ella-ella-royal-jade-dance.webp",
+    "width": 262,
+    "height": 390
+  },
+  "ella-royal-play-dance": {
+    "url": "./assets/porcelain-ella-ella-royal-play-dance.webp",
+    "width": 277,
+    "height": 390
+  },
+  "bath-4": {
+    "url": "./assets/porcelain-ella-bath-4.webp",
+    "width": 239,
+    "height": 390
+  },
+  "bath-5": {
+    "url": "./assets/porcelain-ella-bath-5.webp",
+    "width": 237,
+    "height": 390
+  },
+  "bath-6": {
+    "url": "./assets/porcelain-ella-bath-6.webp",
+    "width": 281,
+    "height": 390
+  }
+}
