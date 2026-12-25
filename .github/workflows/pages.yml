@@ -72,6 +72,7 @@ on:
       - 'release-v53-58/**'
       - 'release-v53-59/**'
       - 'release-v53-60/**'
+      - 'release-v53-63/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -550,6 +551,27 @@ jobs:
           python3 release-v53-60/choir/install.py _site
           sed -i 's/53\.59/53.60/g' _site/index.html _site/sw.js
           python3 release-v53-60/mobile/install.py _site
+          cat release-v53-63/part-*.bin > /tmp/dragon-island-v563.zip
+          echo '3ce8f8626e40111163a46b1a79c4a7106c352a7993321dfe5a333fe633708c8a  /tmp/dragon-island-v563.zip' | sha256sum -c -
+          mkdir -p /tmp/dragon-island-v563
+          unzip -q /tmp/dragon-island-v563.zip -d /tmp/dragon-island-v563
+          python3 /tmp/dragon-island-v563/release-v53-63/install.py _site
+          test -s _site/island.html
+          grep -q 'CASTLE_DRAGON_QUEST_V1' _site/game.html
+          grep -q 'CASTLE_DRAGON_DISCOVERY_V2' _site/game.html
+          grep -q 'CASTLE_DRAGON_POLYGLOT_V1' _site/game.html
+          grep -q 'CASTLE_CHILD_UX_V1' _site/game.html
+          grep -q 'ISLAND_WORLD_SIX_REGIONS_V5' _site/island.html
+          grep -q 'FF_FACE_ART' _site/dragon-talk.html
+          grep -q 'FamilyLanguage' _site/parent.html
+          grep -q 'KITCHEN_GUIDE_V2' _site/culture.html
+          grep -q 'STUDIO_CHILD_GUIDE_V1' _site/sound.html
+          test -s _site/dragon-talk.html
+          test -s _site/parent.html
+          test -s _site/tatar-starter-cc0.json
+          grep -q 'CASTLE_ISLAND_CHAPTER_GATE_V1' _site/island.html
+          grep -q 'UV_LIGHT_KEY' _site/art.html
+          grep -q 'islandWalletSync' _site/game-mobile.html
           python3 release-v53-59/check_quality.py _site
           test -s _site/mobile.html
           test -s _site/game-mobile.html
@@ -575,12 +597,12 @@ jobs:
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.60/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v560.py
-          python3 /tmp/platform-pack-v560.py _site /tmp/castle-drafts
+          sed 's/53\.35/53.63/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v563.py
+          python3 /tmp/platform-pack-v563.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-60
+          name: castle-platform-drafts-v53-63
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
