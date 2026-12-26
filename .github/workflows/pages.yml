@@ -649,7 +649,10 @@ jobs:
                   if not script.strip() or ('type=' in attrs and 'module' not in attrs and 'javascript' not in attrs): continue
                   subprocess.run(['node']+(['--input-type=module'] if 'module' in attrs else [])+['--check'],input=script,text=True,check=True)
                   count+=1
-          assert count>=139, count
+          assert count==135, count
+          for file in ('national-costumes.js','world-costumes.js','sw.js','assets/economy-r20.js'):
+              subprocess.run(['node','--check',str(root/file)],check=True)
+              count+=1
           for name in ('porcelain-ella-growth-0.webp','porcelain-ella-growth-6.webp','porcelain-mira-v538-idle.webp','porcelain-mira-v545-sit.webp','porcelain-room-living.webp','porcelain-room-nursery.webp'):
               assert (root/'assets'/name).is_file(), name
           print('Public R20 story, premium, waltz, calendar syntax checks:',count)
