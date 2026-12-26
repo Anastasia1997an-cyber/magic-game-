@@ -73,6 +73,7 @@ on:
       - 'release-v53-59/**'
       - 'release-v53-60/**'
       - 'release-v53-63/**'
+      - 'release-v53-65-r20/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -596,13 +597,70 @@ jobs:
           Path('/tmp/kitchen-detailed-check.js').write_text(js)
           subprocess.run(['node','--check','/tmp/kitchen-detailed-check.js'],check=True)
           KITCHEN_CHECK
+          # Public R20 overlay: keep the prior release build intact; verified archive only.
+          cat release-v53-65-r20/part-*.bin > /tmp/castle-r20.zip
+          echo 'bc5f6394df015242b2647b82e191742c8ad77d4dbbfd026eedfd5dd82a113be5  /tmp/castle-r20.zip' | sha256sum -c -
+          python3 - <<'R20_OVERLAY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          from hashlib import sha256
+          import re
+          root=Path('_site')
+          blocked={
+            'assets/e81b61e4a3a4a9b3a93bc1d792f3cb9b43f38a56ff0087cd9b4bd84596905324.mp3',
+            'assets/4f8e78e854bdb81ae78c9d2baeb3b1bc13f0035df6db99ba8457eea1f57362c4.mp3',
+            'assets/e0398ad04974d8a66e3e4f84a87468cea2e4fa1e4fa2eada9e5bc21f8e4cce08.mp3',
+          } | {'assets/costume-national-evenkiBead-'+pose+'.webp' for pose in ('idle','sit','walk','walk2','sitSide','kneel')}
+          with ZipFile('/tmp/castle-r20.zip') as archive:
+              names=archive.namelist()
+              assert len(names)==622 and len(names)==len(set(names)), 'Incomplete/duplicate R20 overlay'
+              assert sum(i.file_size for i in archive.infolist())==129788853, 'Unexpected R20 unpacked size'
+              assert archive.testzip() is None, 'Corrupted overlay'
+              for info in archive.infolist():
+                  name=info.filename
+                  p=PurePosixPath(name)
+                  assert re.fullmatch(r'[A-Za-z0-9_./-]+',name) and not p.is_absolute() and '..' not in p.parts and '.' not in p.parts and not info.is_dir(), name
+                  assert (info.external_attr >> 16) & 0xF000 != 0xA000 and name not in blocked, name
+                  assert p.parts[0]=='assets' or len(p.parts)==1, name
+              archive.extractall(root)
+          for name in blocked: (root/name).unlink(missing_ok=True)
+          for name in ('index.html','mobile.html','game.html','game-mobile.html','art.html','culture.html','sound.html','school.html','zoo.html','dragon-talk.html','island.html','parent.html','restoration-room.html','sw.js','VOICE-CREDITS-v5210-alphabet.md','peer/transport.mjs','manifest.webmanifest','assets/app-icon-192.png'):
+              assert (root/name).is_file() and (root/name).stat().st_size>0, name
+          for name in blocked: assert not (root/name).exists(), name
+          R20_OVERLAY
+          python3 release-v53-65-r20/story-patch.py _site
+          python3 release-v53-65-r20/porcelain-public-patch.py _site
+          python3 release-v53-65-r20/waltz-patch.py _site
+          python3 release-v53-65-r20/calendar-patch.py _site
+          python3 - <<'R20_FINAL_CHECK'
+          from pathlib import Path
+          import re, subprocess
+          root=Path('_site')
+          pages=('index.html','mobile.html','game.html','game-mobile.html','art.html','culture.html','sound.html','school.html','zoo.html','dragon-talk.html','island.html','parent.html','restoration-room.html')
+          count=0
+          for name in pages:
+              content=(root/name).read_text()
+              assert 'chatgpt.site' not in content and 'castlePreviewAssetsV2' not in content and 'castlePreviewBootV2' not in content and 'Личная проба ·' not in content, name
+              if 'porcelainBundlePreview' in content:
+                  assert 'CastlePorcelainTestBuild",{value:false' in content, name
+              if name in ('game.html','game-mobile.html'):
+                  assert all(x in content for x in ('priorOpenedRoomsR21','ROOM_GATE_DAY_R21','roomGateR21VisibleChapters','partyWaltzPhoneR21','function porcelainBundleAccess()','CastlePorcelainTestBuild!==true')), name
+              for attrs,script in re.findall(r'<script\b([^>]*)>(.*?)</script>',content,re.S|re.I):
+                  if not script.strip() or ('type=' in attrs and 'module' not in attrs and 'javascript' not in attrs): continue
+                  subprocess.run(['node']+(['--input-type=module'] if 'module' in attrs else [])+['--check'],input=script,text=True,check=True)
+                  count+=1
+          assert count>=139, count
+          for name in ('porcelain-ella-growth-0.webp','porcelain-ella-growth-6.webp','porcelain-mira-v538-idle.webp','porcelain-mira-v545-sit.webp','porcelain-room-living.webp','porcelain-room-nursery.webp'):
+              assert (root/'assets'/name).is_file(), name
+          print('Public R20 story, premium, waltz, calendar syntax checks:',count)
+          R20_FINAL_CHECK
           # Produce the new drafts without submitting to either platform.
-          sed 's/53\.35/53.63/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v563.py
+          sed 's/53\.35/53.65r20/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v563.py
           python3 /tmp/platform-pack-v563.py _site /tmp/castle-drafts
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
-          name: castle-platform-drafts-v53-63
+          name: castle-platform-drafts-v53-65-r20
           path: /tmp/castle-drafts/*.zip
           compression-level: 0
           retention-days: 30
@@ -620,4 +678,5 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v4
+
 
