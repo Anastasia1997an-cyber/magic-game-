@@ -175,12 +175,22 @@ scope.write_text(scoped.replace(old,new))
 # Preview-only cache bust, preserving the existing test storage namespace.
 for p in target.glob('*.html'):
     old=p.read_text()
-    new=old.replace('53.65r25','53.65r29')
+    new=old.replace('53.65r25','53.65r30')
     if p.name in ('game.html','game-mobile.html'):
-        new=new.replace('art.html?from=castle&v=53.35','art.html?from=castle&v=53.65r29')
-        new=new.replace('art.html?together=1&v=53.35','art.html?together=1&v=53.65r29')
+        new=new.replace('art.html?from=castle&v=53.35','art.html?from=castle&v=53.65r30')
+        new=new.replace('art.html?together=1&v=53.35','art.html?together=1&v=53.65r30')
     if p.name=='art.html':
-        new=new.replace('src="./assets/art-r22/studio-comfort.js"','src="./assets/art-r22/studio-comfort.js?v=53.65r29"')
+        new=new.replace('src="./assets/art-r22/studio-comfort.js"','src="./assets/art-r22/studio-comfort.js?v=53.65r30"')
+    if new!=old:p.write_text(new)
+# R30: expand vector mosaics and unlock culture-inspired prints with the existing costume reward state.
+from mosaic_r30 import add_triangle_mosaics
+from culture_prints_patch import patch_culture_prints
+add_triangle_mosaics(target)
+patch_culture_prints(target)
+# Gifts registry changed, so old webview cache must not mask the third reward tile.
+for p in target.glob('*.html'):
+    old=p.read_text()
+    new=old.replace('assets/national-colorings-r15/gifts.js"', 'assets/national-colorings-r15/gifts.js?v=53.65r30"')
     if new!=old:p.write_text(new)
 shutil.move(target,source/'test-r26')
 print('R26 test separately published; unchanged platform candidate.')
