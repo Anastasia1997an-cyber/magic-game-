@@ -75,6 +75,7 @@ on:
       - 'release-v53-63/**'
       - 'release-v53-65-r20/**'
       - 'release-yandex-r25/**'
+      - 'release-preview-r26/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -662,6 +663,7 @@ jobs:
           sed 's/53\.35/53.65r20/g' /tmp/castle-v53-35/release-work/platform_pack.py > /tmp/platform-pack-v563.py
           python3 /tmp/platform-pack-v563.py _site /tmp/castle-drafts
           python3 release-yandex-r25/apply.py _site release-yandex-r25
+          python3 release-preview-r26/build.py _site
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
