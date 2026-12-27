@@ -126,5 +126,15 @@ comfort=target/'assets/art-r22/studio-comfort.js'
 comfort_text=comfort.read_text()
 assert comfort_text.count("matchMedia('(min-width:840px) and (orientation:landscape)')")==1
 comfort.write_text(comfort_text.replace("matchMedia('(min-width:840px) and (orientation:landscape)')","matchMedia('screen')"))
+# Preview-only cache bust, preserving the existing test storage namespace.
+for p in target.glob('*.html'):
+    old=p.read_text()
+    new=old.replace('53.65r25','53.65r27')
+    if p.name in ('game.html','game-mobile.html'):
+        new=new.replace('art.html?from=castle&v=53.35','art.html?from=castle&v=53.65r27')
+        new=new.replace('art.html?together=1&v=53.35','art.html?together=1&v=53.65r27')
+    if p.name=='art.html':
+        new=new.replace('src="./assets/art-r22/studio-comfort.js"','src="./assets/art-r22/studio-comfort.js?v=53.65r27"')
+    if new!=old:p.write_text(new)
 shutil.move(target,source/'test-r26')
 print('R26 test separately published; unchanged platform candidate.')
