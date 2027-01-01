@@ -664,6 +664,9 @@ jobs:
           python3 /tmp/platform-pack-v563.py _site /tmp/castle-drafts
           python3 release-yandex-r25/apply.py _site release-yandex-r25
           python3 release-preview-r26/build.py _site
+          # Public-only safety patch; the separate draft archives remain unchanged.
+          python3 release-v53-65-r20/security-local-only.py _site
+          python3 release-v53-65-r20/security-local-only-test.py _site
       - name: Save platform draft archives
         uses: actions/upload-artifact@v4
         with:
