@@ -1,0 +1,23 @@
+html[data-playtest-r34] #stage>.r39Furniture{position:absolute;pointer-events:none;z-index:113;perspective:500px;isolation:isolate}
+html[data-playtest-r34] #stage>.r39Furniture[hidden]{display:none!important}
+html[data-playtest-r34] #stage>.r39Furniture .r39FurnitureButton{position:absolute;inset:0;min-height:0;min-width:0;width:100%;height:100%;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:4px;padding:0;pointer-events:auto;cursor:pointer;touch-action:manipulation;z-index:4}
+html[data-playtest-r34] #stage>.r39Furniture .r39FurnitureButton:focus-visible{outline:2px solid #fff3bd;outline-offset:3px}
+html[data-playtest-r34] #stage .r39FurnitureInside{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;border:1px solid #bd8f5b;box-shadow:inset 0 2px 6px #66402e7a;border-radius:1px;pointer-events:none}
+html[data-playtest-r34] #stage .r39FurnitureDoor{position:absolute;top:0;bottom:0;background-size:100% 100%;background-repeat:no-repeat;opacity:0;pointer-events:none;transition:transform .35s ease,opacity .12s}
+html[data-playtest-r34] #stage .r39Double .r39FurnitureDoor{width:50%;background-size:200% 100%}
+html[data-playtest-r34] #stage .r39Double .r39FurnitureDoor.left{left:0;transform-origin:left center;background-position:left center}
+html[data-playtest-r34] #stage .r39Double .r39FurnitureDoor.right{right:0;transform-origin:right center;background-position:right center}
+html[data-playtest-r34] #stage .r39Drawer .r39FurnitureDoor{inset:0;transform-origin:center top}
+html[data-playtest-r34] #stage .r39Open .r39FurnitureInside,html[data-playtest-r34] #stage .r39Open .r39FurnitureDoor{opacity:1}
+html[data-playtest-r34] #stage .r39Open.r39Double .r39FurnitureDoor.left{transform:rotateY(-76deg);filter:brightness(.93)}
+html[data-playtest-r34] #stage .r39Open.r39Double .r39FurnitureDoor.right{transform:rotateY(76deg);filter:brightness(.93)}
+html[data-playtest-r34] #stage .r39Open.r39Drawer .r39FurnitureDoor{transform:translateY(73%) scaleY(.65);box-shadow:0 3px 4px #643f3c55}
+html[data-playtest-r34] #stage .r39GlobeSurface{position:absolute;pointer-events:none;border-radius:50%;opacity:0;background:url('./assets/playtest-furniture-r39/globe-surface.webp') repeat-x;background-size:100% 100%;clip-path:ellipse(47% 47% at 50% 50%)}
+html[data-playtest-r34] #stage .r39GlobeSurface.r39Spinning{animation:r39SpinGlobe 1.65s ease-out both}
+@keyframes r39SpinGlobe{0%{opacity:1;background-position:0 0}90%{opacity:1}100%{opacity:0;background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){html[data-playtest-r34] #stage .r39FurnitureDoor{transition:none!important}}
+html[data-playtest-r34] #stage>.r39Furniture:not(.r39PropDrawer){z-index:8}
+html[data-playtest-r34] #stage>.r39Furniture.r39PropDrawer{z-index:83}
+html[data-playtest-r34] #stage>.r39FurnitureButton{position:absolute;min-height:0;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:4px;padding:0;pointer-events:auto;cursor:pointer;touch-action:manipulation;z-index:114}
+html[data-playtest-r34] #stage>.r39FurnitureButton[hidden]{display:none!important}
+html[data-playtest-r34] #stage>.r39FurnitureButton:focus-visible{outline:2px solid #fff3bd;outline-offset:3px}

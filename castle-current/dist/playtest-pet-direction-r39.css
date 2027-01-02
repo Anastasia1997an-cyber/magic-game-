@@ -1,0 +1,16 @@
+html[data-playtest-r34] #stage .pet.r39Directional:not(.r38Face):not(.r38Laugh):not(.r38Paired) .paintedBeast{opacity:0!important;visibility:hidden!important}
+html[data-playtest-r34] #stage .pet>.piece>.r39PetDirection{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;transform:scaleX(var(--r39Flip,1));transform-origin:50% 100%;z-index:6}
+html[data-playtest-r34] #stage .pet:not(.r39Directional) .r39PetDirection,html[data-playtest-r34] #stage .pet:is(.r38Face,.r38Laugh,.r38Paired) .r39PetDirection,html[data-playtest-r34] #stage .pet .r39PetDirection[hidden]{display:none!important}
+/* The old renderer mirrors .piece. New directional frames already contain their own
+   facing, so the parent must be neutral (including the legacy walking !important). */
+html[data-playtest-r34] #stage .pet.r39Directional[data-pet3d][data-act]:not(.held):not(.full):not(.bellySleeping):not(.inPetTub):not(.trueSeat):not(.seatedPet):not(.storyPetSit)>.piece{transform:none!important;animation:none!important;transform-origin:50% 100%}
+html[data-playtest-r34] #stage .pet.r39Directional[data-r40-turning]>.piece>.r39PetDirection{animation:r40Turn .18s ease-out both}
+@keyframes r40Turn{0%{scale:.91 1}100%{scale:1}}
+html[data-playtest-r34] #stage .pet.r38Face .r38MoodArt{transform:none!important}
+html[data-playtest-r34] #stage .pet.r40Jealous .r38MoodArt{animation:r40Pout .48s ease-in-out 2!important;transform-origin:50% 95%}
+@keyframes r40Pout{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -2%;rotate:-3deg}}
+html[data-playtest-r34] #stage .pet.r40Curious .r38MoodArt{animation:r40NaturalPose 1.55s ease-in-out both!important;transform-origin:50% 95%}
+@keyframes r40NaturalPose{0%,100%{scale:1}50%{scale:1.02 .985}}
+/* R88: mirroring between +1 and -1 must never interpolate through zero.
+   Keep actual authored cels, turn keyframes, and all held/sleep/seat states. */
+html[data-playtest-r34] #stage .pet[data-pet3d="1"][data-act]:not(.held):not(.full):not(.bellySleeping):not(.inPetTub):not(.trueSeat):not(.seatedPet):not(.storyPetSit)>.piece{transition:none!important}

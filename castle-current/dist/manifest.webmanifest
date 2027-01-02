@@ -1,0 +1,17 @@
+{
+ "id":"./",
+ "name":"Облачная подружка",
+ "short_name":"Подружка",
+ "lang":"ru",
+ "description":"Сказочный замок, питомцы, творчество и путешествия по культурам.",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "orientation":"any",
+ "background_color":"#fee9f6",
+ "theme_color":"#e9b4d7",
+ "icons":[
+  {"src":"assets/app-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"assets/app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+ ]
+}

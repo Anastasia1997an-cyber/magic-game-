@@ -1,0 +1,73 @@
+/* Owner-only playtest: plant the visual actor on the same foot coordinate as the collision route. */
+html[data-playtest-r34] #stage .girl.r37Grounded>.piece{scale:var(--r37Depth,1);transform-origin:50% 100%}
+html[data-playtest-r34] #stage .girl.r37Grounded>.shadow{scale:var(--r37Depth,1);transform-origin:center;left:30%;right:30%;height:4%;bottom:-1%;background:#67433f55;filter:blur(2px);opacity:.85}
+html[data-playtest-r34] #stage .girl.r37Grounded.walking>.piece{animation:none!important;transition:none!important}
+html[data-playtest-r34] #stage .girl.r37Grounded.walking .paintedCharacter{animation:none!important;transform-origin:50% 100%}
+html[data-playtest-r34] #stage .girl.r37Grounded.r37Atlas .piece>.paintedCharacter{visibility:hidden!important}
+html[data-playtest-r34] #stage .girl .r37NationalFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;transform:scaleX(var(--r37Flip,1));filter:drop-shadow(0 2px 3px #71405624);z-index:6}
+html[data-playtest-r34] #stage .girl:not(.r37Atlas) .r37NationalFrame{display:none!important}
+/* Static costumes keep their original art. Animate shoes independently; no substitute costume. */
+html[data-playtest-r34] #stage .girl.r37Boots.walking .paintedCharacter>.pose-idle{opacity:1!important;visibility:visible!important;clip-path:inset(0 0 calc(100% - var(--r37Cut,93%)) 0);animation:none!important}
+html[data-playtest-r34] #stage .girl.r37Boots.walking .paintedCharacter>.pose-walkA,html[data-playtest-r34] #stage .girl.r37Boots.walking .paintedCharacter>.pose-walkB{opacity:0!important;visibility:hidden!important;animation:none!important}
+html[data-playtest-r34] #stage .girl .r37Boot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;opacity:0}
+html[data-playtest-r34] #stage .girl.r37Boots.walking .r37Boot{opacity:1}
+html[data-playtest-r34] #stage .girl.r37Boots.walking .r37Boot.left{clip-path:inset(calc(var(--r37Cut,93%) - 1.8%) 50% 0 0);transform:translate(var(--r37LX,0px),var(--r37LY,0px))}
+html[data-playtest-r34] #stage .girl.r37Boots.walking .r37Boot.right{clip-path:inset(calc(var(--r37Cut,93%) - 1.8%) 0 0 50%);transform:translate(var(--r37RX,0px),var(--r37RY,0px))}
+html[data-playtest-r34] #stage .girl.r37ExistingWalk.walking .paintedCharacter>.pose-walkA{animation:none!important;opacity:var(--r37A,1)!important}
+html[data-playtest-r34] #stage .girl.r37ExistingWalk.walking .paintedCharacter>.pose-walkB{animation:none!important;opacity:var(--r37B,0)!important}
+html[data-playtest-r34] #stage .girl.r37ExistingWalk.walking .paintedCharacter>.pose-idle{opacity:0!important}
+html[data-playtest-r34] #stage .girl.r37ExistingWalk.walking .paintedCharacter>.costumeBits.pose-walkA{animation:none!important;opacity:var(--r37A,1)!important}
+html[data-playtest-r34] #stage .girl.r37ExistingWalk.walking .paintedCharacter>.costumeBits.pose-walkB{animation:none!important;opacity:var(--r37B,0)!important}
+/* R53 articulated texture mesh: original pose art, face, hairstyle, accessories retained. */
+html[data-playtest-r34] #stage .girl .r53WalkRig{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;z-index:1;display:none}
+html[data-playtest-r34] #stage .girl.r53RigWalk.walking .r53WalkRig{display:block}
+html[data-playtest-r34] #stage .girl.r53RigWalk.walking .paintedCharacter>.paintPose{opacity:0!important;visibility:hidden!important;animation:none!important}
+html[data-playtest-r34] #stage .girl.r53RigWalk.walking .paintedCharacter>.costumeBits{opacity:0!important;animation:none!important}
+html[data-playtest-r34] #stage .girl.r53RigWalk.walking .paintedCharacter>.costumeBits.pose-idle{opacity:1!important;visibility:visible!important}
+html[data-playtest-r34] #stage .girl.r53RigWalk.walking .paintedCharacter>.paintTint{display:none!important}
+/* Each distinct walking frame occupies exactly the original standing height.
+   A stride can be wider than the standing silhouette without shrinking the heroine. */
+html[data-playtest-r34] #stage .girl .r37NationalFrame{inset:0 auto auto 50%;height:100%;max-width:none;transform:translateX(-50%) scaleX(var(--r37Flip,1))}
+html[data-playtest-r34] #stage .girl .r55CostumeRig{position:absolute;display:none;pointer-events:none;max-width:none;object-fit:fill;z-index:2;filter:none}
+html[data-playtest-r34] #stage .girl.r55Articulated:not(.r36GestureOn,.r38Paired) .r55CostumeRig{display:block!important;visibility:visible!important;opacity:1!important}
+html[data-playtest-r34] #stage .girl.r55Articulated:not(.r36GestureOn,.r38Paired) .paintedCharacter>.paintPose{opacity:0!important;visibility:hidden!important;animation:none!important}
+html[data-playtest-r34] #stage .girl.r55Articulated:not(.r36GestureOn,.r38Paired) .paintedCharacter{animation:none!important;transform:scaleX(calc(var(--facing,1)*var(--artFacing,1)))!important;overflow:visible!important;visibility:visible!important}
+html[data-playtest-r34] #stage .girl.r55Articulated .paintedCharacter>.costumeBits{opacity:0!important;animation:none!important}
+html[data-playtest-r34] #stage .girl.r55Articulated .paintedCharacter>.costumeBits.pose-idle{opacity:1!important;visibility:visible!important}
+html[data-playtest-r34] #stage .girl.r55Articulated .paintedCharacter>.paintTint{display:none!important}
+html[data-playtest-r34] #stage .r55CarryFront{position:absolute;pointer-events:none;object-fit:fill;max-width:none;display:block}
+html[data-playtest-r34] #stage .girl.r55Action.r38Embrace .piece{animation:none!important}
+html[data-playtest-r34] #stage .girl.r55Articulated .r53WalkRig{display:none!important}
+
+/* R56 original baby-and-supporting-hands pair is drawn in the front canvas; keep the child button active. */
+html[data-playtest-r34] #stage:has(.girl.r55Holding) .nurseryBaby.babyHeld[data-r56-integrated="1"]>img{opacity:0!important}
+/* R57 uses complete original character art; no clipped hands or boots. */
+html[data-playtest-r34] #stage .girl .r57FullPose{position:absolute;inset:auto auto 0 50%;object-fit:contain;object-position:center bottom;pointer-events:none;transform:translateX(-50%) scaleX(var(--r57Flip,1));max-width:none;filter:drop-shadow(0 2px 3px #71405624);z-index:6;display:none}
+html[data-playtest-r34] #stage .girl.r57FullPoseOn .r57FullPose{display:block!important;visibility:visible!important;opacity:1!important;animation:none!important}
+html[data-playtest-r34] #stage .girl.r57FullPoseOn .piece>.paintedCharacter{visibility:hidden!important;animation:none!important}
+html[data-playtest-r34] #stage .girl.r57FullPoseOn .piece{animation:none!important}
+html[data-playtest-r34] #stage .girl.r57SingleWalk.walking .paintedCharacter>.paintPose{animation:none!important;opacity:0!important;visibility:hidden!important}
+html[data-playtest-r34] #stage .girl.r57SingleWalk.walking .paintedCharacter>.pose-idle{opacity:var(--r37B,1)!important;visibility:visible!important}
+html[data-playtest-r34] #stage .girl.r57SingleWalk.walking .paintedCharacter>.pose-walkA{opacity:var(--r37A,0)!important;visibility:visible!important}
+html[data-playtest-r34] #stage .girl.r57IntactWalk.walking .paintedCharacter>.paintPose{animation:none!important;opacity:0!important;visibility:hidden!important}
+html[data-playtest-r34] #stage .girl.r57IntactWalk.walking .paintedCharacter>.pose-idle{opacity:1!important;visibility:visible!important}
+html[data-playtest-r34] #stage .girl.r57IntactWalk.walking .paintedCharacter>.costumeBits,html[data-playtest-r34] #stage .girl.r57SingleWalk.walking .paintedCharacter>.costumeBits{animation:none!important;opacity:0!important}
+html[data-playtest-r34] #stage .girl.r57IntactWalk.walking .paintedCharacter>.costumeBits.pose-idle{opacity:1!important}
+html[data-playtest-r34] #stage .girl.r57SingleWalk.walking .paintedCharacter>.costumeBits.pose-idle{opacity:var(--r37B,1)!important}
+html[data-playtest-r34] #stage .girl.r57SingleWalk.walking .paintedCharacter>.costumeBits.pose-walkA{opacity:var(--r37A,0)!important}
+
+/* R66: carry has exclusive visual ownership immediately, not one timer later.
+   Keep the intact authored hold visible while the preceding stride is released. */
+html[data-playtest-r34] #stage .girl.r55Holding .r57FullPose,
+html[data-playtest-r34] #stage .girl.r55Holding .r37NationalFrame,
+html[data-playtest-r34] #stage .girl.r55Holding .r53WalkRig{display:none!important;visibility:hidden!important;opacity:0!important}
+html[data-playtest-r34] #stage .girl.r55Holding.r57FullPoseOn .piece>.paintedCharacter{visibility:visible!important}
+
+/* R69: the native porcelain walk rules mark individual child images visible.
+   CSS visibility on the parent is inheritable, not exclusive: a child with
+   explicit visibility:visible can still be painted. The authored pose is a
+   sibling under .piece, so remove the entire legacy body from rendering. */
+html[data-playtest-r34] #stage .girl.r57FullPoseOn:not(.r55Holding) .piece>.paintedCharacter{
+ display:none!important;
+ visibility:hidden!important;
+}

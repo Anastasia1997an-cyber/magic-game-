@@ -1,0 +1,13 @@
+R25 release candidate – local Chromium emulator only, exact release source merged with prior full asset set.
+Platform API responses were simulated with deterministic stubs; no real developer project/account, no submission.
+Tested both Yandex and VK wrappers nested inside a cross-origin host frame, at 390×844 mobile and 1180×680 tablet/desktop; each on a distinct browser profile.
+- One SDK initialization; Yandex LoadingAPI.ready called once. Never reinitialized on module navigation.
+- Actual art room entry into art.html, real butterfly fill, art music playback and host pause/resume; rotate to 844×390 and 680×1180, board and tools remain inside viewport; return to prior mobile/desktop game.
+- Adult settings via real 3.3-second touch hold; embedded share and network-visit controls hidden; parent family language page opened inside same wrapper, no external hyperlink navigation.
+- Fresh profile first hero name accepted, initial courtyard rendered.
+- Existing opened-room fixture: actual kitchen room button opened cooking module; recipe picker/ingredients rendered. Actual school room entry, cupboard opened and categories rendered.
+- Separate academy module smoke fixture with grown dragon level=4 (normal progress gates unchanged): search apple/яблоко returns card and local recordings/illustration.
+- Courtyard with discovered-pet fixture, cast/voice menu listed actual pets including kitten, dog, horse, pony, sheep and unicorn.
+- Across tested cases: zero JS page errors, zero HTTP errors, zero unexpected external network requests.
+- Static check: no missing literal asset names, no private asset proxy, no externally hosted GitHub asset URL, no PeerJS/Firebase startup, all filenames ASCII.
+Limits: fake SDK only; no physical Safari, iOS, Android, OK/VK client, platform account, authorizations, real microphone, moderation or payments tested. Actual complete playthrough, cooking all recipes and audio quality on physical devices still need QA. Local saves depend on the embedding platform browser/storage permissions. No user production save touched.

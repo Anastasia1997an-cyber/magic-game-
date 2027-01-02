@@ -1,0 +1,6 @@
+html[data-playtest-r34] #stage .r39FriendPair{position:absolute;z-index:118;pointer-events:none;object-fit:contain;object-position:center bottom;transform:translate(-50%,-100%) scaleX(var(--r39Flip,1));transform-origin:50% 100%;animation:r38HugBreath 1.65s ease-in-out both;filter:drop-shadow(0 2px 3px #71405624)}
+html[data-playtest-r34] #stage .r39FriendHidden{opacity:0!important;pointer-events:none!important}
+html[data-playtest-r34] #stage .r39FriendExpression .toyGuestFigure,html[data-playtest-r34] #stage .r39FriendExpression.ward33Lilia>img:not(.r39FriendFace){opacity:0!important}
+html[data-playtest-r34] #stage .r39FriendExpression>.r39FriendFace{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;transform:scaleX(var(--r39Flip,1));animation:r39FriendReact .65s ease-in-out 2;display:block!important;opacity:1!important;filter:drop-shadow(0 3px 2px #92637938)}
+@keyframes r39FriendReact{0%,100%{translate:0 0;scale:1}50%{translate:0 -1%;scale:1.012 .993}}
+@media(prefers-reduced-motion:reduce){html[data-playtest-r34] #stage :is(.r39FriendPair,.r39FriendFace){animation:none!important}}

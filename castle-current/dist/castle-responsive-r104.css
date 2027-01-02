@@ -1,0 +1,200 @@
+/* R104: responsive castle chrome. Preserve scene, game state, original button
+   nodes and their event handlers. No polling, no added animations or blur. */
+:root{--r104-left:max(8px,env(safe-area-inset-left,0px));--r104-right:max(8px,env(safe-area-inset-right,0px))}
+html body #storyBookButton,html body #castleMapButtonR46{box-sizing:border-box;min-height:44px;white-space:nowrap;touch-action:manipulation}
+html body #castleMapButtonR46{border-radius:22px}
+html body #castleMapButtonR46:focus-visible,html body #storyBookButton:focus-visible{outline:2px solid #95668a;outline-offset:3px}
+html body .toolbar.dock :is(#games,#shop,#cast,#dress){min-height:44px!important;min-width:44px!important}
+html body .playtestFlagR34{font-size:10px;line-height:1.15;bottom:calc(2px + env(safe-area-inset-bottom,0px))}
+/* The phone camera remains native and works with the existing scene panning. */
+@media(max-width:600px) and (orientation:portrait){
+ :root{--m-top:calc(110px + env(safe-area-inset-top,0px))!important;--m-dock:calc(75px + env(safe-area-inset-bottom,0px))!important;--m-board-top:calc(var(--m-top) + max(0px,min(22px,(100dvh - var(--m-top) - var(--m-board-h) - var(--m-dock) - var(--m-action))/2)))!important}
+ /* Row one: visit-independent controls, assistance, settings. Row two:
+    chapters, map, pets, names and nanny, with reserved horizontal slots. */
+ html body .toolbar.top{top:calc(6px + env(safe-area-inset-top,0px))!important;gap:4px!important}
+ html body .toolbar.top.left{left:var(--r104-left)!important;right:auto!important}
+ html body .toolbar.top:not(.left){right:var(--r104-right)!important;left:auto!important}
+ html body #childGuideButton{left:calc(50% + 13px)!important;right:auto!important;top:calc(6px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important;width:44px!important;height:44px!important}
+ html body #storyBookButton{left:var(--r104-left)!important;top:calc(56px + env(safe-area-inset-top,0px))!important;width:76px!important;min-width:76px!important;max-width:76px!important;padding:4px 6px!important;justify-content:center;transform:none!important;gap:3px;font-size:19px}
+ html body #storyBookButton small{font-size:11px}
+ html body #castleMapButtonR46{left:calc(var(--r104-left) + 82px)!important;top:calc(56px + env(safe-area-inset-top,0px))!important;display:grid;place-items:center;min-height:44px!important;height:44px!important;width:44px!important;padding:0!important;border-radius:22px}
+ html body #castleMapButtonR46>span{display:none}
+ html body #castleMapButtonR46 svg{width:26px;height:26px}
+ html body #petOverview{left:50%!important;top:calc(56px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important}
+ html body #petOverview .petOverviewToggle{width:48px!important;height:44px!important;padding:0!important}
+ html body #petOverview .petOverviewPanel{position:fixed;left:50%!important;top:calc(100% + 7px)!important;transform:translateX(-50%)!important}
+ html body #characterNamesButton{left:auto!important;right:calc(var(--r104-right) + 50px)!important;top:calc(56px + env(safe-area-inset-top,0px))!important;transform:none!important}
+ html body #nannyBell{left:auto!important;right:var(--r104-right)!important;top:calc(56px + env(safe-area-inset-top,0px))!important}
+ /* All private builds disable visits. If a visiting-enabled build later uses this
+    sheet, the independent invite control retains a non-overlapping third row. */
+ html body #visitEntry:not([hidden]){left:calc(50% + 29px)!important;top:calc(106px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important}
+ /* Visiting builds have their own guest controls; do not reserve unused space in the private game. */
+ html body .toolbar.dock,html body:not([data-visiting])[data-r107-room="wardrobe"]:not(#r107-specificity-unused) .toolbar.dock{width:max-content!important;grid-template-columns:repeat(4,44px)!important;gap:8px!important;padding:4px 8px!important;bottom:calc(17px + env(safe-area-inset-bottom,0px))!important}
+ html body .toolbar.dock .icon{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important}
+ html body #phoneCamera{max-width:calc(100vw - 108px);z-index:135}
+ html body #phoneCamera button{min-height:44px!important}
+ html body #phoneCamera .phonePan{min-width:44px!important}
+ html body #phoneCamera #phoneZoom{min-width:74px;padding:0 7px}
+}
+/* Narrow devices keep the pet marker just right of the map; the rest of the
+   row is right-anchored. All primary controls retain 44px targets. */
+@media(max-width:350px) and (orientation:portrait){
+ html body #storyBookButton{width:70px!important;min-width:70px!important;max-width:70px!important;padding:4px!important}
+ html body #castleMapButtonR46{left:calc(var(--r104-left) + 74px)!important}
+ html body #petOverview{left:calc(50% + 3px)!important}
+ html body[data-r107-room="courtyard"]:not(#r107-specificity-unused) #childGuideButton{left:calc(50% + 13px)!important}
+ html body #phoneCamera{gap:2px;padding:1px}
+ html body #phoneCamera .phonePan{min-width:44px!important}
+ html body #phoneCamera #phoneZoom{min-width:70px;font-size:11px;padding:0 4px}
+}
+/* Tablet portrait: centre a coherent group of chrome, room, action shelf and
+   dock. The scene uses its original 4:3 ratio, and action shelves keep their
+   established coordinates. No stretched scene. */
+@media(min-width:601px) and (max-width:1100px) and (orientation:portrait){
+ :root{
+  --m-top:calc(116px + env(safe-area-inset-top,0px))!important;
+  --m-dock:calc(79px + env(safe-area-inset-bottom,0px))!important;
+  --m-board-top:calc(var(--m-top) + max(0px,(100dvh - var(--m-top) - var(--m-board-h) - var(--m-dock) - var(--m-action))/2))!important;
+  --r104-row1:calc(var(--m-board-top) - 108px);
+  --r104-row2:calc(var(--m-board-top) - 55px);
+ }
+ :root[data-r107-room="nursery"]:not(#r107-specificity-unused){--m-action:70px!important}
+ html body .toolbar.top{top:var(--r104-row1)!important;gap:6px!important}
+ html body .toolbar.top.left{left:var(--r104-left)!important;right:auto!important}
+ html body .toolbar.top:not(.left){right:var(--r104-right)!important;left:auto!important}
+ html body #storyBookButton{
+  left:calc(50% - 104px)!important;top:var(--r104-row1)!important;transform:none!important;width:92px!important;min-width:92px;max-width:92px;justify-content:center;font-size:21px;padding:5px 8px!important
+ }
+ html body #castleMapButtonR46{
+  left:calc(50% + 4px)!important;top:var(--r104-row1)!important;width:96px!important;min-width:96px;max-width:96px;justify-content:center;gap:4px;height:44px!important;
+ }
+ html body #petOverview{left:var(--r104-left)!important;top:var(--r104-row2)!important;transform:none!important}
+ html body #petOverview .petOverviewToggle{width:auto!important;min-width:52px!important;padding:0 9px!important;height:44px!important}
+ html body #petOverview .petOverviewToggleLabel{display:inline!important}
+ html body #petOverview .petOverviewPanel{position:fixed;left:50vw!important;top:calc(var(--r104-row2) + 52px)!important;transform:translateX(-50%)!important;width:min(650px,calc(100vw - 16px))!important}
+ html body #childGuideButton{left:calc(var(--r104-left) + 116px)!important;top:var(--r104-row2)!important;transform:none!important;right:auto!important;width:44px!important;height:44px!important}
+ html body #characterNamesButton{right:calc(var(--r104-right) + 52px)!important;left:auto!important;top:var(--r104-row2)!important;transform:none!important}
+ html body #nannyBell{right:var(--r104-right)!important;left:auto!important;top:var(--r104-row2)!important}
+ html body #visitEntry:not([hidden]){left:calc(50% + 173px)!important;top:var(--r104-row1)!important;transform:none!important}
+ html body .nav{top:var(--r104-row2)!important;bottom:auto!important;transform:none!important}
+ html body .prev{left:calc(50% - 114px)!important}
+ html body .next{right:calc(50% - 114px)!important}
+ html body #dots{top:calc(var(--r104-row2) + 20px)!important;bottom:auto!important;gap:6px;max-width:130px}
+ html body .toolbar.dock,html body:not([data-visiting])[data-r107-room="wardrobe"]:not(#r107-specificity-unused) .toolbar.dock{
+  width:max-content!important;grid-template-columns:repeat(4,48px)!important;gap:12px!important;padding:5px 10px!important;
+  top:calc(var(--m-board-end) + var(--m-action) + 5px)!important;bottom:auto!important;
+ }
+ html body .toolbar.dock :is(#games,#shop,#cast,#dress){width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+ html body .playtestFlagR34{top:calc(var(--m-board-end) + var(--m-action) + 62px);bottom:auto}
+ html body #childGuideChooser{top:calc(var(--r104-row2) + 54px)!important;max-height:calc(100dvh - var(--r104-row2) - 70px);overflow:auto}
+}
+@media(min-width:601px) and (max-width:710px) and (orientation:portrait){
+ html body #petOverview .petOverviewToggleLabel{display:none!important}
+ html body #childGuideButton{left:calc(var(--r104-left) + 60px)!important}
+}
+/* Phone landscape: two tidy side rails, scene remains centred and large.
+   Dedicated positions even when the courtyard weather control appears. */
+@media(orientation:landscape) and (max-height:500px){
+ :root{--m-side:max(108px,calc(env(safe-area-inset-left,0px) + 101px),calc(env(safe-area-inset-right,0px) + 101px))!important}
+ html body .toolbar.top.left{left:var(--r104-left)!important;top:calc(5px + env(safe-area-inset-top,0px))!important;display:grid!important;grid-template-columns:repeat(2,44px);gap:4px!important}
+ html body .toolbar.top:not(.left){right:var(--r104-right)!important;top:calc(5px + env(safe-area-inset-top,0px))!important;gap:4px!important}
+ html body .toolbar.top .icon,html body .nav,html body #characterNamesButton,html body #nannyBell{width:44px!important;height:44px!important;min-height:44px!important;min-width:44px!important}
+ html body #castleMapButtonR46{left:calc(var(--r104-left) + 48px)!important;top:calc(53px + env(safe-area-inset-top,0px))!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;display:grid;place-items:center}
+ html body #castleMapButtonR46>span{display:none}
+ html body #storyBookButton{left:var(--r104-left)!important;top:calc(101px + env(safe-area-inset-top,0px))!important;transform:none!important;width:92px!important;min-width:92px;justify-content:center;padding:4px 7px!important;height:44px}
+ html body #petOverview{left:var(--r104-left)!important;top:calc(149px + env(safe-area-inset-top,0px))!important;transform:none!important}
+ html body #petOverview .petOverviewToggle{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important}
+ html body #petOverview .petOverviewPanel{position:fixed;left:50vw!important;top:calc(8px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important;width:min(520px,calc(100vw - 24px))!important;max-height:calc(100dvh - 20px)!important}
+ html body #characterNamesButton{left:calc(var(--r104-left) + 48px)!important;right:auto!important;top:calc(149px + env(safe-area-inset-top,0px))!important}
+ html body #nannyBell{left:var(--r104-left)!important;right:auto!important;top:calc(197px + env(safe-area-inset-top,0px))!important}
+ html body #childGuideButton{left:calc(var(--r104-left) + 48px)!important;right:auto!important;transform:none!important;top:calc(197px + env(safe-area-inset-top,0px))!important;width:44px!important;height:44px!important}
+ html body #visitEntry:not([hidden]){right:var(--r104-right)!important;left:auto!important;top:calc(53px + env(safe-area-inset-top,0px))!important}
+ html body .toolbar.dock,html body:not([data-visiting])[data-r107-room="wardrobe"]:not(#r107-specificity-unused) .toolbar.dock{width:max-content!important;left:auto!important;right:var(--r104-right)!important;top:calc(101px + env(safe-area-inset-top,0px))!important;bottom:auto!important;transform:none!important;grid-template-columns:repeat(2,44px)!important;gap:5px!important;padding:3px!important}
+ html body .toolbar.dock .icon{width:44px!important;height:44px!important;min-height:44px!important;min-width:44px!important}
+ html body .prev,html body .next{bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;top:auto!important}
+ html body #dots{display:none!important}
+ html body .playtestFlagR34{bottom:calc(2px + env(safe-area-inset-bottom,0px))}
+}
+/* Taller landscape: one horizontal navigation row above the painting,
+   separated side controls and a stable bottom dock. */
+@media(orientation:landscape) and (min-height:501px){
+ :root{--r104-landboard-w:min(calc(100vw - 116px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc((100dvh - 160px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*1.3383))}
+ html body #world #stage:not([data-room=art]):not([data-room=sound]):not([data-room=school]){
+  width:var(--r104-landboard-w)!important;height:calc(var(--r104-landboard-w)*.7472)!important;inset:0!important;margin:auto!important;transform:none!important;border-radius:20px!important;
+ }
+ html body #world #stage:is([data-room=art],[data-room=sound],[data-room=school]){width:min(calc(100vw - 116px),calc(100dvh - 160px))!important;height:min(calc(100vw - 116px),calc(100dvh - 160px))!important;inset:0!important;margin:auto!important;transform:none!important;border-radius:20px!important}
+ html body .toolbar.top{top:calc(8px + env(safe-area-inset-top,0px))!important;gap:5px!important}
+ html body .toolbar.top.left{left:var(--r104-left)!important;right:auto!important}
+ html body .toolbar.top:not(.left){left:auto!important;right:var(--r104-right)!important}
+ html body .toolbar.top .icon{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+ html body #storyBookButton{left:calc(50% - 181px)!important;top:calc(8px + env(safe-area-inset-top,0px))!important;transform:none!important;width:86px!important;min-width:86px;justify-content:center;padding:4px 6px!important}
+ html body #castleMapButtonR46{left:calc(50% - 89px)!important;top:calc(8px + env(safe-area-inset-top,0px))!important;width:88px!important;min-width:88px;height:44px!important;justify-content:center;padding:4px 6px!important;gap:4px}
+ html body #petOverview{left:calc(50% + 7px)!important;top:calc(8px + env(safe-area-inset-top,0px))!important;transform:none!important}
+ html body #petOverview .petOverviewToggle{min-width:48px;width:62px;padding:0 5px;height:44px}
+ html body #petOverview .petOverviewToggleLabel{display:none!important}
+ html body #petOverview .petOverviewPanel{left:50vw!important;top:calc(59px + env(safe-area-inset-top,0px))!important;transform:translateX(-50%)!important;max-height:calc(100dvh - 74px)!important}
+ html body #childGuideButton{left:calc(50% + 76px)!important;top:calc(8px + env(safe-area-inset-top,0px))!important;transform:none!important}
+ html body #characterNamesButton{left:var(--r104-left)!important;right:auto!important;top:calc(59px + env(safe-area-inset-top,0px))!important;width:44px!important;height:44px!important}
+ html body #nannyBell{right:var(--r104-right)!important;left:auto!important;top:calc(59px + env(safe-area-inset-top,0px))!important;width:44px!important;height:44px!important}
+ html body #visitEntry:not([hidden]){right:var(--r104-right)!important;left:auto!important;top:calc(110px + env(safe-area-inset-top,0px))!important;transform:none!important}
+ html body .toolbar.dock,html body:not([data-visiting]) .toolbar.dock{display:grid!important;grid-template-columns:repeat(4,44px)!important;width:max-content!important;gap:10px!important;padding:5px 9px!important;bottom:calc(15px + env(safe-area-inset-bottom,0px))!important}
+ html body .toolbar.dock .icon{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}
+ html body #dots{bottom:calc(73px + env(safe-area-inset-bottom,0px))!important}
+}
+/* Modals stay above controls. A shade should not make a map trigger overlap
+   the story counter or remain clickable behind the dialog. */
+html body #castleMapButtonR46[hidden]{display:none!important}
+
+/* R106: original artwork, illustrated shadows, live character motion,
+   weather and ambient magic are always visible. Only an already-integrated
+   duplicate baby image is hidden, never the main painted pose. */
+@media (pointer:coarse){
+ html[data-playtest-r34] #stage .nurseryBaby.r36IntegratedBaby>img{visibility:hidden!important;animation:none!important}
+}
+/* A short positional transition lets the speech bubble accompany its moving
+   character without expensive per-frame geometry reads. */
+@media(pointer:coarse){#stage .castEmote{transition:transform .085s linear}}
+@media(prefers-reduced-motion:reduce){#stage .castEmote{transition:none}}
+/* Keep the glow as part of the original room painting; avoid animating the
+   entire translucent room-sized SVG. Characters, lamps and furniture still animate. */
+@media(pointer:coarse){
+ html[data-playtest-r34] #stage>.art .paintGleam{animation:none!important;opacity:.46;transform:none}
+}
+@media(pointer:coarse){
+ html body .toolbar.dock{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* The painting retains its original colors and full-resolution face/cloth.
+   A small, soft contact shadow anchors mobile characters without rasterizing
+   the full transparent sprite whenever it blinks or changes pose. */
+@media(pointer:coarse){
+ html[data-playtest-r34] #stage :is(.girl,.pet) :is(.paintedCharacter,.paintedBeast){filter:none}
+ html[data-playtest-r34] #stage .girl .r36GestureFrame{filter:none}
+ html[data-playtest-r34] #stage:not([data-phase=night]) :is(.girl,.pet)>.shadow{background:radial-gradient(ellipse at center,#64424e64 0%,#795b7544 39%,#8d68851f 62%,transparent 75%)}
+}
+/* Busy rooms: each pet takes its turn breathing softly. Real walking,
+   blinking, feelings and care keep the authored motion regardless of crowd. */
+@media(pointer:coarse){
+ html[data-playtest-r34] #stage[data-r105-crowded="1"] .pet.lifeQuietActor:is([data-act="idle"],:not([data-act])):not([data-r106-breathe="1"]):not(.r38Laugh,.r38Embrace,.r93PetExcited,.r38Grumpy,.r38Paired,.held,.full,.walking,.weatherSheltered,.nannyPetHappy)>.piece{animation:none!important}
+}
+/* Storm tint remains dark and colored as drawn; moving sky bands underneath
+   supply motion instead of continuously moving/filtering the full veil.
+   Unoccupied nests keep their painted lighting; only sleepers breathe. */
+@media(pointer:coarse){
+ html[data-playtest-r34] #stage .weatherCloudVeil{animation:none!important;transform:none;filter:brightness(.69) saturate(.53)}
+ html[data-playtest-r34] #stage[data-room=bedroom] .floatingNest.emptyNest::before,
+ html[data-playtest-r34] #stage[data-room=bedroom] .floatingNest.emptyNest .piece{animation:none!important}
+}
+
+/* R107: explicit physical chair boxes and no clip-path of a moving image on iPad. */
+#stage[data-room=kitchen] .kitchenSeat{width:var(--r107-chair-width,auto)!important;overflow:visible;clip-path:none;appearance:none;-webkit-appearance:none}
+#stage[data-room=kitchen] .r107ChairFront{overflow:hidden;z-index:106;pointer-events:none}
+#stage[data-room=kitchen] .r107ChairFront.chairFarFront{z-index:98}
+#stage[data-room=kitchen] .r107ChairStrip{position:absolute;width:100%;height:625%;left:0;bottom:0;object-fit:fill;max-width:none;max-height:none;pointer-events:none}
+/* Isolate static scenery: sprite updates should not invalidate the entire document. */
+@media(pointer:coarse){#stage>.art{contain:layout paint} #stage .kitchenSeat .piece{filter:none}}
+
+/* Motion layer: only active walkers get compositor positioning. Standing,
+   sitting, sliding, riding, bathing and drag poses keep their native geometry. */
+@media(pointer:coarse){
+ html[data-playtest-r34] #stage>.entity[data-r107-motion]:is(.girl.walking,.pet[data-act="walk"]):not(.held,.trueSeat,.seatedPrincess,.ridingSlide,.ridingSwing,.bathing,.nurseryHolding,.inPetTub,.r38Paired,.r38Embrace,.springAir,.springLand){left:0!important;top:0!important;transform:translate3d(var(--r107-motion-x),var(--r107-motion-y),0) translate(-50%,-100%)!important;transition:none!important;will-change:transform}
+}

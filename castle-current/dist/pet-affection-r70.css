@@ -1,0 +1,9 @@
+html[data-playtest-r34] #stage .pet.r70PetPose>.piece{transform:none!important;animation:none!important}
+html[data-playtest-r34] #stage .pet.r70PetPose .paintedBeast,html[data-playtest-r34] #stage .pet.r70PetPose .r39PetDirection,html[data-playtest-r34] #stage .pet.r70PetPose .r38MoodArt{display:none!important}
+html[data-playtest-r34] #stage .pet .r70PetArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scaleX(var(--pet70Flip,1));pointer-events:none;z-index:8}
+.r70GroomPad{position:absolute;z-index:121;touch-action:none;cursor:grab;background:transparent}
+.r70GroomPad:active{cursor:grabbing}
+.r70RealBrush{position:absolute;z-index:122;width:clamp(34px,6vw,65px);transform:translate(-50%,-35%) rotate(-12deg);pointer-events:none;filter:drop-shadow(0 2px 2px #79563e55)}
+.r70RealBrush svg{display:block;width:100%}
+.r70GroomGuide{position:absolute;z-index:123;left:50%;top:13%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:5px 9px 5px 15px;border:1px solid #d5ab83;border-radius:22px;background:#fff9ebf5;color:#6b5264;font:700 14px/1.2 system-ui;box-shadow:0 3px 8px #62433e33;white-space:nowrap;max-width:90%}
+.r70GroomClose{min-width:40px;min-height:40px;border-radius:50%;background:#ffe9ed;color:#6b5264;border:1px solid #e8c1be;cursor:pointer;font-size:19px}

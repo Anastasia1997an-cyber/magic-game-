@@ -1,0 +1,3 @@
+#visitEntry,#visitHUD,#visitToast,#artVisitLink,.visitShare,#castleShareR24{display:none!important}
+.castlePlatformCreditSource{overflow-wrap:anywhere;word-break:break-word}
+html[data-castle-platform-paused] *,html[data-castle-platform-paused] *::before,html[data-castle-platform-paused] *::after{animation-play-state:paused!important}

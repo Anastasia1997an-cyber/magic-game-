@@ -1,0 +1,32 @@
+#stage[data-room="fireplace"] .r46CozyFurniture .shadow{opacity:.55}
+#stage[data-room="fireplace"] .r46CozySleeping{height:var(--r46SleepH)!important;width:calc(var(--r46SleepH)*var(--ar,1))!important}
+#stage[data-room="fireplace"] .r46CozySleeping .shadow{opacity:0}
+#stage[data-room="fireplace"] .r46CozySleeping .piece{animation:r46SleepBreath 3.2s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes r46SleepBreath{0%,100%{scale:1}50%{scale:1 1.035}}
+@media(prefers-reduced-motion:reduce){#stage[data-room="fireplace"] .r46CozySleeping .piece{animation:none}}
+#stage[data-room="fireplace"] .r46CozyHero .shadow{opacity:.12}
+.r46CozyDesc{font-size:.92em;line-height:1.4;margin:.3em .7em .8em;color:#694457}
+#stage[data-room="fireplace"] .entity.r46CozyHero{height:var(--sitHeight)!important;width:var(--sitWidth)!important;aspect-ratio:auto!important;min-width:0!important;max-width:none!important}
+#stage[data-room="fireplace"] .r46CozySleeping.paintNap .pose-nap{opacity:1!important;display:block!important}
+#stage[data-room="fireplace"] .r46CozySleeping.paintNap .pose-idle{opacity:0!important}
+.r46CozyChoiceText{font-size:.77rem;line-height:1.15;display:block;font-weight:650;margin-top:.3rem}
+#stage[data-room="fireplace"] .r46CozyFurniture .hit{inset:0!important;width:100%!important;height:100%!important}
+#world #stage[data-room="fireplace"] .entity.pet.r46CozySleeping{height:var(--r46SleepH)!important;width:calc(var(--r46SleepH)*var(--ar,1))!important;min-width:0!important;aspect-ratio:auto}
+#stage[data-room="fireplace"] .r46BedRim{position:absolute;object-fit:contain;clip-path:inset(77% 0 0);pointer-events:none}
+#world #stage[data-room="fireplace"] .entity.pet.r46CozySleeping{width:calc(var(--r46SleepH)*var(--r46SleepAR,var(--ar,1)))!important}
+#stage[data-room="fireplace"] .r46NapArt{opacity:0}
+#stage[data-room="fireplace"] .r46NapLoaded .piece{transform:none!important;animation:r46SleepBreath 3.2s ease-in-out infinite!important}
+#stage[data-room="fireplace"] .r46NapLoaded .piece>*:not(.r46NapArt){visibility:hidden!important}
+#stage[data-room="fireplace"] .r46NapLoaded .piece .r46NapArt{opacity:1!important;visibility:visible!important;position:absolute;inset:0;object-fit:contain;object-position:center bottom}
+#stage[data-room="fireplace"] .girl.r46SideHero .pose-sit{opacity:0!important}
+#stage[data-room="fireplace"] .girl.r46SideHero .pose-sitSide{opacity:1!important;visibility:visible!important;display:block!important}
+#stage[data-room="fireplace"] .r46SeatedArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;pointer-events:none}
+#stage[data-room="fireplace"] .r46SideFriend .toyGuestSitArt,#stage[data-room="fireplace"] .r46SideFriend .toyGuestFigure{visibility:hidden!important}
+#stage[data-room="fireplace"] .r46SideFriend .r46SeatedArt{opacity:1!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){#stage[data-room="fireplace"] .r46NapLoaded .piece{animation:none!important}}
+#stage[data-room="fireplace"] .r46NapLoaded .piece>*:not(.r46NapArt){display:none!important}
+#stage[data-room="fireplace"] .r46SideHeroArt .piece>*:not(.r46SeatedArt){display:none!important}
+#stage[data-room="fireplace"] .r46SideHeroArt .r46SeatedArt{opacity:1!important;visibility:visible!important}
+/* Near armrest is the foreground of the seat; the sitter is behind it, not floating above it. */
+#stage[data-room="fireplace"] .r49ChairArmFront{position:absolute;object-fit:contain;clip-path:polygon(0 40%,20% 39%,39% 45%,43% 53%,43% 95%,30% 100%,0 87%);pointer-events:none;z-index:101}
+#world #stage[data-room="fireplace"] .entity.girl.r49AlignedSeat{height:var(--r49SeatH)!important;width:var(--r49SeatW)!important}

@@ -1,0 +1,50 @@
+#panel.castleDiffPanelR103{width:min(97vw,980px)!important;max-width:min(97vw,980px)!important;max-height:94dvh!important;overflow-y:auto!important;box-sizing:border-box;padding:12px!important;background:linear-gradient(145deg,#fff8eb,#fff2f8)!important;color:#633f56;overscroll-behavior:contain}
+#panel.castleDiffPanelR103>header{margin-bottom:5px!important}
+.castleDiffR103{font-family:inherit;color:#633f56;display:flex;flex-direction:column;gap:8px;min-width:0}
+.castleDiffIntro,.castleDiffInstructions{font-size:clamp(12px,2.1vw,17px);margin:0;text-align:center;line-height:1.35}
+.castleDiffBar{display:flex;align-items:center;gap:7px;min-width:0}
+.castleDiffTitle{flex:1;display:grid;gap:2px;line-height:1.1;min-width:0}
+.castleDiffTitle strong{font-size:clamp(15px,2.5vw,24px)}
+.castleDiffTitle small{font-size:clamp(11px,1.8vw,15px)}
+.castleDiffCount{white-space:nowrap;font-weight:800;font-size:clamp(15px,2.4vw,25px);padding:8px 14px;border:1px solid #e8c99a;border-radius:20px;background:#fff2d6;color:#80502d}
+.castleDiffPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.castleDiffColumn{min-width:0}
+.castleDiffCaption{font-weight:700;font-size:clamp(12px,1.8vw,16px);text-align:center;margin:0 0 4px;color:#795568}
+.castleDiffBoard{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 3px 12px #9b67752b;outline:1px solid #cfa975;aspect-ratio:4/3;width:100%;user-select:none;touch-action:manipulation;cursor:crosshair;background:#efdbce}
+.castleDiffBoard>img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.castleDiffRing{position:absolute;transform:translate(-50%,-50%);border:clamp(2px,.55vw,4px) solid #faffb8;border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 2px #4c9560,0 0 12px #f7ffae;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 3px #31533b;font-size:clamp(12px,3vw,26px);font-weight:bold;pointer-events:none;animation:castleDiffFound .22s ease-out}
+.castleDiffKeyboardTarget{position:absolute!important;opacity:0!important;pointer-events:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;min-width:0!important;min-height:0!important;background:none!important}
+.castleDiffKeyboardTarget:focus-visible{opacity:1!important;outline:3px dashed #144c8a!important;z-index:4}
+@keyframes castleDiffFound{from{transform:translate(-50%,-50%) scale(1.3);opacity:.2}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.castleDiffControls{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.castleDiffMessage{font-size:clamp(12px,2vw,17px);flex:1;line-height:1.25;color:#645064}
+.castleDiffHint,.castleDiffBack,.castleDiffPrimary{min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:14px!important;padding:7px 12px!important;border:1px solid #dfb4c3!important;background:#fffaf6!important;color:#70445b!important;font-weight:700!important;font-size:clamp(12px,2vw,16px);cursor:pointer}
+.castleDiffHint{white-space:nowrap}
+.castleDiffArrow{min-width:44px!important;padding:0!important}
+.castleDiffDots{display:flex;justify-content:center;gap:9px;color:#d4b8c2;font-size:22px;line-height:1}
+.castleDiffDots .is-found{color:#c59432;text-shadow:0 0 7px #f3cb68}
+.castleDiffCatalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.castleDiffCard{display:grid!important;grid-template-rows:auto auto auto;gap:5px;min-width:0;padding:7px!important;text-align:left!important;border:1px solid #e3c4d2!important;border-radius:16px!important;background:#fffaf4!important;color:#714a62!important;line-height:1.2!important}
+.castleDiffCard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.castleDiffCard strong{font-size:clamp(13px,2.2vw,20px)}
+.castleDiffCard small{font-size:clamp(11px,1.6vw,14px)}
+.castleDiffVictory{text-align:center;background:linear-gradient(145deg,#fff6dc,#fce7f0);border:1px solid #e5bf74;padding:12px;border-radius:18px;animation:castleDiffVictory .5s ease-out;display:grid;gap:7px;box-shadow:0 4px 14px #b48b6a23}
+.castleDiffVictory strong{font-size:clamp(17px,3vw,25px);color:#78512b}
+.castleDiffVictory p{margin:0;font-size:15px}
+.castleDiffCelebration{color:#c99c42;letter-spacing:10px;font-size:24px;animation:castleDiffTwinkle .8s ease-in-out 2}
+.castleDiffVictoryButtons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.castleDiffPrimary{background:#e8c58a!important;color:#573c2a!important;border-color:#c79b58!important}
+@keyframes castleDiffVictory{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes castleDiffTwinkle{50%{transform:scale(1.12);color:#f3be37}}
+@media(max-width:600px) and (orientation:portrait){
+ #panel.castleDiffPanelR103{max-height:96dvh!important;padding:8px!important;width:98vw!important;max-width:98vw!important}
+ .castleDiffPair{max-width:min(100%,390px);width:100%;align-self:center;gap:5px;grid-template-columns:minmax(0,1fr)}
+ .castleDiffBoard{aspect-ratio:4/3}
+ .castleDiffTitle small{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .castleDiffPair{max-width: min(100%,calc((100dvh - 155px) * 2.67));align-self:center}
+ .castleDiffR103{gap:4px}
+ .castleDiffTitle small{display:none}
+}
+@media(prefers-reduced-motion:reduce){.castleDiffRing,.castleDiffVictory,.castleDiffCelebration{animation:none!important}}

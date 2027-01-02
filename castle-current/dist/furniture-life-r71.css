@@ -1,0 +1,31 @@
+html[data-playtest-r34] #stage .r71LivingSofa>.piece>.paintProp{visibility:hidden!important;opacity:0!important}
+html[data-playtest-r34] #stage .r71LivingSofa .r71SofaArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 4px #85547725)}
+html[data-playtest-r34] #stage .pet.r71FurniturePet>.piece{transform:none!important;animation:none!important}
+html[data-playtest-r34] #stage .pet.r71FurniturePet .paintedBeast,html[data-playtest-r34] #stage .pet.r71FurniturePet .r39PetDirection,html[data-playtest-r34] #stage .pet.r71FurniturePet .r38MoodArt{display:none!important}
+html[data-playtest-r34] #stage .pet.r71FurniturePet .r71PetArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scaleX(var(--pet71Flip,1));pointer-events:none;z-index:8}
+html[data-playtest-r34] #stage .pet.r71PetHidden{opacity:0!important;pointer-events:none!important}
+.r71TugPillow{position:absolute;z-index:114;pointer-events:none;object-fit:contain;filter:drop-shadow(0 2px 2px #5f423b37)}
+html[data-playtest-r34] #stage .pet.r71FurniturePet .r71PetArt.r71Raised{height:125%;top:-25%}
+html[data-playtest-r34] #stage .r71LivingSofa[data-r71-emotion="grumpy"] .r71SofaArt,html[data-playtest-r34] #stage .r71LivingSofa[data-r71-emotion="tug"] .r71SofaArt{transform-origin:center 96%;animation:r71SofaHuff .38s ease-in-out 2}
+@keyframes r71SofaHuff{0%,100%{scale:1}50%{scale:1.012 .985}}
+@media(prefers-reduced-motion:reduce){html[data-playtest-r34] #stage .r71LivingSofa .r71SofaArt{animation:none!important}}
+
+/* Only the closed cupboard art is replaced during an explicitly safe play or
+   brief welcome after the player shuts it. Real open doors win immediately. */
+html[data-playtest-r34] #stage .paintCupboard.r71LivingSofa:not(.cabOpen) .cup-closed{opacity:0!important;visibility:hidden!important}
+html[data-playtest-r34] #stage .paintCupboard.cabOpen .r71SofaArt{display:none!important}
+html[data-playtest-r34] #stage .paintCupboard .r71SofaArt{filter:none}
+/* Wardrobe mirror is part of the untouched default room backdrop. Glass art
+   is constrained strictly to the original oval; the gold frame stays exact. */
+html[data-playtest-r34] #stage[data-room="wardrobe"] .r83MirrorPane{position:absolute;left:40.8%;top:13.9%;width:18.4%;height:38.0%;clip-path:ellipse(49.5% 49.5% at 50% 50%);z-index:4;pointer-events:none;overflow:hidden}
+.r83MirrorGlass{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;opacity:.92}
+.r83MirrorPet{position:absolute;left:22%;bottom:8%;width:56%;height:43%;object-fit:contain;object-position:center bottom;transform:scaleX(var(--r83Flip,-1));opacity:.68;filter:saturate(.75) brightness(1.06) blur(.25px);mask-image:linear-gradient(#000 84%,transparent)}
+
+/* R92: one quiet, direct invitation by a living piece, only while available. */
+html[data-playtest-r34] #stage .r92LivingCue{position:absolute;z-index:116;transform:translate(-50%,-50%);border:1px solid #e8c586;border-radius:22px;background:#fff2dcf2;color:#684f3a;font-size:clamp(12px,1.3vw,15px);font-weight:700;line-height:1;padding:9px 10px;box-shadow:0 2px 6px #79552c45;max-width:125px;white-space:nowrap;touch-action:manipulation;cursor:pointer}
+html[data-playtest-r34] #stage .r92LivingCue:focus-visible{outline:2px solid #ac7044;outline-offset:2px}
+
+/* A short physical recoil of the reaction cel, feet stay planted. */
+html[data-playtest-r34] #stage .r93PetExcited .r71PetArt{transform-origin:50% 100%;animation:r93PetGiggle .37s ease-in-out 2}
+@keyframes r93PetGiggle{0%,100%{scale:1}50%{scale:1.04 .96;translate:0 -2%}}
+@media(prefers-reduced-motion:reduce){html[data-playtest-r34] #stage .r93PetExcited .r71PetArt{animation:none}}

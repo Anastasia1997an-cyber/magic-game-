@@ -1,0 +1,15 @@
+html[data-playtest-r34] .r40RoomMic{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(130px + env(safe-area-inset-top));z-index:119;width:40px;height:40px;min-width:40px;min-height:40px;border-radius:50%;background:#fffaf0;color:#9a5c7c;box-shadow:0 3px 8px #83546b26;border:1px solid #fff9f3;display:grid;place-items:center;touch-action:manipulation}
+html[data-playtest-r34] .r40RoomMic[hidden]{display:none!important}
+.r40ActionVoiceBox{display:grid;gap:12px;padding:8px 3px;color:#68445d}.r40ActionVoiceIntro{font-size:14px;line-height:1.45;margin:0}.r40ActionSelect{width:100%;font:600 16px system-ui;color:#5d3860;border:1px solid #d5b3cc;border-radius:14px;background:#fff9f1;padding:13px 10px}.r40ActionPrompt{background:#fff5e3;border:1px solid #e8c897;padding:12px;border-radius:14px;color:#79553c;margin:0;font:italic 600 16px/1.35 Georgia,serif}.r40VoiceActions{display:flex;gap:8px;flex-wrap:wrap}.r40VoiceActions button{flex:1;min-height:44px}.r40VoiceAuto{display:flex;align-items:center;gap:10px;font-size:14px}.r40VoiceAuto input{accent-color:#b3729f;width:20px;height:20px}.r40ActionVoiceBox input[type=file]{font:14px system-ui;max-width:100%;min-height:40px}.r40VoiceShortcut{width:100%;margin:8px auto;min-height:44px}
+@media(max-width:600px){html[data-playtest-r34] .r40RoomMic{top:calc(125px + env(safe-area-inset-top))}}
+.r40ActionVoiceBox .r40ActionFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.r40ActionImport{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #d5b3cc;border-radius:12px;background:#fff9f1;color:#68445d;font-weight:650;font-size:14px;cursor:pointer}
+.r40ActionImport.disabled{opacity:.5;pointer-events:none}
+.r45VoiceField{display:grid;gap:6px;color:#68445d;font-weight:650;font-size:14px}
+/* R52 voice book: prevent horizontal scrolling on phone/tablet and keep controls reachable. */
+#panel:has(.r40ActionVoiceBox){overflow-x:hidden}
+.r40ActionVoiceBox{position:relative;min-width:0;max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.r40ActionVoiceBox *, .r40ActionSelect{box-sizing:border-box;min-width:0;max-width:100%}
+.r40VoiceActions button{flex:1 1 88px;min-width:0;white-space:normal}
+.r40ActionVoiceBox .r40ActionFile{top:0;left:0;min-height:1px!important;width:1px!important;height:1px!important}
+.r40ActionImport{padding:8px 10px;text-align:center}

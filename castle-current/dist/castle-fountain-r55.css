@@ -1,0 +1,63 @@
+/* R55 fountain: a dense, small shadow directly beneath the carved floor base. */
+#stage[data-room="home"] .entity[data-fountain-grounded="r55"] > .shadow {
+  left: 7%; right: 7%; height: 7%;
+  bottom: -1.2%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, #64464b66 0%, #73555440 45%, transparent 76%);
+  filter: blur(clamp(1.5px,.5vmin,3.8px));
+}
+#stage[data-room="home"] .entity[data-fountain-grounded="r55"] > .piece {
+  transform: none !important;
+  animation: none !important;
+}
+#stage[data-room="home"] .entity[data-fountain-grounded="r55"].fxGlint > .piece {
+  filter: none !important;
+}
+#stage .fountainWaterR55 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage .fountainWaterR55 svg {
+  display:block;
+  width: 100%; height: 100%;
+  overflow: visible;
+}
+.fountainWaterR55 .fountainTrickleR55 {
+  stroke: #f2fdff;
+  stroke-width: .54;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1.6 4.1;
+  opacity: .63;
+  animation: r55FountainTrickle .86s linear infinite;
+}
+.fountainWaterR55 .fountainBasinR55 {
+  stroke: #d3faff;
+  fill: none;
+  stroke-width: .46;
+  opacity: .44;
+  animation: r55FountainRipple 1.85s ease-in-out infinite;
+}
+.entity[data-fountain-grounded="r55"].fxGlint .fountainBasinR55 {
+  stroke: #ffffff;
+  stroke-width: .86;
+}
+@keyframes r55FountainTrickle { to { stroke-dashoffset: -5.7; } }
+@keyframes r55FountainRipple { 0%,100% {opacity:.20} 50% {opacity:.72} }
+@media(prefers-reduced-motion:reduce) {
+  .fountainWaterR55 .fountainTrickleR55,.fountainWaterR55 .fountainBasinR55 {
+    animation:none!important; opacity:.30;
+  }
+}
+/* The original paths retain their drawn appearance. Moving drops use small
+   transform-composited highlights, not SVG stroke repainting at 60 Hz. */
+.fountainWaterR55 .fountainDropR106{display:none}
+@media(pointer:coarse){
+ .fountainWaterR55 .fountainTrickleR55{animation:none}
+ .fountainWaterR55 .fountainBasinR55{animation:r55FountainRipple 1.85s ease-in-out infinite}
+ .fountainWaterR55 .fountainDropR106{display:block;position:absolute;left:var(--x);top:var(--y);height:2.4%;width:.7%;border-radius:100%;background:linear-gradient(180deg,#ffffff00,#effdff,#ffffff77);opacity:.7;animation:dropFlowR106 var(--speed) var(--delay) linear infinite;will-change:transform,opacity;pointer-events:none}
+ @keyframes dropFlowR106{0%{transform:translate(0,0);opacity:0}15%,76%{opacity:.82}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+}
+@media(pointer:coarse) and (prefers-reduced-motion:reduce){.fountainWaterR55 .fountainDropR106{display:none;animation:none}}

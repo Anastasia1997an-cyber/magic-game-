@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;sha256-XtS2UaKR5L0GbRiYqTeDSV+007IU20Yyj8dmEmzh4rM=&#x27; &#x27;sha256-5FxWoOiJJYGgpyZLJNm7PcdGyBy0qTxd17KmPUADJx0=&#x27; &#x27;sha256-hxfPPXGDEOB5uj6mghU8JSBIvMUT0lvPq/SQyL0z4YY=&#x27; &#x27;sha256-++9vdfzFppV3U4kYByqchVaeeuO8AB5K11jBSpuy4p0=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; data: blob:; font-src &#x27;self&#x27; data:; connect-src &#x27;self&#x27; blob: data:; frame-src &#x27;self&#x27;; worker-src &#x27;self&#x27; blob:; manifest-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;self&#x27;"><meta name="referrer" content="no-referrer"><script src="platform-storage-scope.js?v=r97private"></script><script src="./platform-policy.js"></script><link rel="stylesheet" href="./platform-policy.css"><script id="castlePorcelainBuildFlagR21">Object.defineProperty(window,"CastlePorcelainTestBuild",{value:false,writable:false,configurable:false});</script>
+<style id="castle-transition-v1">.castleTransit{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 48% 16%,#fff5dc,#d7afd5 60%,#7d6a9c);font:600 clamp(13px,3vw,18px)/1.5 system-ui,sans-serif;color:#fff;isolation:isolate;text-align:center;padding:16px;box-sizing:border-box}
+.castleTransit[hidden]{display:none!important}.castleTransit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.castleTransit img:not([src]){display:none}.castleTransit:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#38223fa8,transparent 58%,#38223f1a)}.castleTransitCard{align-self:end;margin-bottom:max(6vh,env(safe-area-inset-bottom));padding:12px 22px;max-width:90%;border-radius:24px;background:#3c2b54b5;border:1px solid #fff3;box-shadow:0 6px 32px #271c4155;backdrop-filter:blur(8px)}.castleTransitStars{display:flex;justify-content:center;gap:12px;color:#ffe9ac;font-size:23px;margin-bottom:3px}.castleTransitStars span{animation:castleTransitGlow 2s infinite ease-in-out;display:inline-block}.castleTransitStars span:nth-child(2){animation-delay:.4s}.castleTransitStars span:nth-child(3){animation-delay:.8s}@keyframes castleTransitGlow{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}.castleTransitActions{display:flex;gap:8px;justify-content:center;margin-top:8px}.castleTransitActions[hidden]{display:none}.castleTransit button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid #eedcba;border-radius:12px;background:#fff3dd;color:#56405e}
+.castleFireflies{position:absolute;inset:0;pointer-events:none;z-index:108;overflow:hidden;contain:strict}.castleFireflies i{position:absolute;display:block;width:var(--sz);height:var(--sz);border-radius:100%;background:#fff7ac;box-shadow:0 0 7px 3px #dce67783,0 0 15px 5px #bac45438;opacity:.7;animation:castleFly var(--dur) var(--delay) infinite ease-in-out;will-change:transform,opacity}@keyframes castleFly{0%,100%{transform:translate(0,0);opacity:.48}50%{transform:translate(var(--dx),var(--dy));opacity:.9}}.castleFireflies[data-paused] i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.castleFireflies i,.castleTransitStars span{animation:none}}
+.castleTransitNested{position:fixed;inset:0;z-index:2147483646}
+</style><script>(function(mode){
+'use strict';
+let overlay=null,timer=0,current=null,roomTarget=null,ready=false,frame=null,version=null,last=null,seq=0;
+const paths={art:'art',sound:'sound',school:'school',zoo:'school',culture:'school',island:'corridor-stairs','dragon-talk':'school'};
+function pathOf(url){try{return new URL(url,location.href).pathname.split('/').pop().replace(/\.html$/,'')}catch{return ''}}
+function roomArt(id){return /^(throne|ball|hall|home)$/.test(id)?'corridor-royal':/^(art|sound|school|studio|study|classroom)$/.test(id)?'corridor-studios':/^(courtyard|garden)$/.test(id)?'corridor-stairs':'corridor-domestic'}
+function parentAPI(){try{const p=window.parent;return p!==window&&p.CastleLoading?.mode==='wrapper'&&p.CastleLoading.owns(window)?p.CastleLoading:null}catch{return null}}
+function make(){if(overlay?.isConnected)return overlay;overlay=document.createElement('div');overlay.className='castleTransit';overlay.hidden=true;overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');overlay.innerHTML='<img alt="" decoding="async" fetchpriority="low"><div class="castleTransitCard"><div class="castleTransitStars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div><div class="castleTransitLabel"></div><div class="castleTransitActions" hidden><button type="button">Повторить</button><button type="button">Назад</button></div></div>';document.body.append(overlay);overlay.querySelectorAll('button')[0].onclick=()=>retry();overlay.querySelectorAll('button')[1].onclick=()=>back();return overlay}
+function clear(){clearTimeout(timer);timer=0;current=null;seq++;if(overlay)overlay.hidden=true}
+function show(kind,art,label,url){if(!document.body){addEventListener('DOMContentLoaded',()=>{if(current?.url===url&&current.kind===kind)show(kind,art,label,url)},{once:true});current={kind,art,label,url};return}if(current?.kind===kind&&current.url===url&&overlay&&!overlay.hidden)return;clearTimeout(timer);const token=++seq;current={kind,art,label,url};const box=make(),img=box.querySelector('img');img.onerror=()=>img.removeAttribute('src');img.src='./assets/transition-v1/'+art+'.webp';box.querySelector('.castleTransitLabel').textContent=label;box.querySelector('.castleTransitActions').hidden=true;box.querySelector('.castleTransitStars').hidden=false;box.hidden=false;timer=setTimeout(()=>{if(token!==seq)return;if(kind==='room'){clear();return}box.querySelector('.castleTransitLabel').textContent='Не удалось открыть. Попробуем ещё раз?';box.querySelector('.castleTransitActions').hidden=false;box.querySelector('.castleTransitStars').hidden=true},22000)}
+function retry(){if(!current)return;const u=current.url,kind=current.kind;clear();if(mode==='wrapper'){beginNavigation(u);frame.src=u}else if(kind==='navigate')go(u);else location.reload()}
+function back(){clear();if(mode==='wrapper'){const u=last||version('./game.html')?.href;if(u){beginNavigation(u);frame.src=u}}else if(mode!=='game')location.assign('./index.html');}
+function beginNavigation(input){let u;try{u=version?version(input):new URL(input,location.href)}catch{return null}if(!u)return null;const p=pathOf(u),theme=p==='culture'&&u.searchParams.get('room')==='kitchen'?'cook':paths[p]||'corridor-royal';show('navigate',theme,'Открываем новую дверь…',u.href);return u.href}
+function sameEntry(a,b){try{const x=new URL(a,location.href),y=new URL(b,location.href);return x.origin===y.origin&&x.pathname.replace(/\.html$/,'')===y.pathname.replace(/\.html$/,'')&&x.search===y.search&&x.hash===y.hash}catch{return false}}
+function owns(w){return !!frame&&frame.contentWindow===w}
+function childReady(w,href,loaded=false){if(!owns(w))return;const u=version(href);if(!u||!sameEntry(u.href,href))return;try{if(!sameEntry(frame.contentWindow.location.href,href))return}catch{return}if(!loaded&&current&&current.kind==='navigate'&&!sameEntry(current.url,href))return;last=href;clear()}
+function markReady(){ready=true;const p=parentAPI();if(p)p.childReady(window,location.href);else if(current?.kind==='boot')clear()}
+function go(input){let u;try{u=new URL(input,location.href)}catch{return location.assign(input)}if(u.origin!==location.origin)return location.assign(input);const p=parentAPI();if(p){const v=p.beginNavigation(u.href);return location.assign(v||u.href)}if(window===window.top)beginNavigation(u.href);return location.assign(u.href)}
+function bridge(f,v){frame=f;version=v;f.addEventListener('load',()=>{try{const here=new URL(f.contentWindow.location.href),fresh=v(here);if(!fresh)return;if(!sameEntry(here.href,fresh.href)){beginNavigation(fresh.href);f.contentWindow.location.replace(fresh.href);return}const child=f.contentWindow.CastleLoading;if(!child){const d=f.contentDocument,title=d?.title||'',body=d?.body?.innerText?.slice(0,350)||'';if(/404|not found|err_|page unavailable|страница не найдена/i.test(title+' '+body)){const box=make();box.querySelector('.castleTransitLabel').textContent='Не удалось открыть. Попробуем ещё раз?';box.querySelector('.castleTransitActions').hidden=false;box.querySelector('.castleTransitStars').hidden=true;return}}if(!child||child.isReady())childReady(f.contentWindow,here.href,true);f.contentDocument.addEventListener('click',ev=>{const a=ev.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self'||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.button!==0)return;const next=v(a.href);if(next&&next.href!==a.href){ev.preventDefault();beginNavigation(next.href);f.contentWindow.location.assign(next.href)}else if(next&&next.pathname!==here.pathname)beginNavigation(next.href)},true)}catch{}})}
+function roomBegin(id,title){roomTarget=id}
+function roomPending(id){if(roomTarget!==id)return;show('room',roomArt(id),'Идём по замку…',id)}
+function roomVisible(id,img){if(roomTarget===id&&img&&!img.complete)roomPending(id)}
+function roomReady(id){if(!ready)markReady();if(roomTarget===id){roomTarget=null;if(current?.kind==='room')clear()}}
+function roomCancel(){roomTarget=null;if(current?.kind==='room')clear()}
+function watchFrame(f,host,theme,onBack){
+ const card=document.createElement('div');card.className='castleTransit castleTransitNested';card.setAttribute('role','status');card.innerHTML='<img alt="" decoding="async" fetchpriority="low"><div class="castleTransitCard"><div class="castleTransitStars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div><div class="castleTransitLabel">Открываем новую дверь…</div><div class="castleTransitActions" hidden><button type="button">Повторить</button><button type="button">Назад</button></div></div>';
+ const image=card.querySelector('img');image.onerror=()=>image.removeAttribute('src');image.src='./assets/transition-v1/'+theme+'.webp';host.append(card);
+ let timeout=0;const finish=()=>{clearTimeout(timeout);f.removeEventListener('load',loaded);card.remove()};
+ const loaded=()=>{try{if(f.contentWindow.location.href==='about:blank')return}catch{}finish()};
+ const waiting=()=>{clearTimeout(timeout);card.querySelector('.castleTransitActions').hidden=true;card.querySelector('.castleTransitLabel').textContent='Открываем новую дверь…';timeout=setTimeout(()=>{if(!card.isConnected)return;card.querySelector('.castleTransitLabel').textContent='Не удалось открыть. Попробуем ещё раз?';card.querySelector('.castleTransitActions').hidden=false},14000)};
+ card.querySelectorAll('button')[0].onclick=()=>{waiting();f.src=f.src};card.querySelectorAll('button')[1].onclick=()=>{finish();onBack?.()};
+ f.addEventListener('load',loaded);waiting();
+ return finish
+}
+function fireflies(stage){if(!stage)return;let layer=stage.querySelector(':scope > .castleFireflies');if(stage.dataset.room!=='courtyard'||stage.dataset.phase!=='night'){layer?.remove();return}if(layer)return;layer=document.createElement('div');layer.className='castleFireflies';layer.setAttribute('aria-hidden','true');if(document.hidden)layer.dataset.paused='';for(let i=0;i<12;i++){const dot=document.createElement('i');dot.style.left=(7+(i*29%85))+'%';dot.style.top=(35+(i*17%53))+'%';dot.style.setProperty('--sz',(2+i%3)+'px');dot.style.setProperty('--dur',(6+i%5)+'s');dot.style.setProperty('--delay',(-i*.71)+'s');dot.style.setProperty('--dx',((i%2?-1:1)*(9+i%5*4))+'px');dot.style.setProperty('--dy',(-9-i%4*5)+'px');layer.append(dot)}stage.append(layer)}
+window.CastleLoading={mode,owns,go,bridge,beginNavigation,childReady,isReady:()=>ready,sameEntry,roomBegin,roomPending,roomVisible,roomReady,roomCancel,fireflies,watchFrame};
+if(mode!=='wrapper'){
+const boot=()=>{if(!ready&&!parentAPI()&&window===window.top){const u=new URL(location.href),p=pathOf(u),theme=p==='culture'&&u.searchParams.get('room')==='kitchen'?'cook':paths[p]||'corridor-royal';show('boot',theme,'Открываем новую дверь…',location.href)}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+if(mode!=='game')addEventListener('load',markReady,{once:true});
+document.addEventListener('click',ev=>{if(parentAPI()||ev.defaultPrevented||ev.button!==0||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;const a=ev.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return;try{const u=new URL(a.href);if(u.origin===location.origin&&u.pathname!==location.pathname&&/\.html$/.test(u.pathname)&&window===window.top)beginNavigation(u.href)}catch{}});
+document.addEventListener('visibilitychange',()=>document.querySelectorAll('.castleFireflies').forEach(x=>document.hidden?x.setAttribute('data-paused',''):x.removeAttribute('data-paused')));
+}
+addEventListener('pageshow',e=>{if(e.persisted){clear();if(mode!=='wrapper')markReady()}});
+})('wrapper');
+</script>
+<meta charset="utf-8"><script id="castleEllaAdventureGate">/* CASTLE_ELLA_ADVENTURE_V1. A narrow, local entitlement migration. */
+(()=>{
+"use strict";
+if(window.CastleEllaAdventure)return;
+const KEY="cloudCastle.ellaAdventure.v1",D="cloud-castle.dragon-journey-v1",E="cloudCastle.storyJourney.v1",I="cloudrescue.adventure.v4";
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const families={cat1:"Котёнок",dog1:"Щенок",rabbit1:"Крольчонок",cat2:"Лисёнок",dog2:"Оленёнок",rabbit2:"Ёжик",squirrel:"Бельчонок",bear:"Медвежонок",owl:"Совёнок"};
+const familyFlags=Object.keys(families).flatMap(id=>["mom:"+id,"home:"+id]);
+const flags=["flight","bridge",...familyFlags],eventFlags=flags.filter(id=>id!=="flight");
+let memo=null;
+const dragonReady=()=>read(D)?.level===4;
+function ellaReady(){
+ const b=read(E)?.baby;
+ if(!b||!Number.isFinite(b.born)||b.born<=0||b.born>Date.now()||b.everStage!==6)return false;
+ return true;
+}
+function policy(){
+ const raw=read(KEY);
+ let p=raw?.v===1?{v:1,legacy:raw.legacy===true,ellaUnlocked:raw.ellaUnlocked===true,seen:Array.isArray(raw.seen)?raw.seen.filter(x=>flags.includes(x)):[],events:Array.isArray(raw.events)?raw.events.filter(x=>eventFlags.includes(x)):[],homeMother:Object.fromEntries(Object.entries(raw.homeMother||{}).filter(([id,v])=>Object.hasOwn(families,id)&&typeof v==="boolean"))}:memo;
+ if(!p){
+   const oldIsland=read(I);
+   // Adult dragons already had this entitlement before the migration, even
+   // if their owners had not opened the map yet. A previous real saved map
+   // also remains available after adulthood; do not reset any game data.
+   p={v:1,legacy:dragonReady()||!!(oldIsland&&oldIsland.v===1&&Array.isArray(oldIsland.seen)&&oldIsland.pets&&typeof oldIsland.pets==="object"),ellaUnlocked:false,seen:[],events:[],homeMother:{}};
+   write(KEY,p);
+ }
+ if(dragonReady()&&ellaReady()&&!p.ellaUnlocked){p.ellaUnlocked=true;write(KEY,p);}
+ memo=p;return p;
+}
+function ready(){const p=policy();return dragonReady()&&(p.legacy||p.ellaUnlocked);}
+function hero(){const p=policy();return p.ellaUnlocked||ellaReady()?"ella":"mira";}
+function porcelain(){return window.CastlePorcelainTestBuild===true&&read("cloud-castle.v1.porcelainBundlePreview.v2")==="preview"&&(read("cloudCastle.porcelainMode.v1")===true||read("cloud-castle.v1.castleTheme")==="porcelain");}
+function seen(id){return policy().seen.includes(id);}
+function event(id,motherPresent=false){const p=policy();if(eventFlags.includes(id)&&ready()&&hero()==="ella"&&!p.events.includes(id)){p.events.push(id);if(id.startsWith("home:"))p.homeMother[id.slice(5)]=motherPresent===true;write(KEY,p);memo=p;}}
+function mark(id){const p=policy();if(flags.includes(id)&&ready()&&hero()==="ella"&&!p.seen.includes(id)){p.seen.push(id);write(KEY,p);memo=p;}}
+function pending(id){const p=policy();return p.events.includes(id)&&!p.seen.includes(id);}
+policy(); // run before a new player's dragon can grow, in each actual entrypoint.
+const assets="assets/ella-adventure-v1/";
+const pages={
+ flight:[{art:"ella-bond.webp",title:"Первая встреча",text:"Дракон склонил голову. Элла осторожно протягивает ладошку."},{art:"ella-rider-standing.webp",title:"Одежда для полёта",text:"Элла переоделась в удобный жакет, брюки и сапожки. Теперь можно лететь!"},{art:"ella-flight-story.webp",title:"Первый полёт",text:"Теперь они полетят над облаками вместе!"}],
+ bridge:[{art:"ella-bridge.webp",title:"Мост через ручей",text:"Элла починила мост. Теперь зверята могут перебраться на другой берег!"}]
+};
+for(const [id,title] of Object.entries(families)){
+ pages["mom:"+id]=[{art:"mom-"+id+".webp",title:title+" снова с мамой!",text:"Элла нашла маму и привела её к малышу. Какая радостная встреча!"}];
+ pages["home:"+id]=[{art:"home-"+id+".webp",title:title+" в уютном доме",text:"Элла обустроила домик. Теперь здесь тепло, есть вода, еда и всё нужное."}];
+}
+let storyDialog=null;
+function story(id,after){
+ if(!ready()||hero()!=="ella"||seen(id)||!pages[id]){after?.();return false;}
+ if(storyDialog?.open)return true;
+ storyDialog=document.createElement("dialog");storyDialog.className="ellaAdventureStory";storyDialog.setAttribute("aria-label","История Эллы");document.body.append(storyDialog);
+ let i=0,bondTouched=false;
+ const draw=()=>{
+   const p=pages[id][i],fig=document.createElement("img");const art=id.startsWith("home:")&&!policy().homeMother[id.slice(5)]?"home-alone-"+id.slice(5)+".webp":p.art;fig.src=(art==="ella-rider-standing.webp"||art==="ella-flight-story.webp"||art==="ella-bridge.webp")?"assets/ella-rider-v2/"+(art==="ella-flight-story.webp"?"ella-flight.webp":art):assets+art;fig.alt=p.title;fig.className="ellaAdventureArt"+(art==="ella-rider-standing.webp"?" ellaRiderGearArt":"");fig.draggable=false;
+   const h=document.createElement("h2");h.className="ellaAdventureTitle";h.textContent=p.title;
+   const text=document.createElement("p");text.textContent=p.text;
+   const b=document.createElement("button");b.type="button";b.className="ellaAdventureNext";b.textContent=i+1<pages[id].length?"Дальше ✦":id==="flight"?"Летим! ✦":"Продолжить ✦";
+   const step=()=>{if(i+1<pages[id].length){i++;draw();}else storyDialog.close()};
+   let frame=fig;
+   if(id==="flight"&&i===0){
+    frame=document.createElement("div");frame.className="ellaBondFrame";frame.dataset.touched=String(bondTouched);frame.append(fig);
+    const light=document.createElement("span");light.className="ellaBondLight";light.setAttribute("aria-hidden","true");frame.append(light);
+    const touch=document.createElement("button");touch.type="button";touch.className="ellaBondTouch";touch.textContent="✦";touch.setAttribute("aria-label","Коснуться ладонью");touch.hidden=bondTouched;frame.append(touch);
+    const connect=()=>{if(bondTouched)return;bondTouched=true;frame.dataset.touched="true";touch.hidden=true;text.textContent="Между ними вспыхнула золотая искра. Теперь они понимают друг друга!";b.textContent="Надеть наряд наездницы ✦";b.onclick=step;};
+    touch.onclick=connect;
+    b.textContent=bondTouched?"Надеть наряд наездницы ✦":"Коснуться ладонью ✦";b.onclick=bondTouched?step:connect;
+   }else{if(id==="flight"&&i===1)b.textContent="Готова к полёту ✦";b.onclick=step;}
+   const skip=document.createElement("button");skip.className="ellaAdventureSkip";skip.type="button";skip.setAttribute("aria-label","Пропустить сказку");skip.textContent="×";skip.onclick=()=>storyDialog.close();
+   storyDialog.replaceChildren(frame,h,text,b,skip);
+ };
+ storyDialog.addEventListener("keydown",e=>{if(e.key==="Escape")e.stopPropagation()});
+ storyDialog.addEventListener("close",()=>{const d=storyDialog;storyDialog=null;mark(id);d?.remove();after?.();},{once:true});
+ draw();storyDialog.showModal();return true;
+}
+window.CastleEllaAdventure=Object.freeze({ready,dragonReady,ellaReady,hero,porcelain,seen,event,pending,mark,story});
+})();
+</script><style id="castleEllaAdventureStoryCSS">.ellaAdventureStory{box-sizing:border-box;width:min(94vw,540px);max-height:92dvh;overflow:auto;text-align:center;padding:12px;border:1px solid #e3c3df;border-radius:22px;background:#fff9fc;color:#66496f;box-shadow:0 12px 50px #51316777}
+.ellaAdventureStory::backdrop{background:#332542a8}
+.ellaAdventureStory .ellaAdventureArt{display:block;width:100%;max-height:52dvh;object-fit:contain;object-position:center;border-radius:13px;background:#f4e3ed}
+.ellaAdventureStory .ellaAdventureTitle{font-size:clamp(18px,5vw,25px);font-weight:750;margin:8px 0 4px;color:#68406f}
+.ellaAdventureStory p{font-size:clamp(15px,4vw,19px);line-height:1.35;margin:5px 0 12px}
+.ellaAdventureStory .ellaAdventureNext{min-height:44px;width:100%;border:1px solid #c297cb;border-radius:13px;background:#c9a4ce;color:#50385c;font-size:16px;font-weight:700;touch-action:manipulation}
+.ellaAdventureStory .ellaAdventureSkip{position:absolute;right:17px;top:17px;min-width:44px;height:44px;border-radius:99px;background:#fffaf0ea;color:#6b4867;border:1px solid #dcc5d6;font-size:23px}
+.ellaFurnishingProgress{padding:4px 8px;margin:2px 0 6px;border-radius:10px;background:#fff9f5;color:#755374;font-size:12px;font-weight:700;text-align:center;border:1px solid #e8cede}
+.ellaFurnishingProgress[hidden]{display:none!important}
+.dragonTalkQuick:has(button[hidden]){grid-template-columns:1fr}
+.dragonQuestDialog .dragonAdultActions>button:only-child{flex:1}
+</style><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Облачная подружка</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/app-icon-192.png">
+<link rel="icon" type="image/png" href="./assets/app-icon-192.png">
+<meta name="theme-color" content="#e9b4d7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Облачная подружка">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fee9f6}iframe{display:block;border:0;width:100%;height:100%;height:100dvh}</style>
+<script src="platform-host-iframe.js"></script><!-- Local owner test: the Yandex SDK is intentionally not loaded. Prepare a separate platform candidate. -->
+
+<style id="ellaBondV3CSS">.ellaBondFrame{position:relative;overflow:hidden;border-radius:13px;width:min(100%,78dvh);aspect-ratio:766/508;max-height:52dvh;margin:0 auto;isolation:isolate}
+.ellaBondFrame .ellaAdventureArt{width:100%;height:100%;object-fit:contain;max-height:none}
+.ellaBondTouch{position:absolute;left:43.1%;top:44.5%;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center;border:1px solid #fff3bc;border-radius:50%;background:#fff8c977;color:#c18939;font-size:27px;box-shadow:0 0 18px #ffed9c;animation:ellaBondBeacon 1.5s ease-in-out infinite;touch-action:manipulation;z-index:2}
+.ellaBondTouch[hidden]{display:none!important}
+.ellaBondLight{position:absolute;left:43%;top:44.5%;width:45%;height:60%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:radial-gradient(ellipse,#fff9bd 0%,#ffe39d99 16%,#ffdd9c55 30%,transparent 65%);mix-blend-mode:screen;z-index:3}
+.ellaBondFrame[data-touched=true] .ellaBondLight{animation:ellaBondMagic 1.8s ease-out both}
+@keyframes ellaBondBeacon{50%{box-shadow:0 0 0 8px #fff3b940,0 0 26px #ffe58f}}
+@keyframes ellaBondMagic{0%{opacity:0;scale:.5}35%{opacity:1;scale:1.4}100%{opacity:.32;scale:1}}
+.ellaAdventureArt.ellaRiderGearArt{width:100%;height:clamp(170px,42dvh,350px);object-fit:contain;background:radial-gradient(ellipse,#fff1d2,#f4dce9 60%,#e8e1f4);filter:drop-shadow(0 3px 4px #6b446e2e)}
+@media(prefers-reduced-motion:reduce){.ellaBondTouch{animation:none}.ellaBondFrame[data-touched=true] .ellaBondLight{animation:none;opacity:.5}}
+</style><style>html,body{overscroll-behavior-x:none;overscroll-behavior-y:contain}</style></head><body>
+<iframe id="app" title="Облачная подружка" allow="microphone; autoplay"></iframe>
+<script>
+function castleDragonChapterReady(){return window.CastleEllaAdventure.ready()}
+const mapEntry=new URL(location.href);if(mapEntry.searchParams.get('playtest')!=='r34'){mapEntry.searchParams.set('playtest','r34');try{history.replaceState(null,'',mapEntry.href)}catch{}}
+const source=new URL(location.href),mobile=!source.searchParams.has('desktop')&&(source.searchParams.has('mobile')||Math.min(screen.width,screen.height,innerWidth,innerHeight)<=600),target=new URL(mobile?'game-mobile.html':'game.html',location.href);
+source.searchParams.delete('module');source.searchParams.delete('standalone');target.search=source.searchParams.toString();target.hash=source.hash;
+// Cache-bust internal module requests, keeping the parent transport and local data intact.
+const release='53.65r109-private',frame=document.getElementById('app'),root=new URL('./',location.href);
+// Sites serves HTML routes without .html. Normalize the iframe target BEFORE navigation,
+ // so the loading overlay can receive readiness for the exact canonical URL.
+function versioned(input){try{
+ const u=new URL(input,root);
+ if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return null;
+ let name=u.pathname.slice(root.pathname.length).replace(/\.html$/,'');
+ if(!/^(game|game-mobile|art|sound|school|zoo|culture|island|parent|dragon-talk|restoration-room)$/.test(name))return null;
+ if(mobile&&name==='game')name='game-mobile';
+ u.pathname=root.pathname+name+'.html';u.searchParams.set('v',release);return u;
+}catch{return null;}}
+const first=versioned(target);
+const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const directEntry=appleTouch||source.searchParams.has('mobile');
+if(directEntry&&!source.searchParams.has('wrapper')){
+ const url=new URL(first.href);url.searchParams.set('standalone','1');
+ location.replace(url.href);
+}else{
+window.CastleLoading.bridge(frame,versioned);
+window.CastleLoading.beginNavigation(versioned(target).href);
+// Begin the actual navigation immediately. It never waits for a service worker.
+frame.src=first.href;
+// A slow authenticated iframe can fail before the child signals visual readiness.
+// A direct entry uses the same local game save and avoids the iframe altogether.
+
+// Keep the isolated test save and offer direct entry if a slow iframe never acknowledges loading.
+if(source.searchParams.get('playtest')==='r34'){setTimeout(()=>{const box=document.querySelector('.castleTransit:not([hidden])');if(!box)return;const card=box.querySelector('.castleTransitCard');if(!card||card.querySelector('.r37Direct'))return;const link=document.createElement('a');link.className='r37Direct';const direct=new URL(first.href);direct.searchParams.set('standalone','1');link.href=direct.href;link.textContent='Открыть игру напрямую';link.style.cssText='display:block;color:#ffefc7;font-weight:700;margin:14px auto 0;padding:10px;text-decoration:underline';card.append(link)},1500)}
+let watchdog=setInterval(()=>{try{const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d||d.readyState==='loading')return;const u=new URL(w.location.href);if(u.origin!==location.origin||!window.CastleLoading.sameEntry(u.href,first.href))return;const isGame=/game(?:-mobile)?(?:\.html)?$/.test(u.pathname);if(isGame&&w.CastleStory&&d.querySelector('#stage[data-room]')&&d.querySelector('#storyBookButton')){const art=d.querySelector('#stage .art img.paintBackdrop,#stage .art img.custom');if(!art||art.complete||d.querySelector('.roomVisualFallback')){window.CastleLoading.childReady(w,u.href,true);clearInterval(watchdog)}}
+}catch{}},1500);window.addEventListener('pagehide',()=>clearInterval(watchdog),{once:true});
+}
+
+</script></body></html>

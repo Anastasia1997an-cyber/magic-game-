@@ -1,0 +1,5 @@
+/* Explicit, opt-in separate test. Doesn't touch existing castle, data, picture or progression. */
+(()=>{'use strict';if(!window.CastlePlaytestR34||window.MoonCastleEntryR50)return;window.MoonCastleEntryR50=true;
+function init(){const list=document.querySelector('#castleMapDialogR46 .cmList');if(!list||list.querySelector('[data-moon-r50]'))return;const b=document.createElement('button');b.type='button';b.className='cmRoomRow';b.dataset.moonR50='';b.setAttribute('aria-label','Открыть отдельную пробу Лунная подружка');const im=document.createElement('img');im.alt='';im.src='./assets/moon-castle-r50/dress-idle.webp';im.loading='lazy';const label=document.createElement('span');label.textContent='Лунная подружка · отдельный тест';b.append(im,label);b.addEventListener('click',()=>{const url=new URL('./moon-castle',location.href);try{window.top.location.href=url.href}catch{location.href=url.href}});list.append(b);obs.disconnect()}
+const obs=new MutationObserver(init);obs.observe(document.body,{childList:true});init();
+})();

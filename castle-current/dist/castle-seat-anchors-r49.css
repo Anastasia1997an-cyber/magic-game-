@@ -1,0 +1,5 @@
+/* The old native trueSeat size was active only in kitchen. Use calibrated seat dimensions everywhere. */
+#world #stage .entity.girl.r49AlignedSeat{height:var(--r49SeatH)!important;width:var(--r49SeatW)!important;aspect-ratio:auto!important;min-width:0!important;max-width:none!important}
+#world #stage .entity.girl.r49AlignedSeat .piece{animation:none!important;transform:none!important}
+#world #stage .entity.girl.r49AlignedSeat .paintedCharacter{animation:none!important;transform-origin:center bottom}
+#stage .sceneFront.princessSeatFront{clip-path:inset(84% 0 0)!important}

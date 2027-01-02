@@ -1,0 +1,3 @@
+Full uncompressed 195786821
+Lossless theoretical savings 16238085 22832008 174744 optimistic lower bound 156541984
+Quality-gated WebP trial 36 1 11222896 11209718 saving 13178 PSNR >=39dB / alpha exact, no files changed

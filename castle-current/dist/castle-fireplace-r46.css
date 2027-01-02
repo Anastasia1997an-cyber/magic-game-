@@ -1,0 +1,131 @@
+/* New dedicated fireplace room, isolated from all other room styles. */
+#stage[data-room="fireplace"] .lucik-r46{position:absolute;inset:0;pointer-events:none;z-index:45;isolation:isolate;--lucik-warmth:1;--lucik-x:50%;--lucik-y:58%;--lucik-h:19%;font-family:inherit}
+#stage[data-room="fireplace"] .lucik-glow{position:absolute;left:var(--lucik-x);top:var(--lucik-y);height:calc(var(--lucik-h)*1.3);aspect-ratio:1.55;transform:translate(-50%,-90%);border-radius:50%;background:radial-gradient(ellipse,#ffdf94a0 0%,#ffb45765 26%,#ffb14d2c 46%,transparent 73%);filter:blur(4px);opacity:calc(.35 + var(--lucik-warmth)*.15);mix-blend-mode:screen;animation:lucik-glow-r46 2.7s ease-in-out infinite alternate}
+#stage[data-room="fireplace"] .lucik-hit{position:absolute;left:var(--lucik-x);top:var(--lucik-y);height:var(--lucik-h);width:auto;aspect-ratio:1;transform:translate(-50%,-98%);border:0;background:transparent;padding:0;box-shadow:none;border-radius:48%;pointer-events:auto;cursor:pointer;touch-action:manipulation;overflow:visible}
+#stage[data-room="fireplace"] .lucik-flame{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 0 calc(3px + var(--lucik-warmth)*1px) #ffb13a);transform-origin:center 83%;animation:lucik-dance-r46 2.2s ease-in-out infinite alternate}
+#stage[data-room="fireplace"] .lucik-r46[data-state="eat"] .lucik-flame{animation:lucik-chew-r46 .21s ease-in-out infinite alternate}
+#stage[data-room="fireplace"] .lucik-r46[data-state="joy"] .lucik-flame{animation:lucik-joy-r46 .62s cubic-bezier(.15,.55,.3,1) 3}
+#stage[data-room="fireplace"] .lucik-r46[data-state="sleep"] .lucik-flame{transform:scale(.62,.54);animation:lucik-sleep-r46 3.2s ease-in-out infinite alternate;filter:brightness(.63) saturate(.72) drop-shadow(0 0 2px #ec9625)}
+#stage[data-room="fireplace"] .lucik-r46[data-state="sleep"] .lucik-glow{opacity:.13;animation:none}
+#stage[data-room="fireplace"] .lucik-zzz{display:none;position:absolute;left:57%;top:23%;white-space:nowrap;letter-spacing:2px;transform:rotate(-25deg);color:#fff3cb;font:bold clamp(11px,2.1dvh,20px) Georgia,serif;text-shadow:0 1px 5px #703a1c}
+#stage[data-room="fireplace"] .lucik-r46[data-state="sleep"] .lucik-zzz{display:block;animation:lucik-zzz-r46 2.4s ease-in-out infinite}
+#stage[data-room="fireplace"] .lucik-log{position:absolute;left:calc(var(--lucik-x) + 10%);top:calc(var(--lucik-y) + 12%);height:7%;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 3px #643c2455)}
+#stage[data-room="fireplace"] .lucik-log-fly{animation:lucik-feed-r46 .65s ease-in-out forwards}
+#stage[data-room="fireplace"] .lucik-menu{position:absolute;z-index:3;top:calc(var(--lucik-y) + 1%);left:50%;transform:translateX(-50%);width:min(270px,72%);box-sizing:border-box;padding:12px 12px 10px;border:1.6px solid #dfb475;border-radius:18px;background:linear-gradient(145deg,#fff8eb,#f8e6e5);box-shadow:0 5px 20px #81513e45,inset 0 1px 2px #ffffff;pointer-events:auto;text-align:center;color:#68435d;touch-action:manipulation}
+#stage[data-room="fireplace"] .lucik-menu[hidden],#stage[data-room="fireplace"] .lucik-log[hidden]{display:none}
+#stage[data-room="fireplace"] .lucik-heading{font:700 clamp(15px,2.3dvh,22px) Georgia,serif;color:#804b4d;margin-bottom:3px}
+#stage[data-room="fireplace"] .lucik-status{font-size:clamp(11px,1.8dvh,16px);min-height:1.1em;margin:0 0 8px;line-height:1.2}
+#stage[data-room="fireplace"] .lucik-menu button{display:inline-block;min-height:32px;font-size:clamp(10px,1.55dvh,13px);padding:6px 9px;margin:2px;border-radius:12px;background:#fff9f3;color:#70465a;font-weight:700;border:1px solid #e6c6a6;box-shadow:0 2px 3px #bb80682c;touch-action:manipulation}
+#stage[data-room="fireplace"] .lucik-menu button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px #85624b33}
+#stage[data-room="fireplace"] .lucik-menu button:disabled{opacity:.48;cursor:default}
+#stage[data-room="fireplace"] .lucik-menu .lucik-close{position:absolute;right:5px;top:3px;font-size:20px;min-height:23px;width:25px;padding:0;border:0;background:transparent;box-shadow:none}
+@keyframes lucik-glow-r46{from{filter:blur(4px);transform:translate(-50%,-90%) scale(.94)}to{filter:blur(6px);transform:translate(-50%,-90%) scale(1.05)}}
+@keyframes lucik-dance-r46{from{transform:scale(.97,1.01) rotate(-1.6deg)}to{transform:scale(1.02,.985) rotate(1.8deg)}}
+@keyframes lucik-chew-r46{from{transform:scale(1.01,.98)}to{transform:scale(.965,1.045)}}
+@keyframes lucik-joy-r46{0%,100%{transform:translateY(0)}45%{transform:translateY(-8%) scale(1.03)}}
+@keyframes lucik-sleep-r46{from{transform:scale(.62,.54)}to{transform:scale(.65,.58)}}
+@keyframes lucik-zzz-r46{0%,100%{opacity:.5;translate:0 2px}50%{opacity:1;translate:3px -4px}}
+@keyframes lucik-feed-r46{0%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}85%{opacity:1;transform:translate(-130%,-200%) rotate(-32deg) scale(.43)}100%{opacity:0;transform:translate(-135%,-220%) rotate(-32deg) scale(.2)}}
+@media (prefers-reduced-motion:reduce){#stage[data-room="fireplace"] .lucik-r46 *{animation:none!important}}
+#stage[data-room="fireplace"] .lucik-r46[data-menu="open"]{z-index:96}
+/* The original room already contains exact cloud-window art; generic sky masks are not calibrated for this custom fireplace. */
+#stage[data-room="fireplace"] .art .skyWrap,#stage[data-room="fireplace"] .art .castleThemeDecoration{display:none!important}
+/* Extra wood builds a visibly brighter flame, without moving the fireplace. */
+#stage[data-room="fireplace"] .lucik-r46:not([data-state="sleep"]) .lucik-flame{scale:calc(.94 + .06 * var(--lucik-warmth));filter:brightness(calc(.95 + .05 * var(--lucik-warmth))) saturate(calc(.96 + .04 * var(--lucik-warmth))) drop-shadow(0 0 calc(2px + var(--lucik-warmth)*2px) #ffb13a)}
+/* This is a private firelit hideaway, independent of castle-wide clock and lamps. */
+#world[data-room="fireplace"]{background:radial-gradient(ellipse at 50% 45%,#63412d,#2b171b 75%,#1d1014)!important}
+#stage[data-room="fireplace"] .roomDark,#stage[data-room="fireplace"] .roomLampGlow,#stage[data-room="fireplace"] .wallLights,#stage[data-room="fireplace"] .art .paintGleam{display:none!important}
+#stage[data-room="fireplace"] .art{transition:filter .7s ease}
+#stage[data-room="fireplace"][data-lucik-state="sleep"] .art{filter:brightness(.62) saturate(.78)}
+#stage[data-room="fireplace"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:90;background:radial-gradient(ellipse at 50% 60%,transparent 8%,#3a1c1517 35%,#25141750 72%,#29161bc2 100%);mix-blend-mode:multiply;transition:opacity .55s;opacity:.76}
+#stage[data-room="fireplace"][data-lucik-state="sleep"]::after{background:radial-gradient(ellipse at 50% 60%,#71481921 0%,#2d160b78 42%,#170e12b5 76%,#170b10d4 100%);opacity:.86}
+#stage[data-room="fireplace"] .lucik-r46[data-menu="open"]{z-index:96}
+#stage[data-room="fireplace"] .lucik-r46{--lucik-y:57%;--lucik-h:19%}
+/* Fireplace palette: walnut, amber, antique gold, cream only, including its little menu. */
+#world[data-room="fireplace"]{background:radial-gradient(ellipse at 50% 45%,#63412d,#291a12 75%,#1b100b)!important}
+#stage[data-room="fireplace"] .lucik-menu{background:linear-gradient(145deg,#fff1ce,#ddbe85);border-color:#b98847;color:#513623;box-shadow:0 6px 21px #1d100d99,inset 0 1px 2px #ffeecc}
+#stage[data-room="fireplace"] .lucik-heading{color:#69421f}
+#stage[data-room="fireplace"] .lucik-menu button{background:#ffefd0;color:#69421f;border-color:#c79b61;box-shadow:0 2px 3px #714c292f}
+#stage[data-room="fireplace"] .lucik-menu button:active{box-shadow:inset 0 1px 3px #59321033}
+body[data-r107-room="fireplace"]:not(#r107-specificity-unused),body[data-r107-room="fireplace"]:not(#r107-specificity-unused) #world{background:radial-gradient(ellipse at 50% 45%,#63412d,#291a12 75%,#1b100b)!important}
+body[data-r107-room="fireplace"]:not(#r107-specificity-unused) .toolbar.dock{background:#382410bd;box-shadow:0 3px 20px #1b0e05b0}
+body[data-r107-room="fireplace"]:not(#r107-specificity-unused) .icon{background:#fff0d6ed;border-color:#e0bb83;box-shadow:0 4px 14px #20100550;color:#69421f}
+body[data-r107-room="fireplace"]:not(#r107-specificity-unused) #dots i{background:#a58045aa;border-color:#f6cb8199}
+body[data-r107-room="fireplace"]:not(#r107-specificity-unused) #dots i.on{background:#ffe5a0;box-shadow:0 0 0 1px #bc8e52}
+/* R48 physical firewood: tap to pick then tap the flame, or drag and drop directly. */
+#stage[data-room="fireplace"] .lucik-pile{position:absolute;left:71%;top:67%;height:13%;width:auto;aspect-ratio:1.55;transform:translate(-50%,-100%);pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border:0;background:transparent;padding:0;box-shadow:none;border-radius:20%;z-index:2;filter:drop-shadow(0 5px 3px #24100a88)}
+#stage[data-room="fireplace"] .lucik-pile img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#stage[data-room="fireplace"] .lucik-pile:active{cursor:grabbing}
+#stage[data-room="fireplace"] .lucik-pile:disabled{cursor:default}
+#stage[data-room="fireplace"] .lucik-r46[data-carry="yes"],#stage[data-room="fireplace"] .lucik-r46[data-feeding="yes"]{z-index:97}
+#stage[data-room="fireplace"] .lucik-r46[data-carry="yes"] .lucik-pile{filter:drop-shadow(0 0 5px #ffcd7d)}
+#stage[data-room="fireplace"] .lucik-r46[data-carry="yes"] .lucik-hit{outline:2px dashed #ffe49a;outline-offset:1px}
+#stage[data-room="fireplace"] .lucik-log{left:71%;top:65%;height:8.2%;width:auto;z-index:7;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 3px #4e291baa)}
+#stage[data-room="fireplace"] .lucik-log-fly{animation:lucik-log-fed-r48 var(--lucik-log-duration,.6s) cubic-bezier(.45,.1,.25,1) forwards}
+@keyframes lucik-log-fed-r48{0%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}78%{opacity:1;transform:translate(-50%,-50%) translate(calc(var(--lucik-log-dx)*.9),calc(var(--lucik-log-dy)*.9)) rotate(-30deg) scale(.65)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--lucik-log-dx),var(--lucik-log-dy)) rotate(-36deg) scale(.15)}}
+#stage[data-room="fireplace"] .lucik-hint{position:absolute;left:50%;top:34%;transform:translate(-50%,-100%);z-index:8;max-width:min(240px,72%);text-align:center;line-height:1.2;padding:8px 11px;font-size:clamp(11px,1.9dvh,15px);font-weight:650;color:#5d3d23;background:#fff2d6ee;border:1px solid #d5a35b;border-radius:16px;box-shadow:0 3px 14px #2c160c50;pointer-events:none}
+#stage[data-room="fireplace"] .lucik-hint[hidden]{display:none}
+#stage[data-room="fireplace"] .lucik-sparks{position:absolute;inset:-9%;pointer-events:none;overflow:visible}
+#stage[data-room="fireplace"] .lucik-sparks i{position:absolute;left:calc(20% + var(--spark-i)*14%);bottom:20%;width:clamp(2px,.55dvh,5px);height:clamp(2px,.55dvh,5px);border-radius:100%;background:#ffe5a0;box-shadow:0 0 4px 1px #ff9a32;opacity:0;animation:lucik-spark-r48 calc(1.7s + var(--spark-i)*.21s) linear infinite;animation-delay:calc(var(--spark-i)*-.51s)}
+#stage[data-room="fireplace"] .lucik-r46[data-state="sleep"] .lucik-sparks{display:none}
+#stage[data-room="fireplace"] .lucik-r46[data-state="joy"] .lucik-sparks i{animation-duration:.9s}
+@keyframes lucik-spark-r48{0%{opacity:0;translate:0 0;scale:.6}15%{opacity:.9}68%{opacity:.65}100%{opacity:0;translate:calc((var(--spark-i) - 2)*9px) -85px;scale:.15}}
+/* Keep room warm and cartoonish, not a heavy black vignette. */
+#stage[data-room="fireplace"]::after{opacity:.38}
+#stage[data-room="fireplace"][data-lucik-state="sleep"]::after{opacity:.68}
+#stage[data-room="fireplace"] .lucik-r46:not([data-state="sleep"]) .lucik-glow{opacity:calc(.35 + var(--lucik-warmth)*.155)}
+#stage[data-room="fireplace"][data-lucik-state="awake"] .art{filter:brightness(calc(.96 + var(--lucik-room-warmth,1)*.04)) saturate(1.02)}
+#stage[data-room="fireplace"] .lucik-r46[data-state="joy"] .lucik-glow{animation:lucik-glow-r46 .64s ease-in-out infinite alternate;opacity:1}
+/* R49: continuous fuel simulation, soft ember reserve, irregular natural breathing flame.
+ * Real heat is updated in the script while the room is visible, not only after feeding. */
+#stage[data-room="fireplace"][data-lucik-state="awake"] .art{filter:brightness(calc(.76 + var(--lucik-room-warmth,1.28)*.086)) saturate(1.02);transition:filter .7s ease-out}
+#stage[data-room="fireplace"] .lucik-r46:not([data-state="sleep"]) .lucik-flame{scale:calc(.64 + .14 * var(--lucik-warmth));filter:brightness(calc(.74 + .10 * var(--lucik-warmth))) saturate(calc(.96 + .045 * var(--lucik-warmth))) drop-shadow(0 0 calc(2px + var(--lucik-warmth)*2.5px) #ffb13a);transition:scale .7s ease-out,filter .7s ease-out}
+#stage[data-room="fireplace"] .lucik-r46[data-state="calm"] .lucik-flame{animation:lucik-natural-r49 2.9s cubic-bezier(.42,0,.58,1) infinite;transform-origin:50% 88%}
+#stage[data-room="fireplace"] .lucik-r46:not([data-state="sleep"]) .lucik-glow{opacity:calc(.11 + var(--lucik-warmth)*.20);animation:lucik-light-r49 3.17s ease-in-out infinite;transition:opacity .7s ease-out}
+#stage[data-room="fireplace"] .lucik-r46[data-state="joy"] .lucik-glow{animation:lucik-light-r49 .68s ease-in-out infinite;opacity:calc(.18 + var(--lucik-warmth)*.20)}
+#stage[data-room="fireplace"] .lucik-r46[data-heat="embers"] .lucik-sparks i:nth-child(n+3){display:none}
+#stage[data-room="fireplace"] .lucik-r46[data-heat="embers"] .lucik-sparks i{animation-duration:3.9s;box-shadow:0 0 2px #f7a444}
+#stage[data-room="fireplace"] .lucik-r46[data-heat="bright"] .lucik-sparks i{animation-duration:calc(1.2s + var(--spark-i)*.18s)}
+#stage[data-room="fireplace"] .lucik-embers{position:absolute;left:50%;bottom:8%;width:65%;height:13%;transform:translateX(-50%);pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 29% 56%,#ffe39a 0 3%,#fa8c21cc 7%,transparent 24%),radial-gradient(ellipse at 51% 65%,#ffb84e 0 4%,#e36a1acc 8%,transparent 29%),radial-gradient(ellipse at 73% 48%,#ffd487 0 4%,#fa8515aa 9%,transparent 25%),radial-gradient(ellipse,#f6a54355,transparent 70%);opacity:calc(.22 + var(--lucik-warmth)*.12);mix-blend-mode:screen;animation:lucik-ember-r49 2.45s ease-in-out infinite alternate}
+#stage[data-room="fireplace"] .lucik-r46[data-state="sleep"] .lucik-embers{opacity:.13;animation:none}
+@keyframes lucik-natural-r49{0%,100%{transform:scale(.99,1.03) skewX(-1.3deg);opacity:.985}8%{transform:scale(1.025,.96) skewX(1.5deg);opacity:.96}16%{transform:scale(.975,1.065) skewX(-.6deg);opacity:1}28%{transform:scale(1.015,.99) skewX(2.1deg);opacity:.974}39%{transform:scale(.985,1.055) skewX(-1.2deg);opacity:1}46%{transform:scale(1.02,.985) skewX(-2deg);opacity:.97}61%{transform:scale(.965,1.075) skewX(1.4deg);opacity:1}69%{transform:scale(1.03,.96) skewX(.8deg);opacity:.955}81%{transform:scale(.985,1.035) skewX(-1.7deg);opacity:.99}90%{transform:scale(1.02,.985) skewX(.7deg);opacity:.975}}
+@keyframes lucik-light-r49{0%,100%{transform:translate(-50%,-90%) scale(.97);filter:blur(5px)}13%{transform:translate(-50%,-90%) scale(1.07);filter:blur(7px)}28%{transform:translate(-50%,-90%) scale(.93);filter:blur(4px)}43%{transform:translate(-50%,-90%) scale(1.09);filter:blur(7px)}58%{transform:translate(-50%,-90%) scale(.99);filter:blur(5px)}77%{transform:translate(-50%,-90%) scale(1.05);filter:blur(6px)}88%{transform:translate(-50%,-90%) scale(.94);filter:blur(4px)}}
+@keyframes lucik-ember-r49{from{filter:brightness(.85);scale:.94}to{filter:brightness(1.14);scale:1.03}}
+@media(prefers-reduced-motion:reduce){#stage[data-room="fireplace"] .lucik-r46 .lucik-embers,#stage[data-room="fireplace"] .lucik-r46 .lucik-glow,#stage[data-room="fireplace"] .lucik-r46 .lucik-flame{animation:none!important;transition:none!important}}
+/* R56: only an adult tends the fire. The decorative flame is not a game control. */
+#stage[data-room="fireplace"] .lucik-hit{cursor:default;pointer-events:auto}
+#stage[data-room="fireplace"] .lucik-pile{cursor:pointer;touch-action:manipulation}
+#stage[data-room="fireplace"] .lucik-pile:active{cursor:pointer;filter:brightness(1.09)}
+#stage[data-room="fireplace"] .lucik-pile .lucik-pile-tongs{position:absolute;width:66%;height:auto;left:8%;top:61%;transform:rotate(-25deg);pointer-events:none;filter:drop-shadow(0 1px 2px #170e08bb)}
+#stage[data-room="fireplace"] .lucik-log{aspect-ratio:2.6;width:auto;z-index:7;pointer-events:none}
+#stage[data-room="fireplace"] .lucik-log .lucik-carried-log{position:absolute;right:2%;top:0;width:54%;height:100%;object-fit:contain;transform:rotate(12deg)}
+#stage[data-room="fireplace"] .lucik-log .lucik-tongs{position:absolute;width:100%;height:auto;top:15%;left:0;object-fit:contain}
+#stage[data-room="fireplace"] .lucik-heart{display:none;position:absolute;pointer-events:none;left:50%;top:-10%;color:#ffd47c;font:800 clamp(16px,4dvh,38px) Georgia,serif;text-shadow:0 0 3px #ffd78b,0 0 9px #f19224;transform:translate(-50%,0)}
+#stage[data-room="fireplace"] .lucik-r46[data-greeting="yes"] .lucik-heart{display:block;animation:lucik-heart-r56 1.8s ease-out both}
+@keyframes lucik-heart-r56{0%{opacity:0;transform:translate(-50%,12px) scale(.5)}22%{opacity:1;transform:translate(-50%,-6px) scale(1.05)}70%{opacity:.9}100%{opacity:0;transform:translate(-50%,-42px) scale(.65)}}
+#stage[data-room="fireplace"] .lucik-r46[data-heat="embers"]:not([data-state="joy"]):not([data-state="eat"]) .lucik-flame{scale:calc(.35 + .14 * var(--lucik-warmth))}
+#stage[data-room="fireplace"] .lucik-r46[data-heat="embers"] .lucik-glow{opacity:calc(.06 + var(--lucik-warmth)*.12)}
+@media(prefers-reduced-motion:reduce){#stage[data-room="fireplace"] .lucik-heart{animation:none!important}}
+/* The adult arrives briefly from the woodpile side and tends the hearth; the child stays away. */
+#stage[data-room="fireplace"] .lucik-nanny{position:absolute;left:59.4%;top:76%;height:34%;width:auto;object-fit:contain;opacity:0;transform:translate(24%,-100%);transition:transform .35s ease,opacity .28s ease;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 4px #3826128c)}
+#stage[data-room="fireplace"] .lucik-r46[data-adult="yes"] .lucik-nanny{opacity:1;transform:translate(-50%,-100%)}
+@media(prefers-reduced-motion:reduce){#stage[data-room="fireplace"] .lucik-nanny{transition:none!important}}
+
+/* R106 touch: preserve the warm room, light halo and ember colors.
+   The room filter changes on heat-band transitions only. The glow's blur
+   remains constant; its natural flicker uses transform/opacity. */
+@media(pointer:coarse){
+ #stage[data-room="fireplace"][data-lucik-state="awake"] .art{filter:brightness(.87) saturate(1.02);transition:none}
+ #stage[data-room="fireplace"][data-lucik-state="awake"][data-lucik-heat="embers"] .art{filter:brightness(.82) saturate(1.02)}
+ #stage[data-room="fireplace"][data-lucik-state="awake"][data-lucik-heat="bright"] .art{filter:brightness(.99) saturate(1.02)}
+ #stage[data-room="fireplace"] .lucik-r46:not([data-state="sleep"]) .lucik-glow{animation:lucik-light-mobile-r106 3.17s ease-in-out infinite;filter:blur(5px);transition:opacity .7s ease-out}
+ #stage[data-room="fireplace"] .lucik-r46[data-state="joy"] .lucik-glow{animation-duration:.68s}
+ #stage[data-room="fireplace"] .lucik-r46 .lucik-embers{animation:lucik-ember-mobile-r106 2.45s ease-in-out infinite alternate;mix-blend-mode:screen}
+ #stage[data-room="fireplace"] .lucik-r46:not([data-state="sleep"]) .lucik-flame{transition:scale .7s ease-out;filter:brightness(1.04) saturate(1.02) drop-shadow(0 0 5px #ffb13a)}
+ #stage[data-room="fireplace"] .lucik-r46[data-state="sleep"] :is(.lucik-glow,.lucik-embers){animation:none}
+ @keyframes lucik-light-mobile-r106{0%,100%{transform:translate(-50%,-90%) scale(.97)}13%{transform:translate(-50%,-90%) scale(1.07)}28%{transform:translate(-50%,-90%) scale(.93)}43%{transform:translate(-50%,-90%) scale(1.09)}58%{transform:translate(-50%,-90%) scale(.99)}77%{transform:translate(-50%,-90%) scale(1.05)}88%{transform:translate(-50%,-90%) scale(.94)}}
+ @keyframes lucik-ember-mobile-r106{from{scale:.94;opacity:.34}to{scale:1.04;opacity:.55}}
+}
+@media(pointer:coarse) and (prefers-reduced-motion:reduce){
+ #stage[data-room="fireplace"] .lucik-r46 :is(.lucik-embers,.lucik-glow,.lucik-flame){animation:none!important;transition:none!important}
+}

@@ -1,0 +1,29 @@
+/* Private sample gallery: never overlays or changes the live game world. */
+#panel:has(.porcelainPreviewR56){width:min(94vw,640px)!important;box-sizing:border-box}
+.porcelainPreviewR56{display:grid;gap:8px;color:#68495e}
+.porcelainPreviewR56 p{margin:0;line-height:1.45}
+.porcelainPreviewLabel{justify-self:start;border-radius:20px;padding:5px 13px;border:1px solid #d6bb88;background:#fff2ce;color:#784f37;font-size:.88rem;font-weight:800}
+.porcelainPreviewLead{font-size:.93rem}
+.porcelainPreviewScene{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;border:1px solid #d6bb88;border-radius:20px;background:#fff2ec;isolation:isolate;box-shadow:0 6px 16px #855b7b22;pointer-events:none}
+.porcelainPreviewScene>img{display:block;position:absolute;object-fit:contain;max-width:none;user-select:none;pointer-events:none}
+.porcelainPreviewScene>.porcelainPreviewBackground{width:100%;height:100%;inset:0;object-fit:cover}
+.porcelainPreviewScene>.porcelainPreviewHero,.porcelainPreviewScene>.porcelainPreviewPet,.porcelainPreviewScene>.porcelainPreviewFurniture{width:auto;transform:translate(-50%,-100%);object-position:center bottom;filter:drop-shadow(0 3px 2px #50393d30)}
+.porcelainPreviewSelected{text-align:center;font-size:.86rem;font-weight:700;color:#754e74}
+.porcelainPreviewR56 h3{margin:4px 0 0;font:700 1rem system-ui;color:#785b68}
+.porcelainPreviewOptions{display:flex;gap:6px;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 2px 5px}
+.porcelainPreviewChoice{flex:0 0 auto;min-height:44px;min-width:76px;max-width:132px;border-radius:13px;border:1px solid #e4c69e;padding:5px 8px;display:grid;place-items:center;gap:2px;background:#fffaf0;color:#74556e;font:650 .83rem/1.2 system-ui;cursor:pointer;touch-action:manipulation;text-align:center}
+.porcelainPreviewChoice[aria-pressed=true]{background:#f9e3b2;border:2px solid #b98e62;box-shadow:inset 0 0 0 1px #fff3d4}
+.porcelainPreviewChoice:focus-visible,.porcelainPreviewBack:focus-visible{outline:2px solid #79539b;outline-offset:2px}
+.porcelainPreviewThumb{width:100%;height:72px;object-fit:contain;pointer-events:none}
+.porcelainPreviewLooks>.porcelainPreviewChoice{width:110px}
+.porcelainPreviewPets>.porcelainPreviewChoice{width:91px}
+.porcelainPreviewPets .porcelainPreviewThumb{height:50px}
+.porcelainPreviewRooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.porcelainPreviewRooms>.porcelainPreviewChoice{min-width:0;max-width:none}
+.porcelainPreviewParent{padding:10px 12px;border:1px solid #e6ca9d;border-radius:14px;background:#fffaf0;display:grid;gap:5px;font-size:.9rem}
+.porcelainPreviewParent strong{color:#8f6544;font-size:1rem}
+.porcelainPreviewBack{border:1px solid #d4b68a;border-radius:13px;background:#fff4d5;color:#745484;font:700 1rem system-ui;min-height:44px;padding:7px;cursor:pointer}
+#stage .mirrorTabs [data-category=porcelainPremium]{font-weight:780}
+#stage .porcelainPremiumTile{background:linear-gradient(145deg,#fff9e8,#f5e1b5)!important}
+@media(min-width:700px){.porcelainPreviewRooms{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:500px) and (orientation:landscape){.porcelainPreviewScene{width:min(100%,390px);justify-self:center}}

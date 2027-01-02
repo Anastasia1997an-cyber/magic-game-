@@ -1,0 +1,46 @@
+/* The stage never scrolls with the instruments. The two input modes use the same audio state. */
+.r59InputModes{display:flex;gap:3px;flex-shrink:0;align-items:center;padding:2px;background:#fff7eecc;border:1px solid #e4c9d6;border-radius:20px}
+.r59InputModes button{background:transparent;border-radius:16px;padding:5px 9px;font-size:12px;font-weight:750;min-height:34px;white-space:nowrap}
+.r59InputModes button[aria-pressed=true]{background:#e8c8dd;color:#603955;box-shadow:0 2px 6px #8f537432}
+.r59InstrumentPose{display:none;position:absolute;inset:1px 5px 0;pointer-events:none;z-index:2}
+.r59Cel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain;object-position:center bottom;pointer-events:none;transform:none!important;animation:none!important}
+.r59Cel-b{visibility:hidden}
+.member[data-r59-instrument] .r59InstrumentPose{display:block}
+.member[data-r59-instrument] .animal>.portrait,.member[data-r59-instrument] .animal>.gesturePaw{visibility:hidden!important}
+.member[data-r59-frame=b] .r59Cel-a{visibility:hidden}.member[data-r59-frame=b] .r59Cel-b{visibility:visible}
+body[data-studio-input=tap] .studio-desk .pad{grid-template-rows:auto auto;min-height:82px;padding-bottom:5px;touch-action:pan-y}
+body[data-studio-input=tap] .studio-desk .pad>.drag-grip{display:none}
+body[data-studio-input=tap] .r59CultureGrip{touch-action:pan-y}
+body[data-studio-input=drag] .r59CultureGrip{touch-action:none;cursor:grab}
+body[data-studio-input=tap] .member .animal{touch-action:manipulation}
+.r59CultureGrip.chosen{box-shadow:0 0 0 2px #b571bf;background:#efd6f0}
+.stage-top{flex-wrap:wrap}
+@media (pointer:coarse){.r59InputModes button{min-height:44px}}
+@media(max-height:500px) and (orientation:landscape) and (max-width:980px){
+ .shell>main{display:grid!important;grid-template-columns:minmax(0,51fr) minmax(0,49fr);gap:7px;min-height:0}
+ .shell>main>.stage{display:flex!important;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:5px 6px;max-height:100%}
+ .stage .stage-top{display:flex!important;justify-content:space-between;gap:2px;flex-wrap:wrap}
+ .stage .band{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:1;min-height:0}
+ .stage .animal{height:clamp(35px,13dvh,63px)}
+ .stage .member .label{min-height:0}
+ .stage .phone-member-controls{flex:none}
+ .studio-desk{min-width:0;height:100%;overflow:auto}
+ .studio-desk .sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .studio-desk .transport>.buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r59InputModes button{min-height:30px;font-size:10px;padding:3px 6px}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:980px){
+ .shell>main{grid-template-rows:minmax(0,1fr) auto}
+ .shell>main>.stage{grid-column:1;grid-row:1}
+ .shell>main>.studioQuick{grid-column:1;grid-row:2;min-width:0}
+ .shell>main>.studio-desk{grid-column:2;grid-row:1 / span 2}
+ .shell>main>.studioQuick button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+ .stage .stage-top .stage-label,.stage .stage-top .beatlights{display:none!important}
+ .stage .r59InputModes{margin-inline:auto}
+}
+@media(max-width:480px) and (orientation:portrait){
+ .stage .stage-top .studioGuide{display:none!important}
+ .stage .stage-top{justify-content:center!important}
+ .stage .r59InputModes{margin-inline:auto}
+ .r59InputModes button{min-height:40px;padding-inline:12px}
+}

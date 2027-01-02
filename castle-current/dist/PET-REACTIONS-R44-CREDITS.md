@@ -1,0 +1,2 @@
+# R44 – Original pet character sound effects
+27 original mono MP3 vocalizations for nine in-game pets: pleased/hug, grumpy/jealous and tickle laughter. Created specifically for this project via original nonmusical source-filter synthesis (varying vocal formants, breath noise, animated pitch contour, vibrato and envelopes). No sample libraries, outside recordings, instrumental compositions, or borrowed melodies used. These are stylized fictional animal sounds, not field recordings. The old CC0 princess giggle remains in the legacy fallback; see PET-REACTIONS-R38-CREDITS.md. 

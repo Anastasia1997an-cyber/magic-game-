@@ -1,0 +1,1180 @@
+
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{font:500 15px system-ui,sans-serif;color:#553751;background:#efd4e8}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #833895;outline-offset:3px}button{-webkit-tap-highlight-color:transparent} [hidden]{display:none!important}
+#world{inset:0;position:fixed;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 49% 53%,#fff5fb,#efc4e7)}#stage{position:absolute;inset:0;margin:auto;overflow:hidden;isolation:isolate;width:min(100%,180dvh);height:100%;touch-action:none}#stage[data-room=home]{width:min(100%,92dvh);border-radius:0 0 42px 42px;box-shadow:0 0 90px #fff3fa}.art,.custom{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.custom{object-fit:cover}.art img,.art svg{width:100%;height:100%;display:block}
+#world[data-room=home]{background:radial-gradient(ellipse at 50% 30%,#ffead9,#b397d2 74%,#806799)}#world[data-room=courtyard]{background:#efaecf}.fade{animation:appear .38s ease-out}@keyframes appear{from{opacity:.42;filter:saturate(.88)}}
+.entity{position:absolute;display:block;transform:translate(-50%,-100%);height:var(--h,22%);aspect-ratio:var(--ar,1);min-width:40px;padding:0;border:0;background:none;color:inherit;touch-action:none;pointer-events:auto}.entity .piece{position:absolute;inset:0;display:block;transform-origin:50% 85%}.entity .piece>img,.entity .piece>svg{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}.entity .shadow{position:absolute;left:16%;right:16%;height:11%;bottom:-1%;background:#93648635;border-radius:100%;filter:blur(4px);pointer-events:none}.pet .piece{transition:transform .23s cubic-bezier(.15,.83,.3,1.3)}.pet svg .paw{transform-box:fill-box;transform-origin:center;transition:transform .16s}.dreaming:not(.held):not(.bounce) .piece>svg{transform:rotate(22deg) scale(.86);transform-origin:center 85%}.dreaming .shadow{left:3%;right:3%;height:17%;background:#fff7ff;border:2px solid #fff;filter:drop-shadow(0 5px 5px #8f6cba58)}.pet.held .paw{transform:translate(1px,-10px) scale(.7)}.pet.held .piece{transform:translateY(-28%) scale(.93)}.pet.held .shadow{transform:scale(.62);opacity:.66}.pet.full .piece{transform:translateY(-17%)}.entity.held{z-index:90!important;cursor:grabbing}.bounce .piece{animation:bounce .62s cubic-bezier(.2,.8,.42,1)}@keyframes bounce{35%{transform:translateY(-18%) rotate(-5deg) scale(1.05,.96)}74%{transform:translateY(2%) scale(1.06,.92)}}.spark{position:absolute;pointer-events:none;z-index:100;font-size:clamp(16px,4vmin,39px);animation:spark 1.24s ease-out forwards;filter:drop-shadow(0 2px 6px #fff)}@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(var(--dr));opacity:0}}
+.girl{aspect-ratio:360/708;--ar:.508;z-index:15;transition:left .85s ease-in-out,top .85s ease-in-out}.girl .piece{transform:perspective(400px) rotateY(var(--lookY,0deg)) rotate(var(--look,0deg));transition:transform .35s ease}.girl .princess-body{position:absolute;inset:0;width:100%;height:100%;animation:breathe 3.8s ease-in-out infinite;transform-origin:center bottom}.girl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.girl .lip{position:absolute;left:52.25%;top:28.2%;width:7%;height:1.75%;background:#86434a;border-radius:60%;opacity:0}.girl.speaking .lip{animation:talk .25s ease-in-out infinite alternate}.girl .eye{position:absolute;width:9%;height:1.3%;top:23.5%;left:33.3%;border-radius:70%;background:#5b2b30;opacity:0;animation:blink 6.7s infinite}.girl .eye:nth-of-type(2){left:57.5%;top:20.3%}.girl .ribbon{position:absolute;left:65%;top:14%;font-size:clamp(18px,4vmin,35px);transform:rotate(18deg)}.girl .wave{position:absolute;left:84%;top:40%;width:31%;transform-origin:7% 90%;animation:wave .42s ease-in-out 4 alternate}.girl.sleep .piece{transform:translate(-2%,9%) rotate(71deg) scale(.72)}.girl.sleep .eye{opacity:.88;animation:none}.girl.welcome .piece{animation:bounce .73s ease-in-out 2}@keyframes breathe{50%{transform:scale(.986,1.014)}}@keyframes talk{to{opacity:.9;transform:scaleY(1.7)}}@keyframes blink{0%,95%,100%{opacity:0}96%,97.8%{opacity:.94}}@keyframes wave{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
+.hotspot{position:absolute;display:block;border:0;border-radius:30%;padding:0;background:transparent;touch-action:none}.hotspot:focus-visible{outline:3px solid #a9509a}.hotspot.lit{animation:hot .6s ease-out}.hotspot .pop{position:absolute;inset:0;background-image:var(--view);background-size:var(--zoom);background-position:var(--pos);border-radius:inherit;visibility:hidden}.hotspot.lit .pop{visibility:visible;animation:backpop .62s ease-out both}@keyframes backpop{0%,100%{transform:translateY(0);opacity:0}35%{transform:translateY(-10%) scale(1.045);opacity:1}78%{opacity:.92}}@keyframes hot{45%{box-shadow:0 0 28px 16px #fff5af44,inset 0 0 18px #fff6cf44}}
+.toolbar{position:fixed;z-index:120;display:flex;gap:7px;align-items:center}.top{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}.top.left{left:calc(10px + env(safe-area-inset-left));right:auto}.dock{bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:28px;padding:4px;background:#fff0fa7d;box-shadow:0 3px 20px #853d7229;backdrop-filter:blur(8px)}.icon{position:relative;display:grid;place-items:center;min-width:48px;min-height:48px;width:clamp(48px,7vmin,57px);height:clamp(48px,7vmin,57px);border:1px solid #fff9;border-radius:50%;padding:0;background:#fff4fbdb;box-shadow:0 4px 14px #713d7029;touch-action:manipulation}.icon svg{width:55%;height:55%;pointer-events:none}.icon[aria-pressed=true]{background:#fff1b6;box-shadow:0 0 0 2px #f4aa73,0 4px 14px #713d7029}.nav{touch-action:none;position:fixed;z-index:110;top:50%;transform:translateY(-50%);background:#fff2f9d6}.prev{left:calc(6px + env(safe-area-inset-left))}.next{right:calc(6px + env(safe-area-inset-right))}#dots{position:fixed;z-index:109;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;max-width:70vw;overflow:hidden;pointer-events:none}#dots i{height:6px;width:6px;background:#844a826b;border-radius:100%;border:1px solid #fff9}#dots i.on{background:#fff0b0;box-shadow:0 0 0 1px #864b85}
+#prefs{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hold{position:absolute;inset:-1px;border-radius:50%;pointer-events:none;background:conic-gradient(#db66a7 calc(1turn * var(--p,0)),transparent 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),black 0)}.shade{position:fixed;z-index:140;inset:0;display:grid;place-items:center;background:#53335f40;backdrop-filter:blur(5px);padding:max(15px,env(safe-area-inset-top)) 12px max(15px,env(safe-area-inset-bottom))}.panel{position:relative;width:min(94vw,540px);max-height:min(86dvh,720px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(155deg,#fffcff,#ffedf5);border:2px solid #fff9;border-radius:28px;box-shadow:0 18px 70px #482b5e55;padding:18px}.panel header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}.panel h2{margin:0;font-size:21px}.panel p{line-height:1.42}.panel label{display:block;margin:10px 0}.panel select,.panel input:not([type=checkbox]){width:100%;max-width:100%;padding:9px;border:1px solid #dcbacf;border-radius:10px;background:#fff;color:#54354e;font-size:16px;min-height:44px}.panel details{padding:9px 0;border-top:1px solid #e6d1de;margin-top:8px}.panel summary{cursor:pointer;padding:9px 0;font-weight:650}.panel .row{display:flex;flex-wrap:wrap;gap:7px}.panel .plain,.choice{min-height:46px;border:1px solid #e4c4d9;border-radius:14px;background:#fff8fc;padding:8px 12px}.plain:disabled{opacity:.45}.panel .hint{font-size:13px;color:#684f68}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:7px}.choice{position:relative;display:grid;justify-items:center;align-content:center;min-height:76px;font-size:19px}.choice svg,.choice img{width:56px;height:53px;object-fit:contain}.choice small{font-size:12px}.choice[aria-current=true]{outline:2px solid #b65b9a}.close{margin-left:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#counter{margin:0 0 10px;text-align:right;font-size:15px}.panel input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#ba5c9f}
+@media (orientation:landscape){#world[data-room=home]::before{content:"";position:absolute;inset:-9%;background:var(--bleed) center 42% / cover no-repeat;filter:blur(37px);opacity:.5;pointer-events:none}}@media (orientation:portrait){#stage:not([data-room=home]) .entity{height:min(var(--h),var(--h)*.71 + 6vw)}#stage[data-room=home]{width:100%;border-radius:0}#stage:not([data-room=home]) .girl{height:min(var(--h),46%)}}#stage[data-crowded] .entity.pet{height:min(15%,16vw)}@media (max-width:520px) and (orientation:portrait){#stage:not([data-crowded]) .entity.pet{height:min(var(--h),28vw)}#stage:not([data-room=home]) .entity:not(.pet):not(.girl){max-width:69vw}}@media (max-height:430px){.top{top:6px}.dock{bottom:6px}#dots{bottom:66px}.panel{max-height:93dvh;padding:12px}.toolbar{gap:4px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.girl .wave{display:none}}
+/* Puppet rigs use transform-only loops; positions tick at a modest rate. */
+#world[data-room],#world[data-room=home]{background:#e8c5ce}
+#stage,#stage[data-room=home]{width:100%;height:100%;border-radius:0;box-shadow:none}
+#world[data-room=home]::before{display:none}
+#stage .entity{min-width:28px}
+#stage .entity .piece{transform-origin:50% 91%;pointer-events:none}
+#stage .entity.pet{height:min(var(--h),26vw,19dvh)}
+#stage .entity.girl{aspect-ratio:160/280;z-index:90}
+#stage[data-room=courtyard] .entity.girl{height:min(var(--h),30vw)}
+#stage[data-room=courtyard] .entity.pet{height:min(var(--h),23vw,17dvh)}
+#stage[data-room=home] .entity.girl{height:min(var(--h),70vw)}
+#stage .entity.girl .piece{transform:rotate(var(--look,0deg));transition:none}
+#stage .girl .princess-body{pointer-events:none;animation:none}
+.princess-body>svg{width:100%;height:100%;overflow:visible}
+.heroRig,.animalRig{transform-box:view-box;transform-origin:center 83%;transform:scaleX(var(--facing,1))}
+.rigArmL,.rigArmR,.rigLegL,.rigLegR,.rigHead,.animalHead,.animalTail,.animalLeg{transform-box:fill-box;transform-origin:center 15%}
+.rigHead{transform-origin:50% 85%}
+.rigArmL,.rigArmR{transform-origin:50% 17%}
+.rigDress{transform-box:fill-box;transform-origin:center 12%;animation:dressIdle 3.9s ease-in-out infinite}
+@keyframes dressIdle{50%{transform:rotate(1.05deg) scale(1.005,1.008)}}
+.princess-body .closedEyes,.mouthOpen,.animalSleep{opacity:0}
+.girl .closedEyes{animation:storybookBlink 5.2s steps(1) infinite}
+.girl .openEyes{animation:storybookEyes 5.2s steps(1) infinite}
+@keyframes storybookBlink{0%,95%,100%{opacity:0}96%,98%{opacity:1}}
+@keyframes storybookEyes{0%,95%,100%{opacity:1}96%,98%{opacity:0}}
+.girl .pupils{transform:translate(var(--eyeX,0px),var(--eyeY,0px));transition:transform .28s}
+.girl.speaking .mouthOpen{animation:storyTalk .25s ease infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes storyTalk{from{opacity:.55;transform:scaleY(.5)}to{opacity:1;transform:scaleY(1.2)}}
+.girl.walking .rigArmL,.girl.walking .rigLegR{animation:storybookStep .29s ease-in-out infinite alternate}
+.girl.walking .rigArmR,.girl.walking .rigLegL{animation:storybookStep .29s -.29s ease-in-out infinite alternate}
+.girl.walking .princess-body{animation:storyBob .29s ease-in-out infinite alternate}
+.girl.walking .rigHead{animation:headBob .4s ease-in-out infinite alternate}
+.girl.walking .rigDress{animation:dressWalk .28s ease-in-out infinite alternate}
+@keyframes storybookStep{from{transform:rotate(-21deg) translateY(-2px)}to{transform:rotate(27deg) translateY(3px)}}
+@keyframes storyBob{from{transform:translateY(-1.7%)}to{transform:translateY(0)}}
+@keyframes headBob{from{transform:rotate(-1.7deg)}to{transform:rotate(2.4deg)}}
+@keyframes dressWalk{from{transform:rotate(-4deg) scaleX(.97)}to{transform:rotate(3deg) scaleX(1.025)}}
+.girl.patting .rigArmR{animation:storyPat .3s ease-in-out 4 alternate;transform-origin:48% 13%}
+.girl.patting .heroRig{transform:scaleX(var(--facing,1)) rotate(8deg) translateY(7%) scaleY(.94)}
+@keyframes storyPat{from{transform:rotate(-20deg) translateX(3px)}to{transform:rotate(-65deg) translate(0,5px)}}
+.girl.welcome .rigArmR{animation:storyWave .38s ease-in-out 4 alternate;transform-origin:45% 13%}
+@keyframes storyWave{from{transform:rotate(-103deg) translateX(3px)}to{transform:rotate(-146deg) translateX(7px)}}
+#stage .girl.sleep .piece{transform:rotate(75deg) translate(0,5%) scale(.78)}
+.girl.sleep .closedEyes{opacity:1;animation:none}
+.girl.sleep .openEyes{opacity:0;animation:none}
+.girl.swinging .piece{animation:storyRide 1.8s ease-in-out 2}
+@keyframes storyRide{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(9deg) translateY(-12%)}}
+.swingSeat{transform-box:fill-box;transform-origin:center 0%;animation:storybookSwing 3.5s ease-in-out infinite alternate}
+.entity.swingRush .swingSeat{animation:storybookSwing 1.02s ease-in-out infinite alternate}
+@keyframes storybookSwing{from{transform:rotate(-14deg) scaleY(.94)}to{transform:rotate(14deg) scaleY(1.025)}}
+.waterArc{animation:waterDance 1.3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center 100%}
+@keyframes waterDance{from{opacity:.63;transform:scaleY(.9)}to{opacity:1;transform:scaleY(1.045)}}
+.skyPixies{animation:skySpark 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes skySpark{from{opacity:.45;transform:translate(-3px,4px)}to{opacity:1;transform:translate(5px,-6px)}}
+.clockHand{transform-box:view-box;transform-origin:80px 77px;animation:storyClock 60s linear infinite}
+@keyframes storyClock{to{transform:rotate(360deg)}}
+.pet[data-act=walk] .leg1,.pet[data-act=walk] .leg4{animation:animalStep .37s ease-in-out infinite alternate}
+.pet[data-act=walk] .leg2,.pet[data-act=walk] .leg3{animation:animalStep .37s -.37s ease-in-out infinite alternate}
+.pet[data-act=walk] .frontPet .paw{animation:frontPaw .36s ease-in-out infinite alternate}
+.pet[data-act=walk] .animalRig,.pet[data-act=walk] .frontPet{animation:storybookTrot .36s ease-in-out infinite alternate}
+.frontPet{transform:scaleX(var(--frontFacing,1));transform-origin:center}
+@keyframes animalStep{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+@keyframes frontPaw{from{transform:translate(-2px,-4px)}to{transform:translate(2px,2px)}}
+@keyframes storybookTrot{from{transform:scaleX(var(--facing,1)) translateY(-4px)}to{transform:scaleX(var(--facing,1)) translateY(0)}}
+.pet:not(.held) .animalTail{animation:tailIdle .68s ease-in-out infinite alternate;transform-origin:86% 30%}
+@keyframes tailIdle{from{transform:rotate(5deg)}to{transform:rotate(-13deg)}}
+.pet[data-act=graze] .animalHead{transform-origin:18% 80%;animation:graze .6s ease infinite alternate}
+@keyframes graze{from{transform:translate(-9px,23px) rotate(37deg)}to{transform:translate(-11px,29px) rotate(43deg)}}
+.pet[data-act=nap] .piece{transform:translateY(9%) scale(1.06,.81) }
+.pet[data-act=nap] .animalSleep,.pet[data-act=purr] .animalSleep{opacity:1}
+.pet[data-act=nap] .animalOpen,.pet[data-act=purr] .animalOpen{opacity:0}
+.pet[data-act=roll] .piece{animation:kittyRoll 1.55s cubic-bezier(.5,.3,.28,.8)}
+@keyframes kittyRoll{22%{transform: translateY(8%)}57%{transform: scale(.93) translateY(-16%)}100%{transform:}}
+.pet[data-act=purr] .piece{animation:purrPose .45s ease-in-out 4 alternate}
+@keyframes purrPose{to{transform: translateY(-4%) scale(1.025,.98)}}
+.pet[data-act=hop] .piece{animation:petHop .46s ease-in-out 2 alternate}
+@keyframes petHop{to{transform:translateY(-17%) scale(.98,1.04)}}
+.pet[data-act=sniff] .piece{transform:translateY(3%)}
+.pet[data-act=pose] .piece{animation:purrPose .55s ease-in-out 3 alternate}
+.pet.held .piece{animation:none!important;transform:translateY(-24%) scale(.94)!important}
+.pet.held .animalLeg{animation:none!important;transform:translateY(-7px)}
+#stage[data-room=bedroom] .dreaming:not(.held) .piece>svg{transform:scale(.95)}
+#stage[data-crowded] .entity.pet{height:min(var(--h),17vw,12dvh)}
+#stage .entity.pet .shadow{left:13%;right:13%}
+.entity.fxGlint .piece{filter:drop-shadow(0 0 10px #ffe4a8)}
+.sunbeam{pointer-events:none}
+@media (max-aspect-ratio: 1/1){#stage .entity:not(.pet):not(.girl){max-width:48vw}#stage[data-room=home] .entity[data-word=castle]{max-width:39vw}#stage[data-room=home] .entity[data-word=slide]{max-width:31vw}}
+@media(prefers-reduced-motion:reduce){.skyPixies,.swingSeat,.clockHand,.waterArc,.animalTail,.rigDress{animation:none!important}.pet[data-act=graze] .animalHead{animation:none;transform:translate(-9px,23px) }.girl.walking .princess-body{animation:none}}
+#stage .entity.girl{transition:none}
+#stage .pet[data-act=walk]{cursor:pointer}
+#stage .entity{pointer-events:none}
+#stage .entity .hit{position:absolute;display:block;pointer-events:auto;touch-action:none;border-radius:22%}
+#stage .entity .heroHit{inset:2% 13% 2%;clip-path:polygon(15% 0,85% 0,100% 43%,84% 61%,100% 89%,76% 93%,81% 100%,19% 100%,24% 93%,0 89%,16% 61%,0 43%)}
+.storybookBirds{animation:birdsAcross 14s ease-in-out infinite alternate}
+@keyframes birdsAcross{from{transform:translate(-28px,10px)}to{transform:translate(24px,-12px)}}
+@media (max-aspect-ratio:1/1){.worldSun{transform-box:fill-box;transform-origin:center;transform:scaleY(.66)}}
+
+/* Art panels retain their original height; landscape and portrait use deliberate framing. */
+#stage .paintBackdrop{object-fit:fill;object-position:50% 50%}
+@media (max-aspect-ratio: 1/1){#stage .paintBackdrop{object-fit:cover}}
+#stage .paintProp{object-fit:contain;filter:drop-shadow(0 3px 4px #85547725)}
+#stage .paintProp.teaSofa{filter:hue-rotate(304deg) saturate(.84) drop-shadow(0 3px 4px #85547725)}
+#stage .paintedCharacter,#stage .paintedBeast{position:absolute;inset:0;transform-origin:50% 88%;pointer-events:none}
+#stage .paintedCharacter{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1)));filter:drop-shadow(0 2px 3px #71405624)}
+#stage .paintedBeast{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1)));filter:drop-shadow(0 2px 2px #71405621)}
+#stage .paintPose{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain;object-position:center bottom;opacity:0}
+#stage .paintPose.pose-idle{opacity:1}
+#stage .paintTint{position:absolute;inset:0;pointer-events:none;clip-path:polygon(35% 44%,65% 44%,73% 60%,89% 92%,11% 92%,27% 62%)}
+#stage .paintTint.paintMint{filter:hue-rotate(103deg) saturate(.74)}
+#stage .paintTint.paintPearl{filter:hue-rotate(322deg) saturate(.74)}
+#stage .girl.paintSprite{aspect-ratio:var(--ar)}
+#stage .girl.walking .paintPose.pose-idle{opacity:0}
+#stage .girl.walking .pose-walkA{animation:paintWalkA .58s steps(1) infinite}
+#stage .girl.walking .pose-walkB{animation:paintWalkB .58s steps(1) infinite}
+@keyframes paintWalkA{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes paintWalkB{0%,100%{opacity:0}50%{opacity:1}}
+#stage .girl.walking .paintedCharacter{animation:paintBob .29s ease-in-out infinite alternate}
+@keyframes paintBob{from{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(-1.3%)}to{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(.6%)}}
+#stage .girl.patting .paintPose.pose-idle,#stage .girl.welcome .paintPose.pose-idle{opacity:0}
+#stage .girl.patting .pose-patA{animation:paintWalkA .65s steps(1) infinite}
+#stage .girl.patting .pose-patB{animation:paintWalkB .65s steps(1) infinite}
+#stage .girl.welcome .pose-wave{opacity:1}
+#stage .girl.speaking:not(.walking) .paintedCharacter{animation:paintBob .36s ease-in-out infinite alternate}
+#stage .pet[data-act=walk] .paintedBeast{animation:petPaintTrot .38s ease-in-out infinite alternate}
+@keyframes petPaintTrot{from{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(-7%)}to{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(0)}}
+#stage .pet[data-act=graze] .paintedBeast{animation:paintGraze .74s ease-in-out infinite alternate}
+@keyframes paintGraze{from{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(4%)}to{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(6%)}}
+#stage .pet.paintGraze[data-act=graze] .paintedBeast{animation:paintBob .65s ease-in-out infinite alternate}
+#stage .pet.paintGraze[data-act=graze] .pose-idle,#stage .pet.paintNap[data-act=nap] .pose-idle{opacity:0}
+#stage .pet.paintGraze[data-act=graze] .pose-graze,#stage .pet.paintNap[data-act=nap] .pose-nap{opacity:1}
+#stage .pet.paintNap[data-act=nap] .piece{transform:none}
+.choice img.paintMini{width:63px;height:53px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){#stage .girl.walking .pose-idle,#stage .girl.patting .pose-idle{opacity:1}#stage .girl.walking .pose-walkA,#stage .girl.walking .pose-walkB,#stage .girl.patting .pose-patA,#stage .girl.patting .pose-patB{animation:none;opacity:0}}
+#stage .entity[data-word=swing] .paintProp{transform-origin:50% 12%;animation:paintedSwing 3s ease-in-out infinite alternate}
+#stage .entity[data-word=swing].swingRush .paintProp{animation-duration:1s}
+@keyframes paintedSwing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.icon{color:#8f5880;border:1px solid #fff3cf;background:radial-gradient(ellipse at 42% 28%,#fffdfaef,#ffe5ecd9 73%);box-shadow:0 2px 9px #774b6552,inset 0 0 0 2px #fff3d45c}
+.dock{background:linear-gradient(180deg,#fff1dcac,#fbd6e8aa);border:1px solid #fff1d2b7;box-shadow:0 5px 16px #8550703d}
+.icon[aria-pressed=true]{background:radial-gradient(ellipse at 42% 28%,#fff9d6,#ffe1a0)}
+.art .paintGleam{position:absolute;inset:0;pointer-events:none;animation:paintGleam 6s ease-in-out infinite alternate}
+@keyframes paintGleam{from{opacity:.17;transform:translateY(2px)}to{opacity:.74;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.art .paintGleam,#stage .entity[data-word=swing] .paintProp{animation:none}}
+
+.actionStrip,.dayBar{position:absolute;z-index:113;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #fff3d4;border-radius:22px;background:#fff2e8eb;box-shadow:0 6px 20px #8459742e;padding:5px;max-width:92vw;touch-action:manipulation}
+.actionStrip{bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+.dayBar{top:calc(72px + env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+.actionIcon{cursor:pointer;min-width:42px;width:clamp(42px,8vw,54px);height:44px;border:1px solid #ead3c2;border-radius:14px;background:#fffcf6;color:#825573;font:600 23px system-ui;display:grid;place-items:center;touch-action:manipulation;padding:3px}
+.actionIcon img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.actionIcon[aria-pressed=true]{background:#ffebb9;outline:2px solid #ddaa95}
+.heldFood{position:absolute;top:calc(72px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:112;width:54px;height:53px;padding:4px;background:#fff3dc;border:2px solid #fff7ec;border-radius:16px;box-shadow:0 4px 13px #d3979d75;pointer-events:none}
+.heldFood img,.heldFood svg{width:100%;height:100%;object-fit:contain}
+.interactiveCabinet .cupDoor{transform-box:fill-box;transform-origin:left center;transition:transform .35s ease,filter .35s ease}
+.interactiveCabinet.cabOpen .cupDoor{transform:perspective(260px) rotateY(-77deg);filter:brightness(.85)}
+.kitchenSeat .piece{filter:saturate(.91)}
+.kitchenSeat.chairTaken .piece{filter:saturate(.93) brightness(.97)}
+.seatedPet .paintedBeast{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) scale(.82)!important;transform-origin:50% 95%}
+#stage .girl.seatedPrincess .pose-idle,#stage .girl.bathing .pose-idle{opacity:0}
+#stage .girl.seatedPrincess .pose-sit,#stage .girl.bathing .pose-bath{opacity:1}
+#stage .girl.seatedPrincess.ridingSlide .pose-sit{opacity:0}
+#stage .girl.seatedPrincess.ridingSlide .pose-sitSide{opacity:1}
+#stage .girl.bathing{pointer-events:none;z-index:105!important}
+#stage .girl.bathing .hit{top:1%;bottom:23%;border-radius:45%}
+#stage .girl.bathing .paintedCharacter{transform:translateY(-21%) scale(.70);transform-origin:center 67%}
+#stage .girl.bathing .pose-bath{clip-path:inset(0 0 25% 0)}
+#stage .bathOccupied{z-index:101!important}
+#stage .bathOccupied .hit{top:64%;height:35%}
+#stage .girl.bathing .princess-body:after{content:"";position:absolute;left:8%;right:8%;top:58%;height:17%;background:radial-gradient(circle at 8% 57%,#fff 6%,transparent 7%),radial-gradient(circle at 28% 42%,#fffaf1 11%,transparent 13%),radial-gradient(circle at 50% 39%,#fff 15%,transparent 17%),radial-gradient(circle at 72% 54%,#fff 14%,transparent 17%),radial-gradient(circle at 90% 50%,#fff 7%,transparent 8%);opacity:calc(var(--foam,0) * .32);filter:drop-shadow(0 2px 4px #d5faff);pointer-events:none}
+#stage .girl.dirtyPrincess .piece:before{content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 71%,#a87a625f 0 3%,transparent 5%),radial-gradient(ellipse at 61% 64%,#ad836048 0 2.5%,transparent 4.5%),radial-gradient(ellipse at 40% 34%,#99806442 0 1.5%,transparent 3.2%)}
+#stage .girl.bathing.dirtyPrincess .piece:before{transform:translateY(-6%) scale(.68)}
+.girl.combing .princess-body{animation:careNod .35s ease-in-out 2 alternate!important}
+@keyframes careNod{to{transform:translateY(3%) scaleY(.95)}}
+.roomDark,.roomLampGlow{position:absolute;inset:0;pointer-events:none;z-index:107;transition:background .6s,opacity .55s}
+.roomDark{opacity:0;mix-blend-mode:multiply;background:#586da0}
+#stage[data-phase=morning] .roomDark{opacity:.08;background:#ead0b5}
+#stage[data-phase=day] .roomDark{opacity:.02}
+#stage[data-phase=sunset] .roomDark{opacity:.27;background:#dc987e}
+#stage[data-phase=night] .roomDark{opacity:.64;background:#55588e}
+#stage[data-lamp=on] .roomLampGlow{background:radial-gradient(ellipse at 85% 65%,#ffdd8679 0%,#ffe8ab26 21%,transparent 53%);mix-blend-mode:screen}
+#stage .lampActive .piece{filter:drop-shadow(0 0 14px #ffe0a4) brightness(1.13)}
+#stage .windowSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.girl.pillowJump .piece{animation:pillowJump .74s cubic-bezier(.27,.65,.46,1) both!important}
+@keyframes pillowJump{0%,100%{transform:none}32%{transform:translateY(-23%) scale(.98,1.03)}68%{transform:translateY(3%) scale(1.10,.83)}}
+.entity.pillowSquash .piece{transform-origin:50% 92%;animation:pillowSquash .52s cubic-bezier(.21,.6,.39,1.24)}
+@keyframes pillowSquash{0%,100%{transform:none}25%{transform:scale(1.13,.70)}65%{transform:scale(.97,1.08)}}
+#stage .swingFrame,#stage .swingRopes{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#stage .swingRopes{transform-origin:49% 23.5%}
+#stage .jointSwing.activeSwing .swingRopes,#stage .girl.ridingSwing .piece{animation:jointSwingArc 2.4s ease-in-out infinite!important}
+#stage .girl.ridingSwing{width:var(--rideWidth)!important;height:var(--rideHeight)!important;min-width:0!important;transition:none!important}
+#stage .girl.ridingSwing .piece{transform-origin:var(--swingPivotX) var(--swingPivotY)!important}
+#stage .girl.ridingSwing .paintedCharacter{animation:none}
+#stage .girl.ridingSwing .shadow{display:none}
+@keyframes jointSwingArc{0%,100%{transform:rotate(0)}25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){#stage .jointSwing.activeSwing .swingRopes,#stage .girl.ridingSwing .piece{animation:none!important}}
+#stage .girl.ridingSlide .piece{animation:slideHero 1.05s cubic-bezier(.5,.2,.83,.68) forwards!important}
+@keyframes slideHero{0%{transform:scale(.80)}55%{transform:translate(calc(var(--slideX)*.27),calc(var(--slideY)*.63)) scale(.88)}100%{transform:translate(var(--slideX),var(--slideY)) scale(.95)}}
+#stage .entity.activeSwing .paintProp{animation:none}
+.wardrobeGrid{grid-template-columns:repeat(auto-fit,minmax(93px,1fr));gap:9px;padding:7px;background:linear-gradient(180deg,#ead3ad 0 7px,#fff8eb 7px calc(100% - 7px),#ead4ad calc(100% - 7px));border:1px solid #e6c6a9;border-radius:16px}
+.wardrobeChoice{min-height:132px;background:linear-gradient(165deg,#fffdfa,#f7e4f0);gap:3px}
+.wardrobeChoice img{width:62px;height:88px;object-fit:contain}
+.wardrobeChoice small{font-size:11px;text-align:center;line-height:1.14}
+.wardrobe-mint img{filter:hue-rotate(95deg) saturate(.72)}.wardrobe-pearl img{filter:hue-rotate(320deg) saturate(.74)}
+/* Four independent clipped leg strips articulate, with no axis rotation in any pet pose. */
+#stage .pet .paintedBeast,#stage .pet .piece{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1)));animation:none}
+#stage .pet .paintedBeast{transform:none}
+#stage .pet .paintLeg{display:none;position:absolute;bottom:0;left:50%;width:var(--artWidth,100%);height:100%;transform-origin:50% 100%;object-fit:fill;pointer-events:none}
+#stage .pet.petStep[data-act=walk]:not(.held):not(.full) .pose-idle{clip-path:inset(0 0 19% 0)}
+#stage .pet.petStep[data-act=walk]:not(.held):not(.full) .paintLeg{display:block}
+#stage .pet .paintLeg.leg0{clip-path:inset(80% 75% 0 0)}
+#stage .pet .paintLeg.leg1{clip-path:inset(80% 50% 0 25%)}
+#stage .pet .paintLeg.leg2{clip-path:inset(80% 25% 0 50%)}
+#stage .pet .paintLeg.leg3{clip-path:inset(80% 0 0 75%)}
+#stage .pet[data-act=walk] .paintLeg.leg0,#stage .pet[data-act=walk] .paintLeg.leg2{animation:softStepA .56s ease-in-out infinite alternate}
+#stage .pet[data-act=walk] .paintLeg.leg1,#stage .pet[data-act=walk] .paintLeg.leg3{animation:softStepB .56s ease-in-out infinite alternate}
+@keyframes softStepA{from{transform:translate(-52%,0)}to{transform:translate(-47%,-5%)}}
+@keyframes softStepB{from{transform:translate(-48%,-5%)}to{transform:translate(-53%,0)}}
+#stage .pet[data-act=graze] .piece{animation:grazeBreathe .74s ease-in-out infinite alternate}
+@keyframes grazeBreathe{to{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(3%) scaleY(.98)}}
+#stage .pet[data-act=nap] .piece,#stage .pet[data-act=roll] .piece{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(3%) scaleY(.91)}
+#stage .pet[data-act=roll] .pose-nap{opacity:.95}
+#stage .pet[data-act=roll].paintNap .pose-idle{opacity:0}
+#stage .pet[data-act=hop] .piece{animation:hopNoTurn .47s ease-in-out 2 alternate}
+@keyframes hopNoTurn{to{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(-12%)}}
+#stage .pet[data-act=purr] .piece,#stage .pet[data-act=pose] .piece{animation:purrNoTurn .45s ease-in-out 4 alternate}
+@keyframes purrNoTurn{to{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(-2%) scaleY(1.03)}}
+#stage .pet.held .piece{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(-20%) scale(.94)!important;animation:none!important}
+#stage .pet.full .piece{transform:scaleX(calc(var(--facing,1) * var(--artFacing,1))) translateY(4%) scaleX(1.12)!important;animation:bellyDrop .44s ease-out!important}
+#stage .pet.full.hasBelly .pose-idle,#stage .pet.full.hasBelly .pose-nap{opacity:0!important}
+#stage .pet.full.hasBelly .pose-belly{opacity:1!important}
+#stage .pet.full:not(.hasBelly) .piece:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 45% 88%,#f1bbac 0 16%,transparent 17%);pointer-events:none}
+@keyframes bellyDrop{from{opacity:.65;translate:0 -16%;scale:.95 1.05}to{opacity:1;translate:0 0;scale:1 1}}
+@media(max-height:500px){.actionStrip{bottom:calc(70px + env(safe-area-inset-bottom))}.dayBar{top:calc(62px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){#stage .pet .paintLeg,#stage .pet .piece,.roomDark,.roomLampGlow{animation-duration:.01ms!important;transition:none}}
+#stage .entity.pet[data-pet=pony]{height:min(var(--h),36vw,30dvh)}
+#stage .pet .animalRig{transform:none;animation:none}
+#stage .pet .animalHead,#stage .pet .animalTail{transform:none;animation:none!important}
+#stage .pet .frontPet{transform:none;animation:none!important}
+#stage .entity.interactiveCabinet{z-index:101!important}
+#stage .entity.kitchenSeat{z-index:90}
+#stage .pet .paintedBeast{animation:none!important;transform:none!important}
+#stage .pet.seatedPet .paintedBeast{transform:scale(.82)!important}
+#stage .entity[data-word=bath] .hit{top:48%;height:50%;border-radius:29%}
+#stage .entity.bathOccupied .hit{top:66%;height:33%}
+.actionStrip{top:calc(71px + env(safe-area-inset-top));bottom:auto}
+#stage .bathOccupied{z-index:106!important}
+@media(max-width:440px){.actionStrip{gap:4px;padding:4px}.actionIcon{min-width:40px}}
+@media(max-aspect-ratio:1/1){#stage .entity.kitchenSeat{max-width:14vw}#stage .entity.kitchenSeat .hit{top:29%;height:62%}}
+.seatBar{position:absolute;z-index:113;top:calc(71px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;background:#fff2e8de;border:1px solid #fff3d4;border-radius:20px;touch-action:manipulation}
+#stage.hasTray .seatBar{top:calc(125px + env(safe-area-inset-top))}
+.seatBar .actionIcon{font-size:17px;width:43px;height:40px}
+#stage[data-room=bedroom] .entity[data-word=lamp]{z-index:102!important}
+
+/* Only the lower carved apron is foreground; the complete sitting sprites stay visible. */
+.sceneFront{position:absolute;object-fit:fill;display:block;z-index:108;pointer-events:none;user-select:none;-webkit-user-select:none}
+#stage[data-room=kitchen] .chairFront{z-index:106;clip-path:inset(84% 0 0)}
+#stage[data-room=kitchen] .chairFarFront{z-index:98}
+#stage[data-room=kitchen] .entity.trueSeat{
+ height:var(--sitHeight)!important;width:var(--sitWidth)!important;aspect-ratio:auto!important;min-width:0!important;max-width:none!important;
+}
+#stage[data-room=kitchen] .entity.trueSeat .piece{transform:none!important;transform-origin:center 96%}
+#stage[data-room=kitchen] .girl.trueSeat .paintedCharacter,#stage[data-room=kitchen] .pet.trueSeat .paintedBeast{transform:none!important;animation:none!important}
+#stage[data-room=kitchen] .pet.trueSeat.hasSeatPose .pose-idle{opacity:0}
+#stage[data-room=kitchen] .pet.trueSeat.hasSeatPose .pose-sit{opacity:1}
+#stage[data-room=kitchen] .entity.trueSeat .shadow{left:16%;right:16%;bottom:-1%;height:8%;background:#7f435b5b;filter:blur(3px)}
+#stage[data-room=kitchen] .girl.trueSeat .shadow{opacity:.42}
+#stage[data-room=kitchen] .trueSeat .hit{top:4%!important;left:8%!important;width:84%!important;height:93%!important}
+#stage[data-room=kitchen] .entity.kitchenSeat .hit{z-index:2}
+#stage[data-room=kitchen] .kitchenSeat.chairTaken .hit{top:75%;height:25%}
+#stage .entity.bodyInvisible{display:none!important}
+#stage[data-room=bedroom] .floatingBed .piece,#stage[data-room=bedroom] .floatingNest .piece,#stage .sleepActor .piece,.bedFront,.nestFront{
+ animation:cloudDrift 4.8s ease-in-out infinite;
+}
+@keyframes cloudDrift{0%,100%{translate:0 0;}50%{translate:0 -7px;}}
+#stage[data-room=bedroom] .floatingBed{max-width:min(83vw,58dvh);z-index:67!important}
+#stage[data-room=bedroom] .floatingBed .hit{left:10%!important;width:80%!important;top:23%!important;height:74%!important}
+#stage[data-room=bedroom] .floatingNest{width:min(24vw,25dvh);height:var(--h);z-index:89!important}
+#stage[data-room=bedroom] .floatingNest .hit{left:3%!important;width:94%!important;top:24%!important;height:71%!important}
+#stage .floatingBed .shadow{left:10%;right:10%;height:6%;opacity:.64;bottom:-2%;filter:blur(8px)}
+#stage .floatingNest .shadow{display:none}
+#stage[data-room=bedroom] .floatingNest::before{
+ content:"";position:absolute;inset:-1% -5% -12%;pointer-events:none;
+ background:url('./assets/a707d13eed278350f06ea4a7a14a199df84d4c658d1034e1c4ccfc2fb3f5e2d5.webp') center bottom/100% auto no-repeat;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 58%,#000 80%);mask-image:linear-gradient(to bottom,transparent 58%,#000 80%);
+ animation:cloudDrift 4.8s ease-in-out infinite;animation-delay:var(--driftDelay,0ms);
+}
+#stage[data-room=bedroom] .floatingNest .piece{z-index:1}
+#stage[data-room=bedroom] .floatingNest .hit{z-index:2}
+
+@media(prefers-reduced-motion:reduce){#stage[data-room=bedroom] .floatingNest::before{animation:none}}
+#stage .sleepActor .shadow{display:none}
+#stage .sleepActor{height:var(--dreamHeight)!important;width:var(--dreamWidth)!important;aspect-ratio:auto!important;max-width:none!important;min-width:0!important}
+#stage .sleepActor .sleepFigure{object-fit:contain;object-position:center bottom}
+#stage .sleepActor .hit{inset:-1px!important;width:100%!important;height:100%!important;min-height:27px}
+.bedFront{clip-path:polygon(0 79%,22% 78%,45% 84%,67% 84%,100% 76%,100% 100%,0 100%);z-index:106}
+.nestFront{clip-path:polygon(0 72%,19% 73%,38% 82%,60% 83%,82% 76%,100% 69%,100% 100%,0 100%);z-index:106}
+.sleepStars{position:absolute;z-index:107;pointer-events:none;color:#fff4b6;text-shadow:0 1px 5px #ce9c62,0 1px 7px #ffdbaf;font-size:clamp(13px,3vmin,26px);animation:sleepGleam 4.8s ease-in-out infinite}
+@keyframes sleepGleam{0%{translate:-2px 6px;opacity:.18}63%{translate:5px -5px;opacity:.92}100%{translate:9px -16px;opacity:.15}}
+#stage .girl.pajamaMode .pose-idle{opacity:0!important}
+#stage .girl.pajamaMode .pose-pajama{opacity:1!important}
+#stage .girl.pajamaMode.walking .pose-walkA,#stage .girl.pajamaMode.walking .pose-walkB,#stage .girl.pajamaMode.patting .pose-patA,#stage .girl.pajamaMode.patting .pose-patB{animation:none;opacity:0}
+#stage .girl.pajamaMode.walking .paintedCharacter{animation:paintBob .29s ease-in-out infinite alternate}
+#stage[data-room=bedroom] .roomDark{z-index:107}
+#stage[data-room=bedroom] .roomLampGlow{z-index:108}
+@media (max-aspect-ratio:1/1){#stage[data-room=bedroom] .floatingBed{max-width:83vw}#stage[data-room=bedroom] .floatingNest{height:min(14dvh,22vw)}}
+@media(prefers-reduced-motion:reduce){#stage .floatingBed .piece,#stage .floatingNest .piece,#stage .sleepActor .piece,.bedFront,.nestFront,.sleepStars{animation:none}}
+#stage .sleepActor img.sleepFigure{animation:dreamBreath 3.8s ease-in-out infinite;transform-origin:center 85%}
+@keyframes dreamBreath{50%{transform:scaleY(1.025)}}
+@media(prefers-reduced-motion:reduce){#stage .sleepActor img.sleepFigure{animation:none}}
+#stage .floatingBed .piece,#stage .floatingNest .piece,#stage .sleepActor .piece,#stage .bedFront,#stage .nestFront{animation-delay:var(--driftDelay,0ms)}
+
+.skyWrap,.worldSky{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.worldSky{display:block;overflow:hidden}
+@media (max-aspect-ratio:1/1){.art .worldSky{left:50%;width:max(100%,133.831dvh);transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.skyBand{animation:none}}
+#stage:not([data-room=bedroom])[data-phase=night] .roomDark{opacity:.43;background:#6c719e}
+#stage[data-room=courtyard][data-phase=sunset] .roomDark{opacity:.28;background:#e0948d}
+#worldTime{font:650 25px system-ui;color:#895270;text-shadow:0 2px 6px #fff3d4}
+#stage .paintedCupboard,.paintedCupboard .cupPic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.cupPic{transition:opacity .2s ease,filter .23s ease}
+.paintCupboard .cup-open{opacity:0}
+.paintCupboard.cabOpen .cup-closed{opacity:0}
+.paintCupboard.cabOpen .cup-open{opacity:1}
+.paintCupboard.cabChange .paintedCupboard{animation:cabShift .35s ease}
+@keyframes cabShift{50%{transform:scaleX(.96);filter:brightness(.93)}}
+.foodGhost{position:fixed;z-index:170;width:60px;height:60px;transform:translate(-50%,-71%);pointer-events:none;filter:drop-shadow(0 5px 7px #85506e80)}
+.foodGhost img,.foodGhost svg{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.heldFood[data-food]{pointer-events:auto;touch-action:none;cursor:grab}
+#stage[data-room=kitchen] [data-word=cupcake],#stage[data-room=kitchen] [data-word=apple],#stage[data-room=kitchen] [data-word=cookie],#stage[data-room=kitchen] [data-word=bread],#stage[data-room=kitchen] [data-word=jam],.actionIcon[data-food]{cursor:grab}
+#stage.aimFood .pet:not(.bellySleeping) .piece{filter:drop-shadow(0 0 7px #fff5c3)}
+#stage .foodOver .piece{filter:drop-shadow(0 0 8px #fff099) drop-shadow(0 0 4px #edae6b)!important}
+#stage.aimFood .pet:not(.bellySleeping)::before,#stage .foodOver::before{content:'';position:absolute;left:45%;top:42%;width:18%;aspect-ratio:1;border:2px solid #fff9ca;border-radius:100%;pointer-events:none;z-index:3;opacity:.72}
+#stage .bellySleeping::after{content:'✦･';position:absolute;left:70%;top:5%;color:#fff3be;text-shadow:0 0 4px #ecb27c;pointer-events:none;animation:littleSleep 3.4s ease-in-out infinite}
+@keyframes littleSleep{50%{transform:translateY(-8px);opacity:.28}}
+#stage .yardSleeper{z-index:95!important}
+#stage .yardSleeper .piece{filter:drop-shadow(0 3px 4px #5b506853)}
+/* Painted frames do not move. SVG glazing and lamps use the very same crop as the backdrop. */
+@media(max-aspect-ratio:1/1){.art .worldSky{left:0;width:100%;transform:none}}
+.lampsWrap,.lampsWrap .wallLights{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.sconceHit{pointer-events:all;cursor:pointer;touch-action:none}
+.sconceAura,.sconceGlass{pointer-events:none;transition:opacity .32s ease,fill .32s ease}
+.sconceAura{opacity:.42}
+.sconceGlass{fill:#fff0aa;opacity:.34}
+#stage[data-phase=night] .wallLamp[aria-pressed=true] .sconceAura{opacity:.93}
+#stage[data-phase=night] .wallLamp[aria-pressed=true] .sconceGlass{opacity:.81}
+.wallLamp[aria-pressed=false] .sconceAura{opacity:0}
+.wallLamp[aria-pressed=false] .sconceGlass{fill:#5e4759;opacity:.60}
+.wallLamp:focus-visible .sconceHit{stroke:#fff4bb;stroke-width:2}
+#stage .kitchenBelly{z-index:106!important}
+#stage .kitchenBelly .piece{transform:none}
+#stage .kitchenBelly .shadow{left:9%;right:9%;bottom:0;background:#865b743b}
+#stage .kitchenBelly.bellyTumble .piece{animation:bellyTumble .55s cubic-bezier(.15,.74,.38,1) both}
+@keyframes bellyTumble{from{transform:translate(var(--fallX),var(--fallY)) scale(.79,.87)}42%{transform:translate(calc(var(--fallX)*.27),calc(var(--fallY)*.45 - 19px)) scale(1.05,.96)}76%{transform:translate(0,0) scale(1.07,.87)}to{transform:translate(0,0) scale(1)}}
+#stage .girl.gettingUp .piece{animation:riseUp .3s ease-out both}
+@keyframes riseUp{from{transform:translateY(12%) scale(.97,.89)}to{transform:none}}
+#stage[data-room=kitchen] .entity.servedFood{height:var(--foodHeight)!important}
+#stage[data-room=kitchen] .entity.servedFood .hit{top:0!important;height:100%!important;width:100%!important;left:0!important}
+#stage[data-room=kitchen] .entity.servedFood .shadow{left:31%;right:31%;bottom:4%;height:8%;background:#a4746739}
+.lampsWrap{z-index:109}
+#stage[data-phase=night] .wallLamp[aria-pressed=true] .sconceGlass{opacity:.42}
+#stage .sconceAura{mix-blend-mode:screen}
+.wallLamp:focus{outline:none}
+/* Tea service is anchored to the painted tabletop; its chairs follow a matching ellipse. */
+#stage[data-room=kitchen] .kitchenSeat{height:var(--chairSize,15%)!important;max-width:none!important}
+#stage[data-room=kitchen] .kitchenSeat .shadow{left:10%;right:10%;bottom:-2%;opacity:.74}
+#stage[data-room=kitchen] .teaTable .shadow{left:8%;right:8%;bottom:-2%;height:11%;filter:blur(8px)}
+#stage .chairFarFront{z-index:94}
+#stage[data-room=kitchen] .servedFood[data-word=kettle] .hit{top:11%!important;height:80%!important;left:8%!important;width:84%!important}
+#stage[data-room=kitchen] .servedFood[data-word=kettle] .shadow{left:29%;right:32%;bottom:-1%;height:8%}
+#stage[data-room=kitchen] .wallLamp .sconceGlass{fill:#fff6cd;opacity:.23}
+#stage[data-room=kitchen][data-phase=night] .wallLamp[aria-pressed=true] .sconceGlass{opacity:.59}
+#stage[data-room=kitchen] .wallLamp[aria-pressed=false] .sconceGlass{fill:#52424c;opacity:.74}
+#stage[data-room=kitchen] .wallLamp[aria-pressed=false] .sconceGlass.pane1,#stage[data-room=kitchen] .wallLamp[aria-pressed=false] .sconceGlass.pane2{opacity:.63}
+.warmContour,.warmReflection{pointer-events:none;opacity:0;transition:opacity .28s ease}
+.warmContour{fill:none;stroke:#fff1b7;stroke-width:1.35;stroke-linecap:round}
+#stage[data-room=kitchen] .wallLamp[aria-pressed=true] .warmContour{opacity:.45}
+#stage[data-room=kitchen][data-phase=night] .wallLamp[aria-pressed=true] .warmContour{opacity:.79}
+#stage[data-room=kitchen][data-phase=night] .wallLamp[aria-pressed=true] .warmReflection{opacity:.55}
+#stage[data-room=courtyard] .paintBackdrop{transition:filter .55s ease}
+#stage[data-room=courtyard][data-phase=night] .paintBackdrop{filter:saturate(.67) brightness(.66) contrast(.96)}
+#stage[data-room=courtyard][data-phase=sunset] .paintBackdrop{filter:saturate(.91) sepia(.12)}
+#stage[data-room=courtyard][data-phase=night] .roomDark{opacity:.44;background:#67679a}
+.wallLamp,.sconceHit{-webkit-tap-highlight-color:transparent}
+#stage[data-room=kitchen] .paintCupboard{z-index:64!important}
+/* The taller cabinet is grounded against the back wall and remains reachable on narrow screens. */
+#stage[data-room=kitchen] .paintCupboard .hit{top:12%;height:85%;left:10%;width:80%}
+@media (max-aspect-ratio:1/1){
+ #stage[data-room=kitchen] .entity.paintCupboard{max-width:31vw}
+}
+
+
+/* The painted room and all overlays share the same 716:535 virtual plate. */
+@media(max-aspect-ratio:1/1){
+ #stage .worldSky,#stage .wallLights{left:50%;width:max(100%,133.831dvh);transform:translateX(-50%)}
+}
+#stage .lanternTint,#stage .lanternEdge,#stage .lanternRibs,#stage .lanternAura{pointer-events:none;transition:opacity .32s ease,fill .32s ease}
+#stage .lanternTint{opacity:.31}
+#stage .lanternEdge,#stage .lanternRibs{fill:none;stroke:#fff1b7;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.05;opacity:.65}
+#stage .lanternRibs{stroke-width:.73;opacity:.52}
+#stage .lanternAura{opacity:.35;mix-blend-mode:screen}
+#stage[data-phase=night] .wallLamp[aria-pressed=true] .lanternTint{opacity:.63}
+#stage[data-phase=night] .wallLamp[aria-pressed=true] .lanternAura{opacity:.83}
+#stage .wallLamp[aria-pressed=false] .lanternTint{fill:#4c446a;mix-blend-mode:multiply;opacity:.53}
+#stage .wallLamp[aria-pressed=false] :is(.lanternEdge,.lanternRibs,.lanternAura){opacity:0}
+
+#stage .entity .piece .floorLantern{position:absolute;inset:0;pointer-events:none}
+#stage .glassFloorLamp .lanternTint{opacity:.34}
+#stage .glassFloorLamp[aria-pressed=false] .lanternTint{fill:#4c446a;mix-blend-mode:multiply;opacity:.5}
+#stage .glassFloorLamp[aria-pressed=false] :is(.lanternEdge,.lanternRibs){opacity:0}
+#stage[data-phase=night] .glassFloorLamp[aria-pressed=true] .lanternTint{opacity:.63;filter:drop-shadow(0 0 9px #ffd79baf)}
+#timePopover.dayBar{top:calc(100% + 8px);left:0;transform:none;z-index:2;max-width:calc(100vw - 24px);width:max-content;padding:6px;gap:6px}
+#timePopover .dayPick{min-height:44px;min-width:44px;display:grid;place-items:center}
+#timePopover .dayPick svg{width:24px;height:24px}
+.toolbar.top.left:has(#timePopover){z-index:124}
+#worldTime svg{display:block;width:60%;height:60%}
+
+#stage[data-room=kitchen]{--pantry-y:calc(68px + env(safe-area-inset-top));--pantry-h:68px}
+#stage[data-room=kitchen] .pantryMenu{top:var(--pantry-y);bottom:auto;display:grid;grid-template-columns:repeat(10,minmax(45px,1fr));gap:4px;width:min(96%,700px);max-width:96%;box-sizing:border-box;padding:5px;border-radius:20px;touch-action:none}
+.pantryMenu .actionIcon{position:relative;width:100%;height:55px;min-width:0;padding:1px 3px 2px;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:center;justify-items:center;gap:0;touch-action:none;cursor:grab}
+.pantryMenu .actionIcon img,.pantryMenu .actionIcon svg{width:37px;height:35px;object-fit:contain;pointer-events:none;align-self:center}
+.pantryMenu .actionIcon[aria-pressed=true]{border-color:#be9265;background:#fff0c9;box-shadow:0 0 0 1px #e6b684}
+.pantryLabel{font:650 10px/13px system-ui;color:#744f64;white-space:nowrap;pointer-events:none}
+#stage[data-room=kitchen].hasTray .seatBar{top:calc(var(--pantry-y) + var(--pantry-h))}
+#stage .foodNote{position:absolute;z-index:114;top:calc(var(--pantry-y, 68px) + 52px);left:50%;transform:translateX(-50%);width:max-content;max-width:87%;box-sizing:border-box;text-align:center;padding:7px 14px;border:1px solid #fff4e2;border-radius:17px;background:#fff3e7f2;color:#684359;box-shadow:0 5px 16px #92627e37;pointer-events:none;font:14px/1.26 system-ui}
+#stage .foodNote strong,#stage .foodNote span{display:block}
+#stage .foodNote span:empty{display:none}
+#stage .foodNote span{margin-top:3px;font-size:12px}
+#stage[data-room=kitchen].hasTray .foodNote{top:calc(var(--pantry-y) + var(--pantry-h) + 53px)}
+#stage .foodNote.feelsBetter{background:#f8f6ddf5;color:#516744}
+#stage .pet.tummySad .piece{filter:saturate(.64) brightness(.95);transform:translateY(3%) scaleY(.95)!important;transform-origin:center 96%}
+#stage .pet.trueSeat.tummySad .piece{transform:none!important}
+#stage .foodChosen .pet:not(.bellySleeping) .piece{filter:drop-shadow(0 0 4px #fff3af)}
+#stage .foodChosen .pet.tummySad .piece{filter:saturate(.68) drop-shadow(0 0 5px #ffe2aa)}
+.mealNod .piece{animation:biteNod .55s ease-in-out}
+@keyframes biteNod{40%{scale:1.04 .96}65%{scale:1.025 .98}}
+@media(max-width:625px){
+ #stage[data-room=kitchen]{--pantry-h:111px}
+ #stage[data-room=kitchen] .pantryMenu{grid-template-columns:repeat(5,minmax(44px,1fr));width:min(94%,382px);gap:3px;padding:4px}
+ .pantryMenu .actionIcon{height:47px}
+ .pantryMenu .actionIcon img,.pantryMenu .actionIcon svg{width:33px;height:30px}
+}
+.pantryMenu .actionIcon{cursor:pointer}
+#stage[data-room=kitchen] .tablePortion .hit{cursor:grab}
+#stage[data-room=kitchen] .tablePortion[data-feeding] .hit{cursor:progress;pointer-events:none}
+#stage .tablePortion[aria-pressed=true] .piece{filter:drop-shadow(0 0 5px #ffe5a0) drop-shadow(0 0 2px #bc895c)}
+#stage .tablePortion.portionArrives .piece{animation:portionArrives .38s cubic-bezier(.15,.82,.34,1) both}
+@keyframes portionArrives{from{transform:translateY(-13px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+#stage .pet.kitchenBelly.full.hasBelly{width:var(--bellyWidth,20%)!important;height:auto!important;aspect-ratio:var(--bellyRatio,1.42)!important}
+#stage .pet.kitchenBelly.full .piece{transform:none!important;animation:none!important}
+#stage .pet.kitchenBelly.full.bellyTumble .piece{animation:bellyTumble .55s cubic-bezier(.15,.74,.38,1) both!important}
+#stage .pet.kitchenBelly.hasBelly .hit{top:9%!important;left:8%!important;width:84%!important;height:86%!important}
+
+.pantryMenu .foodIllustration{filter:drop-shadow(0 1px 1px #b1806540)}
+#stage .tablePortion .foodIllustration{object-position:center bottom}
+#stage .tablePortion.tableCake .shadow{left:16%;right:16%;background:#a4746739}
+.foodGhost .foodIllustration{object-position:center bottom}
+#stage[data-room=kitchen] .pantryMenu{grid-template-columns:repeat(11,minmax(45px,1fr));width:min(96%,755px)}
+@media(max-width:625px){#stage[data-room=kitchen] .pantryMenu{grid-template-columns:repeat(6,minmax(40px,1fr));width:min(96%,420px)}
+ .pantryMenu .pantryLabel{font-size:clamp(8px,2.4vw,10px)}
+}
+#stage .paintedBeast .moodLayer{position:absolute;inset:0;pointer-events:none;display:none}
+#stage .moodLayer svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .pet.tummySad:not(.held):not(.full) .mood-idle{display:block}
+#stage .pet.tummySad.trueSeat.hasSeatPose:not(.held):not(.full) .mood-idle{display:none}
+#stage .pet.tummySad.trueSeat.hasSeatPose:not(.held):not(.full) .mood-sit{display:block}
+#stage[data-room=kitchen] .seatBar .actionIcon{touch-action:none}
+/* Standing pets follow the princess's scale, not the size of the room or of a chair. */
+#stage .entity.pet[data-pet]:not(.trueSeat):not(.kitchenBelly){
+ height:min(var(--h),calc(var(--heroStandingHeight,30%) * var(--petScale,.57)))!important;
+}
+#stage[data-crowded] .entity.pet[data-pet]:not(.trueSeat):not(.kitchenBelly){
+ height:min(var(--h),calc(var(--heroStandingHeight,30%) * var(--petScale,.57)),17dvh,23vw)!important;
+}
+@media(orientation:portrait){
+ #stage .entity.pet[data-pet]:not(.trueSeat):not(.kitchenBelly){height:min(var(--h),calc(var(--heroStandingHeight,30%) * var(--petScale,.57)),26vw)!important}
+}
+#stage[data-room=kitchen] .princessSeatFront{z-index:102}
+
+#stage .careCab,.careBasin{cursor:pointer}
+#stage .careCab .piece{filter:drop-shadow(0 5px 5px #61465941)}
+.careRack,.careRackFallback{position:absolute;inset:0;pointer-events:none}
+.careRack>*,.careRackFallback svg{width:100%;height:100%;object-fit:contain;display:block}
+.careRack>.paintProp,.careRackFallback{position:absolute;inset:0;transform-origin:12% center;transition:transform .32s ease,filter .32s ease}
+.openCareCab .careRack>.paintProp,.openCareCab .careRackFallback{transform:perspective(560px) rotateY(-77deg);filter:brightness(.91)}
+#stage .careCab .hit,#stage .careBasin .hit{inset:5% 3% 3%!important;width:auto!important;height:auto!important;border-radius:22%}
+#stage .heroTubFront{clip-path:polygon(0 47%,17% 49%,40% 55%,56% 55%,75% 51%,100% 44%,100% 100%,0 100%);z-index:106}
+#stage [data-word=bath].bathOccupied{z-index:102!important}
+#stage .girl.bathing{z-index:105!important}
+#stage .girl.bathing .paintedCharacter{transform:translateY(-21%) scale(.70);transform-origin:center 67%}
+#stage .girl.bathing .pose-bath{clip-path:inset(0 0 15% 0)}
+#stage .girl.bathing .pose-bath{clip-path:inset(0 0 var(--bathCrop,49%) 0)}
+#stage .girl.bathing .princess-body:after{display:none}
+#stage .pet.inPetTub{z-index:103!important;height:var(--bathPetHeight)!important;clip-path:inset(-50% -10% var(--bathPetCrop,0px) -10%)}
+#stage .pet.inPetTub .shadow{opacity:0}
+#stage .pet.inPetTub .piece{transform:none}
+#stage .pet.inPetTub[data-wet] .paintedBeast{filter:saturate(1.13) brightness(.93)}
+#stage .petTubFront{clip-path:polygon(0 31%,5% 34%,10% 37%,17% 39%,23% 39%,29% 42%,36% 46%,43% 46%,50% 44%,56% 44%,64% 46%,71% 46%,78% 42%,84% 39%,91% 36%,97% 34%,100% 30%,100% 100%,0 100%);z-index:104}
+#stage .care-tools{top:calc(65px + env(safe-area-inset-top));bottom:auto;background:#fff2e9f2;border-color:#fffaf0;gap:4px;padding:4px}
+#stage .care-tools.care-pet{background:#f8edfafa}
+#stage .care-tools .actionIcon{min-width:42px;width:clamp(42px,8vw,52px);height:46px}
+.careGlyph,.careGlyph svg{display:block;width:100%;height:100%}
+.careGlyph{display:grid;place-items:center}
+.care-cursor{display:none;pointer-events:none;position:absolute;z-index:116;transform:translate(-47%,-47%) rotate(-12deg);width:clamp(44px,9vmin,68px);height:clamp(44px,9vmin,68px);filter:drop-shadow(0 4px 5px #64496580);background:#fffaf14a;border-radius:45%;box-shadow:0 0 0 1px #fff9}
+.care-cursor img{width:100%;height:100%;object-fit:contain}
+.care-cursor .careGlyph{font-size:30px}
+.care-speck{position:absolute;z-index:109;pointer-events:none;width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 16%,#f4ffff 30%,#e8defc99 69%,#fff 78%);animation:careLift .6s ease-out forwards}
+.care-speck.rinse{background:#c9f5ff;border:1px solid #fff9;border-radius:40% 55% 60% 65%;animation-name:careDrop}
+.care-speck.brush,.care-speck.towel{width:7px;height:7px;background:#fff4bb;box-shadow:0 0 6px #fff;clip-path:polygon(50% 0,68% 32%,100% 50%,68% 67%,50% 100%,32% 67%,0 50%,32% 32%)}
+@keyframes careLift{to{transform:translate(var(--drift),-39px) scale(1.65);opacity:0}}
+@keyframes careDrop{to{transform:translate(var(--drift),38px) scale(.5);opacity:0}}
+#stage .careBrushed .pose-bath,#stage .careBrushed.inPetTub .pose-idle{animation:careHair .42s ease-in-out}
+@keyframes careHair{50%{filter:brightness(1.12);transform:scaleX(1.035)}}
+#stage .girl[data-outfit]:not([data-outfit=rose]):is(.patting,.welcome):not(.bathing):not(.sleep) .pose-idle{opacity:1}
+#stage .girl[data-outfit]:not([data-outfit=rose]) :is(.pose-patA,.pose-patB,.pose-wave){opacity:0!important;animation:none!important}
+#stage .girl[data-outfit]:not([data-outfit=rose]).patting .paintedCharacter{animation:outfitPat .45s ease 3;transform-origin:50% 93%}
+@keyframes outfitPat{50%{transform:scaleX(var(--facing,1)) rotate(12deg) translate(5%,1%) scaleY(.94)}}
+@media (max-width:350px){#stage .care-tools{gap:2px}#stage .care-tools .actionIcon{min-width:40px}}
+@media (max-height:430px){#stage .care-tools{top:calc(55px + env(safe-area-inset-top))}}
+#stage .paintCareRack>.paintProp{transform:none;filter:none}
+.paintCareRack>svg{position:absolute;inset:23% 17% 18%;width:66%;height:59%;opacity:0;transition:opacity .2s}
+.openCareCab .paintCareRack>svg{opacity:1}
+.paintCareRack .rackLeaf{position:absolute;inset:0;transition:transform .32s ease,filter .32s}
+.paintCareRack .leftLeaf{clip-path:polygon(17% 84%,17% 33%,24% 26%,39% 20%,50% 24%,50% 84%);transform-origin:17% 50%}
+.paintCareRack .rightLeaf{clip-path:polygon(50% 84%,50% 24%,61% 20%,76% 26%,83% 33%,83% 84%);transform-origin:83% 50%}
+.openCareCab .leftLeaf{transform:perspective(520px) rotateY(-78deg);filter:brightness(.93)}
+.openCareCab .rightLeaf{transform:perspective(520px) rotateY(78deg);filter:brightness(.94)}
+#stage .care-tools .actionIcon>svg{width:37px;height:37px;pointer-events:none}
+
+/* Contact lather: small translucent clusters build and rinse exactly at the stroke. */
+.soap-spot{position:absolute;pointer-events:none;z-index:107;width:var(--soapSize);height:var(--soapSize);transform:translate(-50%,-50%) rotate(var(--soapTilt));filter:drop-shadow(0 1px 2px #a0b7cf40)}
+.soap-spot i{display:block;position:absolute;border-radius:49%;background:radial-gradient(circle at 30% 26%,#fff 4%,#fffef7 18%,#fcffffed 44%,#e0f6f7dd 72%,#d1d9f1bd 84%,#fdfaffce 98%);box-shadow:inset 0 0 1px #fff,0 1px 1px #b3bac82a}
+.soap-spot i:nth-child(1){width:66%;height:64%;left:17%;top:18%}
+.soap-spot i:nth-child(2){width:42%;height:43%;left:54%;top:37%}
+.soap-spot i:nth-child(3){width:42%;height:44%;left:0;top:31%}
+.soap-spot i:nth-child(4){width:35%;height:35%;left:41%;top:0}
+.soap-spot i:nth-child(5){width:28%;height:29%;left:28%;top:68%}
+
+#stage[data-bath-private] .pet{visibility:hidden!important;pointer-events:none!important}
+#stage[data-bath-private] .pet .hit{pointer-events:none!important}
+#stage .girl.bathHelper{z-index:106!important}
+#stage .girl.bathHelper .paintedCharacter{transform:translate(6%,2%) rotate(9deg) scale(.90);transform-origin:53% 91%;transition:transform .19s ease-out}
+#stage .girl.bathHelper.washingFriend .paintedCharacter{transform:translate(8%,var(--careBow,4%)) rotate(var(--careTilt,13deg)) scale(.89)}
+#stage .girl.bathing .hit,#stage .girl.bathHelper .hit{pointer-events:none!important}
+#stage .bathOccupied[data-word=bath] .hit{top:66%!important;height:32%!important}
+
+#stage[data-room=living] .storyVase,#stage[data-room=living] .storyVase .hit{pointer-events:none}
+#stage[data-language-mode][data-room=living] .storyVase>.hit{pointer-events:auto!important}
+#stage[data-room=living] .storyVase .shadow{display:none}
+#stage[data-room=living] .storyVase{max-width:23vw}
+#stage[data-room=living] .storyLounger{max-width:30vw}
+#stage[data-room=living] .entity.storyLounger>.hit{inset:8% 2% 5%!important;width:auto!important;height:auto!important}
+#stage[data-room=living] .pet.onStoryBed{height:var(--storyBedH,12%)!important}
+#stage[data-room=living] .pet.onStoryBed .shadow{display:none}
+#stage[data-room=living] .storyPetRim{z-index:105;clip-path:polygon(0 60%,15% 66%,31% 72%,48% 76%,63% 73%,83% 67%,100% 58%,100% 100%,0 100%)}
+#stage[data-room=living] .storyPetRim[data-furniture-variant]{clip-path:polygon(0 68%,12% 70%,27% 77%,43% 79%,51% 85%,64% 79%,80% 75%,93% 68%,100% 62%,100% 100%,0 100%)}
+#stage[data-room=living] .entity.storyLounger{min-width:0}
+#stage[data-room=living] .girl.storySitting{height:var(--storySitH)!important;aspect-ratio:var(--storySeatAR,var(--ar))}
+#stage .girl.storySitting .pose-sit{opacity:1}
+#stage .girl.storySitting .pose-idle{opacity:0}
+#stage .storyHandbook{position:absolute;z-index:3;top:43%;left:18%;width:63%;height:44%;pointer-events:none;filter:drop-shadow(0 2px 2px #80566b52)}
+#stage .storyHandbook svg{width:100%;height:100%}
+#stage .storyReading .storyHandbook{animation:bookBreath 1.4s ease-in-out infinite alternate}
+@keyframes bookBreath{to{transform:translateY(-4px) rotate(2deg)}}
+.storyShelf .choice svg{width:74px;height:76px}
+.storyShelf .choice small{padding:0 6px}
+.storyPage{position:absolute;z-index:115;left:50%;top:calc(68px + env(safe-area-inset-top));width:min(490px,92%);transform:translateX(-50%);padding:10px 12px 8px;display:grid;grid-template-columns:48px 1fr;gap:4px 8px;align-items:start;background:linear-gradient(150deg,#fff9ecf7,#f8eef9f5);border:1px solid #fff9;border-radius:20px;box-shadow:0 5px 22px #8554774d;touch-action:none}
+.storyPage p{margin:2px 0;color:#5f415b;line-height:1.4;font-size:clamp(13px,2.1vmin,16px)}
+.storyPageEmblem svg{width:47px;height:53px}
+.storyNav{grid-column:2;display:flex;justify-content:flex-end;gap:5px}
+.storyNav .actionIcon{height:46px;min-width:44px;width:44px;line-height:1;border-radius:13px;font-size:25px;box-sizing:border-box}
+.storyNav .actionIcon svg{width:25px;height:25px;pointer-events:none}
+.storyNav .actionIcon:disabled{opacity:.42}
+
+#stage[data-room=living] .entity.storyLounger{max-width:27.5vw!important;cursor:grab}
+#stage[data-room=living] .pet.storyPetSit .paintPose.pose-idle{opacity:0}
+#stage[data-room=living] .pet.storyPetSit .paintPose.pose-sit{opacity:1}
+.storyVoiceControls{display:flex;align-items:center;gap:6px;grid-column:1 / -1;flex-wrap:wrap;border-top:1px solid #e8cdbb88;padding-top:5px}
+.storyVoiceControls .actionIcon{flex:none;width:44px;height:42px}
+.storyVoiceControls .actionIcon svg{width:26px;height:26px;pointer-events:none}
+.storyVoiceControls .actionIcon[hidden],.storyImport[hidden]{display:none}
+.storyVoiceControls .actionIcon:disabled{opacity:.42}
+.storyVoiceControls .storyMic{background:#ffedf3;border-color:#e8c3d9}
+.storyVoiceControls .storyMic[aria-pressed=true]{background:#ffd8e4;outline:2px solid #d783a5}
+.storyVoiceStatus{min-width:0;flex:1;align-self:center;color:#795572;line-height:1.28;font-size:12px}
+.recordingStory .storyVoiceStatus{color:#ae3a66;font-weight:650;font-variant-numeric:tabular-nums}
+.storyImport{display:block;width:100%;min-height:44px;border:1px solid #ead3c2;border-radius:12px;background:#fffcf6;color:#825573;font:600 13px system-ui}
+.storyVoiceControls{gap:4px;padding-top:5px;margin-top:3px}
+.storyVoiceControls .storyNav{display:contents}
+.storyVoiceControls .storyNav button:first-child{margin-left:auto}
+.storyVoiceControls .storyNav .actionIcon{height:42px}
+.storyVoiceControls .storyVoiceStatus{flex:1 0 100%;min-height:15px;line-height:1.24}
+.storyPage [aria-label="Следующая страница"],.storyPage [aria-label="Закрыть сказку"]{font-size:25px}
+@media(max-width:350px){
+ .storyVoiceControls{gap:3px}
+ .storyVoiceControls .actionIcon{width:39px;min-width:39px}
+}
+
+#stage .girl.storySitting .shadow{display:none}
+#stage[data-room=living] .girl.storySitting .piece{transform:none}
+.sofaSeatContact{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#503d484a;filter:blur(3px);pointer-events:none}
+
+#stage .partyBar{top:calc(10px + env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%);z-index:111;padding:0;border:0;background:none;box-shadow:none}
+#stage .partyBar .partyTrigger{display:grid;place-items:center;width:49px;height:49px;border:1px solid #fff4d3;border-radius:50%;background:radial-gradient(circle at 34% 22%,#fff8e9,#f4cbe0);color:#835688;font:700 29px/1 system-ui;box-shadow:0 3px 12px #a0618955}
+#stage.hasParty .partyTrigger{font-size:19px;color:#946195}
+#stage .girl.onPartyFloor,#stage.hasParty .pet{visibility:hidden;pointer-events:none}
+.partyScene{position:absolute;inset:0;z-index:108;pointer-events:none;isolation:isolate;overflow:hidden}
+.partyScene:before{content:'';position:absolute;inset:45% 0 0;background:radial-gradient(ellipse at 50% 68%,#fff5cd79 0%,#ffe4ec36 38%,transparent 72%)}
+.partyPair{position:absolute;transform:translate(-50%,-100%);height:clamp(92px,27dvh,203px);width:clamp(125px,25vw,260px);display:flex;align-items:end;justify-content:center;transform-origin:50% 82%;animation:partyWaltz 5.808s ease-in-out infinite;z-index:5;isolation:isolate}
+.partyPair0{left:50%;top:85%;z-index:7}
+.partyPair1{left:22%;top:68%;scale:.84;animation-delay:-1.6s}
+.partyPair2{left:78%;top:70%;scale:.87;animation-delay:-3.2s}
+.partyLady,.partyPrince{display:block;position:relative;width:52%;height:100%;margin:0 -.5%;filter:drop-shadow(0 3px 2px #80618e43);transform-origin:50% 98%;animation:partyLeft 1.452s ease-in-out infinite;flex:none}
+.partyPrince{height:98%;animation-name:partyRight}
+.partyPrince svg{width:100%;height:100%;overflow:visible}
+.partyDressArt{display:block;position:relative;min-width:0}
+.partyDressArt img,.partyPrince img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;pointer-events:none}
+.partyDressArt .partyTint{position:absolute;inset:0;clip-path:polygon(35% 44%,65% 44%,73% 60%,95% 95%,5% 95%,27% 62%)}
+.partyDressArt.emerald .partyTint{filter:hue-rotate(133deg) saturate(.91)}
+.partyDressArt.golden .partyTint{filter:hue-rotate(58deg) saturate(1.38) sepia(.17)}
+.partyGuestRose{filter:hue-rotate(-8deg) saturate(.91) drop-shadow(0 3px 2px #80618e43)}
+.partyGuestHoney{filter:saturate(.82) brightness(1.05) drop-shadow(0 3px 2px #80618e43)}
+@keyframes partyWaltz{0%,100%{translate:-10px 0;rotate:-5deg}35%{translate:16px -6px;rotate:4deg}70%{translate:2px 6px;rotate:-2deg}}
+@keyframes partyLeft{0%,100%{transform:translateX(-2px) rotate(-4deg) scaleY(.98)}50%{transform:translateX(6px) translateY(-4px) rotate(5deg)}}
+@keyframes partyRight{0%,100%{transform:translateX(2px) rotate(4deg) scaleY(.985)}50%{transform:translateX(-6px) translateY(-5px) rotate(-5deg)}}
+.partyDisco{position:absolute;z-index:4;left:50%;top:17%;width:clamp(39px,8vmin,71px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;box-shadow:inset -12px -9px 16px #9578bc5c,0 0 28px #f4e3ff;isolation:isolate}
+.partyDisco:before{content:'';position:absolute;left:50%;bottom:98%;height:34dvh;width:1px;background:#d3afd8}
+.partyDisco i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 28% 22%,#fff8,#fff0 54%),repeating-linear-gradient(90deg,transparent 0 7px,#fbf3ff7f 8px 9px),repeating-linear-gradient(0deg,#a8a0d4 0 7px,#ffe9f5 8px 10px,#e4badb 11px 15px);animation:partyMirror 4s linear infinite}
+.partyRays{position:absolute;top:17%;left:50%;width:142vmax;height:142vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 25deg,#fda9e421 0 19deg,#fcd39c18 20deg 35deg,transparent 36deg 62deg,#b2b0ff25 63deg 78deg,transparent 79deg 105deg);border-radius:50%;animation:partyRays 19s linear infinite;opacity:.73;mix-blend-mode:screen}
+@keyframes partyMirror{to{background-position:0 0,36px 0,0 0}}
+@keyframes partyRays{to{rotate:1turn}}
+.partyFx{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.partyFx i{position:absolute;left:var(--x);top:-10%;width:var(--size);height:calc(var(--size)*.52);background:var(--ch);border-radius:2px;box-shadow:0 0 6px #fff8;animation:partyFall var(--time) var(--delay) linear infinite;opacity:.9}
+@keyframes partyFall{to{transform:translate(var(--sway),115dvh) rotate(420deg)}}
+.partyPickerLabel{margin:0 0 7px;color:#714c73}
+.partyRack,.partyOptions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.partyRack .choice{padding:5px;height:98px}
+.partyRack .partyDressArt{width:100%;max-width:70px;height:84px}
+.partyRack .partyDressArt img{width:100%;height:100%}
+.partyRack .choice[aria-pressed=true]{background:#ffe5ef;outline:2px solid #d598bd}
+.partyOptions{margin-top:11px;grid-template-columns:1fr 1fr}
+.partyOptions .choice{min-height:73px;padding:5px 8px;line-height:1.12}
+.partyModeSign{color:#99578b;font:700 27px/1 system-ui}
+@media (max-aspect-ratio:1/1){.partyPair{width:47vw;height:min(27dvh,46vw)}.partyPair0{top:84%}.partyPair1{left:24%;top:65%}.partyPair2{left:76%;top:67%}}
+@media(max-height:500px){#stage .partyBar{top:5px}#stage .partyBar .partyTrigger{width:44px;height:44px}.partyPair0{top:81%}.partyPickerLabel{font-size:13px}.partyRack .choice{height:75px}.partyRack .partyDressArt{height:65px}.partyOptions .choice{min-height:56px}}
+@media(prefers-reduced-motion:reduce){.partyScene .partyPair,.partyScene .partyLady,.partyScene .partyPrince,.partyScene .partyRays,.partyScene .partyFx i,.partyScene .partyDisco i{animation:none}.partyFx i{top:calc(20% + var(--x)*.58)}.party-bubbles .partyFx i{top:calc(15% + var(--x)*.7)}}
+
+.partyDressArt>svg{width:100%;height:100%;display:block}
+.partyDressArt.emerald .partyGownTint{filter:hue-rotate(133deg) saturate(.91)}
+.partyDressArt.golden .partyGownTint{filter:hue-rotate(58deg) saturate(1.38) sepia(.17)}
+.partyPair0 .partyPrince img,.partyPair1 .partyPrince img{transform:scaleX(-1)}
+
+#stage.hasParty .glassFloorLamp{opacity:.18}
+#stage.hasParty .glassFloorLamp .hit,#stage.hasParty .pet .hit,#stage .onPartyFloor .hit{pointer-events:none!important}
+@media (max-aspect-ratio:1/1){
+ .partyPair1,.partyPair2{width:38vw}
+ .partyPair1{left:25%;top:65%}
+ .partyPair2{left:73%;top:68%}
+}
+#stage.hasEvening .paintBackdrop{filter:brightness(.77) saturate(.86) sepia(.06)}
+.ballGlow{position:absolute;inset:0;background:radial-gradient(ellipse at 49% 77%,#ffdfa24f 0%,transparent 55%),radial-gradient(ellipse at 15% 30%,#ffdb8d60 0%,transparent 26%),radial-gradient(ellipse at 84% 28%,#ffdd9c65 0%,transparent 29%),linear-gradient(180deg,#2c23552c,#73528824 48%,#75466808);z-index:1}
+.ballStars{position:absolute;inset:0;z-index:2}
+.ballStars i{position:absolute;left:var(--x);top:var(--y);font:normal var(--size)/1 Georgia;color:#fff4bf;text-shadow:0 0 6px #ffcf75,0 0 15px #fff3b0;animation:ballShimmer 4s var(--d) ease-in-out infinite}
+@keyframes ballShimmer{0%,100%{opacity:.32;scale:.84}50%{opacity:.94;scale:1.13}}
+.party-pets{background:radial-gradient(ellipse at 51% 74%,#f9d5ff71,transparent 58%),linear-gradient(155deg,#af90d120,#fbc8df38,#b7d8f529)}
+.party-pets .partyFx{z-index:30}
+.petPartyHero,.petDancePet{position:absolute;transform:translate(-50%,-100%);height:clamp(72px,33dvh,259px);pointer-events:none}
+.petPartyHero{left:50%;top:85%;z-index:25;width:min(36%,227px);transform-origin:50% 100%;animation:petPartyLead .952s ease-in-out infinite}
+.petPartyHero img,.petDanceFigure img,.petDanceFigure svg{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.petDancePet{left:var(--left);top:var(--top);z-index:var(--z);height:min(17dvh,16vw,125px);width:min(19%,150px)}
+.petDancePet:is([data-look=pony],[data-look=horse],[data-look=unicorn]){height:min(20dvh,21vw,155px)}
+.petDanceFigure{position:absolute;inset:0;transform-origin:center 96%;animation:petPartyStep .952s var(--phase) ease-in-out infinite}
+.petDanceShadow{position:absolute;inset:89% 12% 1%;background:#683b8750;border-radius:50%;filter:blur(4px);animation:petPartyShadow .952s var(--phase) ease-in-out infinite}
+@keyframes petPartyLead{0%,100%{translate:-6px 0;scale:1.015 .98}25%{translate:0 -9px;scale:.985 1.03}50%{translate:6px 0;scale:1 .985}75%{translate:0 -5px}}
+@keyframes petPartyStep{0%,100%{translate:calc(var(--stride)*-.5) 0;scale:1.06 .95}25%{translate:0 calc(var(--hop)*-1);scale:.97 1.04}52%{translate:calc(var(--stride)*.5) 0;scale:1.04 .96}74%{translate:0 calc(var(--hop)*-.48);scale:.98 1.02}}
+@keyframes petPartyShadow{0%,52%,100%{scale:1;opacity:.72}25%,74%{scale:.68;opacity:.42}}
+@media(max-aspect-ratio:1/1){.petDancePet{height:min(19dvh,24vw,136px)}.petDancePet:is([data-look=pony],[data-look=horse],[data-look=unicorn]){height:min(21dvh,28vw,163px)}.petPartyHero{height:min(29dvh,49vw)}}
+@media(prefers-reduced-motion:reduce){.ballStars i,.petPartyHero,.petDanceFigure,.petDanceShadow{animation:none}}
+
+#stage[data-room=pillows] .trampoline{width:var(--pad-width);height:min(var(--h),14vw);max-width:290px;aspect-ratio:auto}
+#stage[data-room=pillows] .trampoline .piece>svg{width:100%;height:100%;display:block}
+#stage[data-room=pillows] .trampoline .shadow{display:none}
+#stage[data-room=pillows] .trampoline .piece{transform-origin:50% 77%}
+#stage[data-room=pillows] .puffPush .piece{animation:puffPush .29s ease both}
+#stage[data-room=pillows] .puffLanding .piece{animation:puffLanding .455s cubic-bezier(.22,.71,.29,1) both}
+@keyframes puffPush{0%,100%{transform:none}30%{transform:scale(1.07,.79)}68%{transform:scale(.99,1.045)}}
+@keyframes puffLanding{0%,100%{transform:none}23%{transform:scale(1.16,.60)}54%{transform:scale(.96,1.11)}76%{transform:scale(1.025,.94)}}
+#stage[data-room=pillows] .girl{transition:none}
+#stage[data-room=pillows] .girl.springAir .piece{transform:translateY(var(--air,0px)) scale(1.015,1.035);transition:none}
+#stage[data-room=pillows] .girl.springAir .shadow{opacity:.63;transform:scale(var(--lift,1))}
+#stage[data-room=pillows] .girl.springLand .piece{animation:springLand .28s ease-out both}
+@keyframes springLand{40%{transform:scale(1.075,.925)}75%{transform:scale(.99,1.03)}}
+.pillowFeathers{position:absolute;inset:0;width:100%;height:100%;z-index:109;pointer-events:none}
+#stage .pillowBar{top:auto;bottom:calc(94px + env(safe-area-inset-bottom));left:50%;border:0;background:none;box-shadow:none;padding:0}
+#stage .pillowBar[hidden]{display:none}
+#stage .pillowBar .actionIcon{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 15px;border-radius:28px;background:linear-gradient(145deg,#fff9ed,#e9d8fc);color:#674779;border:1px solid #fff9eb;box-shadow:0 5px 13px #704f8750;font:700 15px/1 system-ui}
+#stage .pillowBar .actionIcon:active{transform:translateY(2px);background:#fadaee}
+@media(min-aspect-ratio:1/1){#stage .pillowBar{left:auto;right:max(62px,calc(4% + env(safe-area-inset-right)));transform:none;bottom:calc(19px + env(safe-area-inset-bottom))}}
+@media(max-aspect-ratio:1/1){#stage[data-room=pillows] .trampoline{height:min(var(--h),21vw)}#stage .pillowBar{top:calc(122px + env(safe-area-inset-top));bottom:auto}}
+@media(prefers-reduced-motion:reduce){#stage[data-room=pillows] :is(.puffPush,.puffLanding,.springLand) .piece{animation:none}}
+#stage .pillowBar .actionIcon{width:auto;min-width:118px;white-space:nowrap;touch-action:none}
+#stage .pillowBar .actionIcon svg{flex:none;pointer-events:none}
+#stage[data-room=pillows] .trampoline{z-index:102!important}
+#stage[data-room=pillows] .girl{z-index:107!important}
+#stage[data-room=pillows] .girl[data-outfit=rose].springAir .pose-idle{opacity:0}
+#stage[data-room=pillows] .girl[data-outfit=rose].springAir .pose-walkA{opacity:1}
+@media(max-aspect-ratio:1/1){#stage .pillowBar{top:auto;bottom:calc(118px + env(safe-area-inset-bottom));left:50%}#stage[data-room=pillows] .pillowBar{left:auto;right:max(12px,env(safe-area-inset-right));top:56%;bottom:auto;transform:none}}
+
+#stage .toyBar{top:calc(10px + env(safe-area-inset-top));left:50%;bottom:auto;z-index:114;gap:6px;max-width:none;padding:0;box-shadow:none;background:none;border:0}
+#stage .toyAction{display:grid;place-items:center;min-width:45px;width:clamp(45px,7vw,50px);height:46px;background:radial-gradient(circle at 29% 21%,#fff9e7,#f5d6e1);color:#78567b;border:1px solid #fff4d8;border-radius:21px;box-shadow:0 3px 11px #8d5c7f43;touch-action:none}
+.toyAction>svg{width:26px;height:26px;pointer-events:none}
+#stage .toyAction[aria-pressed=true]{background:radial-gradient(circle at 35% 20%,#fff9e2,#ffdcae);outline:1px solid #f6dcb1}
+.toyRug{position:absolute;left:8%;right:8%;top:61%;height:34%;z-index:3;pointer-events:none;border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 64%,#edcb995c 65% 66%,transparent 67% 73%,#f8e6bf 74% 75%,transparent 77% 80%,#eac2919c 81% 82%,transparent 84%);background-color:#dbb4d057;box-shadow:inset 0 0 29px #fff3e283,0 6px 12px #a46c6330;transform:scaleY(.9) skewX(-5deg)}
+#stage .toyPeople{position:absolute;inset:0;pointer-events:none;z-index:105}
+.toyFriend{position:absolute;left:var(--posX);top:var(--posY);transform:translate(-50%,-100%);height:clamp(64px,18%,149px);aspect-ratio:.63;padding:0;border:0;background:none;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+.toyGuestFigure{position:absolute;inset:0;pointer-events:none;transform-origin:50% 91%;animation:toyIdle 3.2s var(--stagger) ease-in-out infinite;filter:drop-shadow(0 3px 2px #92637938)}
+.toyGuestFigure img,.toyGuestFigure svg{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.toyGuestShadow{position:absolute;left:11%;right:11%;bottom:0;height:9%;border-radius:50%;background:#74547e4b;filter:blur(4px);pointer-events:none}
+.toyFriend.springGuest{translate:var(--guestHopX,0px) var(--guestHopY,0px)}
+.toyFriend.toyGuestWave .toyGuestFigure{animation:toyWave .75s ease both}
+@keyframes toyIdle{50%{transform:translateY(-1.5px) scale(1.018,.993)}}
+@keyframes toyWave{20%{transform:rotate(-8deg) translateY(-9px)}55%{transform:rotate(6deg) translateY(-11px)}85%{transform:rotate(-2deg)}}
+.toyGuestPicker{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.toyGuestPicker .choice{padding:4px 3px;min-height:110px;gap:4px}
+.toyGuestPicker .choice img,.toyGuestPicker .choice>svg{display:block;width:100%;height:78px;object-fit:contain}
+.toyGuestPicker .choice small{font-size:10px;overflow-wrap:anywhere;line-height:1.04}
+.toyGuestPicker .choice[aria-pressed=true]{outline:2px solid #c283a9;background:#fbe2ec}
+.toyGuestActions{margin-top:12px;justify-content:center;gap:8px}
+.toySconces,.toySconces>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.toySconces{z-index:13}
+.toySconcePane{fill:url(#toyLanternGlass)}
+.toySconceHalo{opacity:.68}
+.toySconceHalo,.toySconceFlame,.toySconcePane{transition:opacity .22s ease,fill .22s ease}
+#stage[data-phase=night] .toySconceHalo{opacity:.94}
+#stage .toySconces.dimmed .toySconceHalo,#stage .toySconces.dimmed .toySconceFlame{opacity:0}
+.toySconces.dimmed .toySconcePane{fill:#917f9c}
+#stage .playToy{z-index:103!important;max-width:22vw}
+#stage .playToy .piece>svg{width:100%;height:100%;display:block}
+#stage .playToy .shadow{display:none}
+#stage .playToy .piece{transform-origin:50% 90%}
+.toyTrainRoll{animation:toyTrainTrip 2.15s ease-in-out}
+.toyTrainRoll .toyWheel{animation:toyWheel .39s linear infinite}
+.toyHorseRock{animation:toyRock .42s ease-in-out 3 alternate}
+@keyframes toyTrainTrip{0%,100%{transform:none}49%{transform:translateX(min(11vw,90px))}60%{transform:translateX(min(11vw,90px)) scaleX(-1)}95%{transform:scaleX(-1)}}
+@keyframes toyWheel{to{transform:rotate(1turn)}}
+@keyframes toyRock{0%,100%{transform:none}32%{transform:rotate(-8deg)}80%{transform:rotate(10deg)}}
+.towerBit{transform-box:fill-box;transform-origin:center}
+.toyBlocksArt[data-height="1"] :is(.bit2,.bit3),.toyBlocksArt[data-height="2"] .bit3{display:none}
+.towerAdded[data-height="2"] .bit2,.towerAdded[data-height="3"] .bit3{animation:towerBitDrop .42s cubic-bezier(.17,.75,.19,1) both}
+.towerFallen .towerBit{animation:towerBitFall .72s ease both}
+@keyframes towerBitDrop{0%{translate:0 -17px;opacity:.1}85%{translate:0 2px}100%{translate:0 0}}
+@keyframes towerBitFall{38%{translate:calc(var(--dx)*.64) -16px;rotate:var(--rot)}100%{translate:var(--dx) var(--dy);rotate:var(--rot)}}
+.toyChestSpark{position:absolute;transform:translate(-50%,-50%);z-index:110;color:#fff4af;font-size:23px;text-shadow:0 0 12px #f4a975;pointer-events:none;animation:toyIdle 2s ease-in-out infinite}
+.toyGuestCinema{top:76%;height:clamp(59px,16%,159px);pointer-events:none;scale:.92;transform-origin:center bottom}
+.toyGuestCinema .toyGuestFigure{animation:none}
+@media (max-aspect-ratio:1/1){
+ #stage .toyBar{top:calc(68px + env(safe-area-inset-top))}
+ #stage .pillowBar{top:62%;right:11px}
+ #stage .toyAction{width:47px;height:46px}
+ #stage .toyFriend{height:min(18%,23vw);min-height:62px}
+ #stage .toyGuestCinema{top:69%}
+ .toyGuestPicker{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .toyGuestPicker .choice{min-height:94px}
+ .toyGuestPicker .choice img{height:61px}
+ #stage[data-room=pillows] .toy-horse{top:64%!important}
+}
+@media(prefers-reduced-motion:reduce){.toyGuestFigure,.toyFriend.toyGuestWave .toyGuestFigure,.toyChestSpark,.toyTrainRoll,.toyTrainRoll .toyWheel,.toyHorseRock,.towerFallen .towerBit,.towerAdded .towerBit{animation:none}}
+.toyGuestSitArt{display:none;position:absolute;inset:0;pointer-events:none}
+.toyGuestSitArt>svg{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 2px #4f3a5b41)}
+.toyGuestCinema{height:clamp(70px,17%,160px);aspect-ratio:.96;scale:1;top:80%}
+.toyGuestCinema .toyGuestFigure{display:none}
+.toyGuestCinema .toyGuestSitArt{display:block}
+.toyGuestCinema::after{display:none}
+@media(max-aspect-ratio:1/1){
+ .toySconces>svg{left:50%;width:max(100%,133.831dvh);transform:translateX(-50%)}
+ #stage .pillowBar{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));right:8px}
+ #stage .pillowBar .actionIcon{font-size:12px;width:82px;min-width:0;padding:0 6px;gap:3px;min-height:44px}
+ #stage .pillowBar .actionIcon svg{width:17px}
+ #stage .toyGuestCinema{top:73%;height:min(18%,23vw);min-height:61px}
+}
+@media(max-width:375px) and (max-aspect-ratio:1/1){
+ #stage .pillowBar .actionIcon{width:48px;font-size:0;gap:0}
+ #stage .pillowBar .actionIcon svg{width:22px}
+}
+.toyGuestCinema{left:var(--sitX,var(--posX));top:var(--sitY,76%)}
+@media(max-aspect-ratio:1/1){
+ #stage[data-room=pillows] .pillowBar{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));right:8px}
+ #stage .pillowBar .actionIcon{width:76px;font-size:11.5px}
+ #stage .toyGuestCinema{top:calc(var(--sitY,76%) - 1%);height:min(16%,21vw)}
+}
+@media(max-width:375px) and (max-aspect-ratio:1/1){#stage .pillowBar .actionIcon{width:47px;font-size:0}}
+/* Each corner gets the full playfield on a phone; switching keeps the same room and invited guests. */
+#stage[data-toy-zone=toys] :is(.trampoline,.pillowFeathers,.pillowBar,.toyRead),#stage[data-toy-zone=cushions] :is(.belongsToyCorner,.looseToy){display:none!important}
+#stage .toyZoneControls{top:calc(68px + env(safe-area-inset-top));left:50%;bottom:auto;z-index:114;gap:6px;max-width:none;padding:3px;background:#fff0e3c9;border:1px solid #fff2d6;box-shadow:0 4px 12px #825d7828;white-space:nowrap}
+#stage .toyZoneControls .actionIcon{font:650 13px/1 system-ui;display:flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:52px;padding:0 9px;color:#754d73}
+#stage .toyZoneControls .toyRead{min-width:44px;padding:0 4px}
+#stage[data-toy-zone=cushions] .toyRug{top:60%;left:5%;right:5%;background-color:#edc8d64b}
+#stage[data-toy-zone=toys] .toyRug{top:57%;left:10%;right:10%;background-color:#c7c1eb59;box-shadow:inset 0 0 29px #fff3e283,0 6px 12px #a46c6330}
+#stage[data-toy-zone=toys] .belongsToyCorner .piece{filter:drop-shadow(0 5px 5px #7f587033)}
+#stage .toyGuestFigure .toyNewGuest{display:block;width:100%;height:100%}
+.toyFriend{touch-action:none;cursor:grab;height:clamp(67px,19%,154px);aspect-ratio:.72}
+.toyFriend.guestHeld{cursor:grabbing;z-index:8;translate:0 -8px;filter:drop-shadow(0 7px 5px #623c7b50)}
+.toyFriend.guestHeld .toyGuestFigure{animation:none}
+.toyFriend.toyGuestSeated .toyGuestSitArt{display:block}
+.toyFriend.toyGuestSeated .toyGuestFigure{display:none}
+.toyFriend.toyGuestSeated{height:clamp(66px,15%,138px);aspect-ratio:1.04}
+.toyFriend.toyStoryGuest{height:clamp(49px,13%,118px)}
+#stage .toyRidingHide{visibility:hidden!important;pointer-events:none!important}
+#stage .toyRidingHide .hit{pointer-events:none!important}
+#stage[data-toy-zone=toys] .looseToy{max-width:min(43%,320px);z-index:108!important}
+#stage[data-toy-zone=toys] .toy-horse{top:87%!important}
+#stage .looseToy.toyUnpack .piece{animation:unpackToy .57s cubic-bezier(.27,.75,.34,1) both}
+@keyframes unpackToy{0%{scale:.76;opacity:.10;translate:-24px -11px}75%{scale:1.045;opacity:1}100%{scale:1}}
+#stage .looseToy .toyPainted,#stage .trampoline .puffPicture{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+#stage .trampoline{filter:drop-shadow(0 4px 5px #986a8036)}
+#stage[data-room=pillows] .trampoline .puffPicture{object-fit:fill}
+#stage .toyChestPicker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#stage[data-toy-zone=toys] .toy-horse.hasRider .piece{transform-origin:49% 89%;animation:rockerSafe 1.65s ease-in-out infinite}
+@keyframes rockerSafe{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+.rockerRider{position:absolute;left:45%;top:4%;width:48%;height:59%;display:grid;place-items:end center;pointer-events:none;filter:drop-shadow(0 2px 2px #7954712b)}
+.rockerRider>img,.rockerRider .toyGuestSitArt>svg{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;}
+.rockerRider .toyGuestSitArt{display:block;position:relative;width:100%;height:100%;inset:auto}
+#stage[data-toy-zone=cushions] .toyReadingHero{height:min(24%,178px)!important}
+#stage .toyReadingHero .storyHandbook{position:absolute;z-index:4;left:32%;top:54%;width:39%;height:24%;pointer-events:none}
+#stage .toyReadingHero .storyHandbook>svg{width:100%;height:100%}
+#stage.readingOnCushions .pillowBar{visibility:hidden}
+#stage[data-toy-zone=cushions] .storyPage{top:calc(123px + env(safe-area-inset-top));bottom:auto;z-index:118}
+.toyChestPicker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.toyChestPicker .choice img,.toyChestPicker .choice svg,.toyGuestPicker .toyNewGuest>svg{width:100%;height:77px;object-fit:contain;display:block}
+.toyChestPicker .choice small{font-size:11px;line-height:1.13}
+@media(max-aspect-ratio:1/1){
+ #stage .toyZoneControls{top:calc(117px + env(safe-area-inset-top))}
+ #stage .toyZoneControls .actionIcon{height:40px}
+ #stage[data-toy-zone=cushions] .storyPage{top:calc(165px + env(safe-area-inset-top))}
+ #stage[data-toy-zone=toys] .looseToy{height:min(var(--h),52vw);max-width:53%}
+ #stage[data-toy-zone=toys] .toy-horse{top:87%!important}
+ #stage .toyFriend.toyStoryGuest{min-height:44px;height:min(12%,18vw)}
+ #stage .toyFriend.toyGuestSeated:not(.toyStoryGuest){min-height:60px;height:min(17%,21vw)}
+}
+@media(prefers-reduced-motion:reduce){#stage[data-toy-zone=toys] .toy-horse.hasRider .piece,#stage .looseToy.toyUnpack .piece{animation:none}}
+#stage[data-toy-zone=toys] .toyPeople{z-index:109}
+#stage[data-toy-zone=toys] .looseToy.toy-horse{max-width:min(48%,302px)}
+#stage .rockerRider{left:31%;top:1%;width:48%;height:62%}
+.extraStorySeat{position:absolute;z-index:103;width:min(17%,120px);height:min(14%,92px);transform:translate(-50%,-55%);pointer-events:none}
+.extraStorySeat>img{width:100%;height:100%;display:block;object-fit:contain}
+.toyNewGuest{display:block;width:100%;height:100%}
+.toyNewGuest .toyWholeGuest,.toyGuestSitArt .toyWholeGuest{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center bottom;pointer-events:none}
+.toyGuestPicker .toyNewGuest{height:84px}
+.rockerRider .toyWholeGuest{object-fit:contain}
+@media(max-aspect-ratio:1/1){.toyGuestPicker .toyNewGuest{height:70px}}
+/* Painted rider has its own fixed saddle box. The sprite's intrinsic size never sizes the rocker. */
+.rockerRider:has(.toyWholeGuest){left:32%!important;width:43%!important;top:3%!important;height:64%!important}
+.rockerRider .toyGuestSitArt{position:absolute;inset:0;max-height:100%}
+.rockerRider .toyWholeGuest{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom}
+/* Identical illustrated height; sitting poses remain shorter than standing. */
+#stage[data-room=pillows]{--playCastHeight:32%}
+#stage[data-room=pillows] .girl:not(.seatedPrincess){height:var(--playCastHeight)}
+#stage .toyFriend:not(.toyGuestSeated){height:var(--playCastHeight);min-height:0;aspect-ratio:.86}
+#stage[data-room=pillows] .girl.toyReadingHero,#stage .toyFriend.toyStoryGuest{height:19%;min-height:0}
+#stage.inToyCircle .toyPeople{display:contents}
+#stage.inToyCircle .girl{z-index:var(--circleDepth)!important}
+#stage.inToyCircle .toyRug{opacity:.5}
+#stage.inToyCircle .belongsToyCorner,#stage.inToyCircle .looseToy,#stage.inToyCircle .pillowBar{visibility:hidden}
+#stage.inToyCircle .toyFriend{pointer-events:none}
+.circleFloor{position:absolute;left:15%;right:15%;top:63%;height:28%;z-index:7;pointer-events:none;border:2px dashed #fff6cf;box-shadow:0 0 13px #ffe4c9,inset 0 0 33px #fff3da68;border-radius:50%;background:#fde1eb40}
+.circleStep .toyGuestFigure,#stage.inToyCircle .girl .piece{animation:circlePace .445s var(--stepDelay,0s) ease-in-out infinite;transform-origin:50% 95%}
+@keyframes circlePace{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -4px;rotate:2deg}}
+@media(max-aspect-ratio:1/1){#stage[data-room=pillows]{--playCastHeight:min(30%,40vw)}}
+.toyStoryGuest .toyGuestSitArt{transform:scaleX(var(--listenFace,1));transform-origin:50% 95%}
+
+.castPicker{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:7px}
+.castPicker .choice{position:relative;min-height:88px;padding:4px 2px;gap:4px;background:linear-gradient(#fff9f0,#f6dfef);border:1px solid #fff}
+.castPicker .choice[aria-pressed=true]{outline:2px solid #cd83a8;background:#ffecdd}
+.castPicker .choice[data-voiced]::after{content:'♪';position:absolute;top:3px;right:5px;color:#8e5486}
+.castPicker .choice>*{width:100%;height:62px;display:block}
+.castPicker .choice img,.castPicker .choice svg,.castPicker .choice .paintedArt{width:100%;height:100%;object-fit:contain;display:block}
+.castPicker .choice small{height:auto;line-height:1.04;font-size:.73rem;overflow-wrap:anywhere}
+.castButtons,.castCues{gap:6px;flex-wrap:wrap}
+.castButtons button,.castCues button{min-height:44px}
+.castStatus{min-height:1.4em}
+.castEmote{position:absolute;z-index:159;transform:translate(-50%,-100%);pointer-events:none;border:1px solid #fff9;border-radius:20px;box-shadow:0 3px 12px #985c8d38;background:#fff8f1f5;padding:3px 9px;min-width:30px;text-align:center;font-size:clamp(15px,3.8vmin,29px);line-height:1.2;animation:castRise .3s ease both}
+.castEmote::after{content:'';width:8px;height:8px;position:absolute;left:45%;bottom:-4px;rotate:45deg;border-radius:2px;background:#fff8f1}
+.castSpeaking{filter:drop-shadow(0 0 7px #fff3ad)}
+@keyframes castRise{0%{opacity:0;translate:0 5px}100%{opacity:1;translate:0 0}}
+#panel:has(.castPicker)>header{position:sticky;top:-1px;z-index:3;background:#fff8fc;padding:3px 0;border-radius:14px}
+.castPicker .castPortrait{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;height:56px;overflow:hidden}
+.castPortrait>span{display:block;width:100%;height:100%;min-height:0}
+.castPicker .choice small{width:auto;padding-inline:2px}
+@media(max-width:450px){
+ .castPicker{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .castPicker .choice{min-height:74px;padding:3px 1px}
+ .castPicker .castPortrait{height:45px}
+ .castPicker .choice small{font-size:.64rem}
+ .castButtons .plain,.castCues .plain{padding:7px 9px;font-size:.81rem}
+}
+.castModes[hidden]{display:none}
+.castModes button[aria-pressed=true]{background:#ffdfb4;border-color:#c58c72;color:#54364f}
+
+.castAuto[hidden]{display:none}
+.castSceneBox[hidden]{display:none}
+.castRoutines button{flex:1 0 auto;min-height:44px}
+.castRoutines button[data-recorded]::after{content:' •';color:#795278}
+@media (prefers-reduced-motion:no-preference){
+#stage .pet[data-running] .paintedBeast{animation-duration:.25s}
+#stage .pet[data-running] .paintLeg{animation-duration:.35s}
+}
+
+#stage[data-room=wardrobe] .girl{z-index:106!important;height:min(46%,55vw);transition:none}
+#stage[data-room=wardrobe] .girl .piece{width:100%;height:100%}
+.wardrobePlay{position:absolute;z-index:115;left:50%;bottom:calc(79px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,93%);display:flex;flex-direction:column;gap:4px;padding:7px;border-radius:20px;background:#fff3eced;box-shadow:0 6px 24px #75485850;border:1px solid #fff9;touch-action:pan-x}
+#stage[data-room=wardrobe] .mirrorBackBar{position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));bottom:auto;z-index:114;gap:5px;max-width:none;padding:0;box-shadow:none;background:none;border:0}
+.mirrorTabs,.mirrorTrack{display:flex;gap:5px;overflow-x:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#d6a8bf #fae7ef;touch-action:pan-x}
+.mirrorTabs{padding:1px}
+.mirrorTabs button{flex:0 0 auto;min-height:44px;padding:5px 8px;font-size:.8rem;white-space:nowrap;touch-action:manipulation}
+.mirrorTabs [aria-pressed=true],.mirrorTile[aria-pressed=true]{background:#ffdfcd;box-shadow:inset 0 0 0 2px #c283a9}
+.mirrorHint:empty{display:none}
+.mirrorHint{padding-left:6px;max-width:48em;color:#764d73;font-size:.72rem}
+.mirrorRow{display:grid;grid-template-columns:37px minmax(0,1fr) 37px;gap:4px;align-items:stretch}
+.mirrorNudge,.mirrorTile{border:1px solid #fff9;border-radius:12px;background:#fbe2e9;color:#754d73}
+.mirrorNudge{font:650 29px/1 system-ui;padding:0;touch-action:manipulation}
+.mirrorTile{flex:0 0 77px;min-height:82px;padding:3px;display:grid;place-items:center;grid-template-rows:51px 1fr;gap:3px;touch-action:pan-x}
+.mirrorTile img{max-width:100%;height:51px;object-fit:contain;display:block;pointer-events:none}
+.mirrorTile>span{display:grid;place-items:center;font-size:1.2rem}
+.mirrorTile small{font-size:.64rem;line-height:1.06;font-weight:650;overflow-wrap:anywhere;white-space:normal}
+.eyeSwatch{width:40px;height:21px;border-radius:75% 38%;background:radial-gradient(circle at 54% 37%,#fff 0 8%,transparent 9%),radial-gradient(circle,#32202b 0 20%,var(--ink) 23% 46%,#fff1e0 50%);border:1px solid #ae8194;box-shadow:0 2px 3px #ab789042}
+.mirrorTile .lipSwatch{font:bold 2.4rem Georgia;color:var(--ink);height:44px}
+.mirrorMakeup{position:absolute;inset:0;z-index:5;pointer-events:none}
+.mirrorMakeup svg{display:block;width:100%;height:100%;overflow:visible}
+#stage .girl:has(.mirrorMakeup):not(.walking,.seatedPrincess,.patting,.welcome,.sleep,.pajamaMode,.inBath,.toyRidingHide,.onPartyFloor,.springAir,.springLand,.washingPet,.bathing,.ridingSwing,.ridingSlide) .mirrorMakeup{display:block}
+#stage[data-bath-private] .girl:has(.mirrorMakeup) .paintedCharacter{visibility:visible}
+#stage[data-bath-private] .girl:has(.mirrorMakeup) .mirrorMakeup{display:none}
+.vanityBurst{position:absolute;left:68%;top:39%;z-index:14;pointer-events:none}
+.vanityBurst i{position:absolute;color:var(--color);text-shadow:0 0 4px #fff5df;font-size:1.3rem;font-style:normal;opacity:0;animation:vanityMist .85s var(--delay) ease-out both}
+@keyframes vanityMist{10%{opacity:1}90%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.48)}}
+#stage[data-room=wardrobe][data-phase=night] .roomDark{opacity:.17}
+@media (max-aspect-ratio:1/1){#stage[data-room=wardrobe] .mirrorBackBar{top:calc(65px + env(safe-area-inset-top))}#stage[data-room=wardrobe] .girl{height:min(39%,58vw)}}
+@media (orientation:landscape) and (max-height:510px){
+ .wardrobePlay{left:auto;right:5%;width:48%;transform:none;bottom:calc(68px + env(safe-area-inset-bottom))}
+ 
+ .mirrorTabs button{padding-inline:6px}
+}
+@keyframes dressStride{0%{translate:0 0;rotate:-2deg}100%{translate:0 -4px;rotate:2deg}}
+@keyframes dressBow{0%{rotate:-2deg}100%{rotate:6deg}}
+.mirrorTabs .mirrorTab{color:#694463;background:#f8e1e9;border:1px solid #fff9;border-radius:12px;padding:4px 9px;min-width:44px;font:650 .78rem/1.05 system-ui;cursor:pointer}
+.mirrorTabs .mirrorTab[aria-pressed=true]{background:#ffe5cf;box-shadow:inset 0 0 0 1.5px #c283a9}
+.mirrorRow{grid-template-columns:44px minmax(0,1fr) 44px}
+#stage[data-room=wardrobe] .mirrorBack{color:#946084;border-radius:50%;min-width:44px;min-height:44px;display:grid;place-items:center}
+@media (max-aspect-ratio:1/1){
+ 
+ .mirrorTabs{justify-content:space-between}
+ .mirrorTabs .mirrorTab{padding-inline:6px;min-width:44px;font-size:.7rem;flex:0 1 auto}
+ .mirrorRow{gap:2px}
+ .mirrorTile{flex-basis:68px}
+}
+@media(max-aspect-ratio:1/1){.mirrorTile[data-slot=outfit]{flex-basis:60px}}
+.mirrorTile[data-collection]{background:#fbe9ed}
+.mirrorTile[data-collection]>svg{pointer-events:none}
+.collectionAction{font:bold 23px Georgia}
+.cultureDetails{display:grid;grid-template-columns:minmax(90px,31%) 1fr;gap:14px;align-items:start;color:#65465c;font-size:.95rem;line-height:1.35}
+.cultureDetails p{margin:0 0 10px}
+.cultureDetails .cultureFullArt{width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 3px 4px #a8659549)}
+.cultureMuseum{display:inline-block;color:#72518c;padding-top:5px;font-size:.83rem}
+.shoeDetail{display:block;position:relative;width:110px;height:78px;border:1px solid #e5bfc9;border-radius:12px;background:#ffead9;overflow:hidden;margin:5px 0 10px}
+.shoeDetail img{position:absolute;height:calc(100% * var(--bootZoom));left:50%;bottom:18px;transform:translateX(-50%);max-width:none}
+.shoeDetail small{position:absolute;bottom:0;left:0;right:0;text-align:center;background:#ffefdff1;color:#66446b}
+
+/* Sunglasses draw only on top: they can never replace, tilt or hide the body. */
+.mirrorMakeup svg{position:absolute;inset:0;z-index:2}
+#stage .girl.walking .dressPoseArt .pose-walkA,#stage .girl.patting .dressPoseArt .pose-patA{opacity:1;animation:dressStride .44s ease-in-out infinite alternate}
+#stage .girl.walking .dressPoseArt .pose-walkB,#stage .girl.patting .dressPoseArt .pose-patB{opacity:0;animation:none}
+#stage .girl.patting .dressPoseArt .pose-patA{animation-name:dressBow}
+.hairSwatch{width:37px;height:29px;border-radius:48% 47% 20% 39%;background:repeating-linear-gradient(124deg,transparent 0 4px,#fff2 5px 6px,transparent 7px 10px),var(--ink);box-shadow:inset 0 0 0 1px #fff3,0 2px 6px #69345650}
+@media(prefers-reduced-motion:reduce){#stage .girl.walking .dressPoseArt .pose-walkA,#stage .girl.patting .dressPoseArt .pose-patA{opacity:0;animation:none}}
+
+#stage .mirrorMakeup{display:none;transform:none}
+#stage[data-room=wardrobe] .girl .piece{transform:none!important;transition:none!important}
+#stage[data-room=wardrobe] .girl .paintedCharacter{animation:none!important;transform:none!important}
+#stage[data-room=wardrobe] .girl .pose-idle{opacity:1!important;transition:none;animation:none}
+#stage[data-room=wardrobe] .girl .paintPose:not(.pose-idle){opacity:0!important;animation:none}
+#stage[data-room=wardrobe] .girl:has(.mirrorMakeup) .mirrorMakeup{display:block}
+.mirrorTile[data-slot=glasses] svg{place-self:center;display:block;pointer-events:none}
+.noGlasses{font-weight:500;opacity:.62}
+#stage .mirrorTile[data-collection=kubachi] small{font-weight:750}
+.featureTint{position:absolute;display:block;pointer-events:none}
+#stage .girl.poseKeepStill .paintPose{opacity:0!important;animation:none!important}
+#stage .girl.poseKeepStill .pose-idle{opacity:1!important;animation:none!important}
+#stage .girl.poseKeepStill .mirrorMakeup{display:none!important}
+#stage .sleepPending .hit{pointer-events:none!important}
+#stage .sleepPending .piece{visibility:hidden}
+#stage .paintedCharacter>.costumeBits{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#stage .paintedCharacter>.costumeBits.hairBehind{z-index:-1}
+#stage .paintedCharacter>.costumeBits.extraInFront{z-index:3}
+#stage .girl.poseKeepStill .costumeBits{opacity:0!important}
+#stage[data-room=wardrobe] .girl.poseKeepStill .costumeBits.pose-idle{opacity:1!important}
+/* Bed has exactly one visible image, including while its fully drawn pose is decoding. */
+#stage[data-room=bedroom] .girl.bedChanging .paintedCharacter>.paintPose{opacity:0!important;animation:none!important}
+#stage[data-room=bedroom] .girl.bedChanging:not(.poseKeepStill) .paintedCharacter>img.pose-pajama{opacity:1!important}
+#stage[data-room=bedroom] .girl.bedChanging.poseKeepStill .paintedCharacter>img.pose-idle{opacity:1!important}
+#stage[data-room=bedroom] .girl.bedChanging .costumeBits{visibility:hidden!important}
+
+#visitEntry.ringing::after{content:'';position:absolute;right:3px;top:3px;width:10px;height:10px;border:2px solid #fff9;border-radius:50%;background:#c3855a}
+#visitHUD{position:fixed;z-index:114;left:50%;bottom:calc(87px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:95vw;padding:4px 6px;border:1px solid #fff9;border-radius:17px;background:#fff2f5ee;box-shadow:0 6px 23px #7643603b;display:grid;gap:4px}
+#visitHUD[hidden],#visitToast[hidden]{display:none}
+.visitRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#visitHUD .visitRow{justify-content:center;gap:4px}
+#visitHUD button{min-height:44px;padding:4px 10px;font-size:.81rem}
+.visitRow button[aria-pressed=true]{background:#ffe5bd;border-color:#c99568}
+#visitToast{position:fixed;z-index:220;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#fff7f2ef;border:1px solid white;padding:11px 17px;border-radius:30px;text-align:center;max-width:86vw;min-width:145px;color:#664061;box-shadow:0 4px 20px #71406d36;font-weight:650;pointer-events:none}
+.visitControls{display:grid;gap:10px}
+.visitControls .visitCode{font-size:clamp(2rem,8vw,3rem);letter-spacing:.11em;text-align:center;color:#764a70;font-variant-numeric:tabular-nums}
+.visitControls .visitJoin{display:grid;grid-template-columns:1fr auto;gap:8px}
+.visitJoin input{width:100%;min-width:0;padding:9px 13px;border:1px solid #d5abc6;border-radius:16px;background:#fff;color:#49354b;font:inherit;letter-spacing:.08em}
+.visitControls .plain,.visitJoin input{min-height:48px}
+.visitMember{padding:7px;border:1px solid #e8b8cf;border-radius:15px;justify-content:space-between}
+.visitMessage{margin:.5rem 0 0;font-size:.87rem}
+.visitCards button{font-size:1.55rem;min-width:48px;padding:6px 8px}
+body[data-visiting] #bell,body[data-visiting] #worldTime,body[data-visiting] #speaker,body[data-visiting] #art,body[data-visiting] #games,body[data-visiting] #shop,body[data-visiting] #cast,body[data-visiting] #dress,body[data-visiting] #dots,body[data-visiting] #stage .toyPeople,body[data-visiting] #stage .toyBar,body[data-visiting] #stage .pillowBar,body[data-visiting] #stage .partyBar,body[data-visiting] #stage .actionStrip{display:none!important}
+.visitingPrincess{position:absolute;z-index:105;transform:translate(-50%,-100%);pointer-events:none;transition:left .44s linear,top .44s linear;display:flex;justify-content:center;width:max-content;max-width:25%;transform-origin:50% 100%}
+.visitingPrincess img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom;transform:scaleX(var(--visFace,1));transform-origin:50% 100%}
+.visitingPrincess small{position:absolute;left:50%;bottom:-1.3em;transform:translateX(-50%);border:1px solid #fff;background:#fff2efd9;color:#663c65;border-radius:14px;font-size:.67rem;padding:1px 5px;white-space:nowrap}
+.visitingPrincess[data-pose=walk] img,.girl.visitCircleStep .piece{animation:visitStep .28s ease-in-out infinite alternate}
+.visitingPrincess[data-pose=jump] img{animation:visitLeap .63s ease-in-out both}
+.visitingPrincess[data-pose=swing] img{animation:visitSwing .82s ease-in-out infinite alternate;transform-origin:50% -70%}
+.visitingPrincess[data-pose=slide] img{animation:visitStep .26s ease-in-out infinite alternate}
+body[data-visit-party] .visitingPrincess img,body[data-visit-party] #stage .girl .piece,.girl.visitHandDance .piece{animation:visitDance .5s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes visitStep{to{translate:0 -4px}}
+@keyframes visitLeap{50%{translate:0 -39px}}
+@keyframes visitSwing{from{rotate:-9deg}to{rotate:9deg}}
+@keyframes visitDance{0%{translate:-2px 0;rotate:-5deg}45%{translate:-5px -5px;rotate:-1deg}100%{translate:5px -8px;rotate:7deg}}
+.visitConfetti{display:none;pointer-events:none;position:fixed;left:50%;bottom:12vh;height:72vh;width:83vw;transform:translateX(-50%);background:radial-gradient(circle,#f9c973 0 3px,transparent 4px) 7% 26%/110px 95px,radial-gradient(circle,#f7a5bc 0 3px,transparent 4px) 20% 62%/100px 87px,radial-gradient(circle,#b8abf0 0 2px,transparent 4px) 70% 17%/75px 120px;opacity:.63;mask-image:linear-gradient(transparent,#000 22%,#000 85%,transparent);animation:visitConfetti 5s linear infinite}
+body[data-visit-party] .visitConfetti{display:block}
+@keyframes visitConfetti{to{background-position:92px 121px,-80px 149px,145px 137px}}
+@media(max-height:500px){#visitHUD{bottom:62px}#visitHUD .plain{min-height:40px}}
+@media(max-width:430px){#visitHUD button{padding-inline:7px}.visitActs{max-width:95vw}}
+@media (prefers-reduced-motion:reduce){.visitConfetti{animation:none}}
+#visitHUD .plain{background:#fffaf6;border:1px solid #d5aac6;border-radius:14px;color:#664061;box-shadow:none;font-weight:650;touch-action:manipulation}
+#visitHUD .plain[aria-pressed=true]{background:#ffe5bd;border-color:#c99568}
+#visitHUD .plain:focus-visible{outline:2px solid #ab648d;outline-offset:1px}
+.visitControls .visitShare{background:#ffdfdb;border-color:#dea7bb;color:#67384e;font-weight:720}
+.visitInviteLink{min-height:44px;width:100%;border:1px solid #d5abc6;border-radius:13px;color:#664061;background:#fff;padding:6px 9px;font:inherit;user-select:text}
+.visitInviteLink[hidden]{display:none}
+.visitLauncher{position:fixed;z-index:118;right:calc(10px + env(safe-area-inset-right));bottom:calc(81px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:102px;height:44px;min-height:44px;border-radius:22px;padding:5px 11px;background:#fff0ebed;color:#6b4265;font-size:.81rem;font-weight:720;box-shadow:0 3px 14px #713d7029;white-space:nowrap}
+.visitLauncher svg{width:24px;height:24px;flex-shrink:0}
+body[data-visiting] .visitLauncher{bottom:calc(12px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+body[data-visiting] .toolbar.dock{display:none}
+@media (max-height:500px){.visitLauncher{bottom:62px}body[data-visiting] .visitLauncher{bottom:7px}}
+
+#visitHUD .visitArt{color:#60396b;background:#ffeffa;border-color:#e4bedb}
+#visitHUD .hasArtInvite{background:#ffdeed;font-weight:800;box-shadow:0 0 0 2px #e6a3c957}
+.castlePictureFrame{appearance:none;position:absolute;left:var(--frame-x,50%);top:var(--frame-y,30%);transform:translate(-50%,-50%);z-index:18;width:clamp(48px,var(--frame-w,11%),98px);aspect-ratio:1/1.12;box-sizing:border-box;min-height:44px;display:grid;place-items:stretch;padding:clamp(3px,.54vw,6px);border:1px solid #98694a;border-radius:12% 12% 10% 10%;background:linear-gradient(125deg,#fff1c8 2%,#c99762 24%,#f7d99c 42%,#b07a4d 76%,#f5cb92 89%);box-shadow:0 2px 6px #57313b42,inset 0 0 0 1px #ffedba,inset 0 0 0 3px #8f59353b;touch-action:manipulation;cursor:pointer}
+.castlePictureFrame:focus-visible{outline:2px solid #8a4c85;outline-offset:3px}
+.castlePictureFrame::before{content:'';position:absolute;left:40%;right:40%;top:-6%;height:10%;border-radius:68% 68% 20% 20%;background:radial-gradient(ellipse at 38% 30%,#fff5b9 1%,#dfb26b 48%,#946044 98%);box-shadow:0 1px 3px #6c55294d;pointer-events:none}
+.castlePictureFrame[data-frame-type=stand]::after{content:'';position:absolute;inset:98% 20% auto;height:27%;transform:perspective(65px) rotateX(-15deg);background:repeating-linear-gradient(90deg,transparent 0 7%,#925d3c 8% 15%,#d1a26d 15% 23%,transparent 23% 73%,#b27949 73% 80%,#e0b07a 80% 87%,transparent 88% 100%);pointer-events:none}
+.castlePictureFrame .galleryMat{display:grid;min-width:0;min-height:0;overflow:hidden;padding:5%;border:1px solid #7d503b85;box-shadow:inset 0 1px 3px #6338504d;background:#fff2dc;border-radius:8%;pointer-events:none}
+.galleryPicture{height:100%;width:100%;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;background:#fff;border-radius:5%}
+.galleryPicture img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.galleryPortrait{background:radial-gradient(ellipse at 46% 37%,#fffdf2,#f4cddd)}
+.galleryPortrait img{width:91%;height:91%;object-fit:contain}
+.galleryDuck{font-size:clamp(1.1rem,3vw,2.4rem)}
+.galleryGuide{margin:.35rem 0 .85rem}
+.gallerySelectRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gallerySelectRow select{min-height:44px;flex:1;padding:6px;border-radius:12px;border:1px solid #ddbed5;background:#fff9fc;color:#673f61;font:inherit}
+#panel .galleryStudioLink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;margin-top:8px;background:#fbecf7;color:#76446d}
+.galleryChoiceGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.galleryChoiceItem{min-width:0;display:grid;gap:5px}
+.galleryChoose.plain{display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:start;gap:5px;margin:0;padding:5px;min-width:0;width:100%;font-size:.84rem;line-height:1.13}
+.galleryChoose[aria-pressed=true]{border:2px solid #b96c9b;background:#ffeffa}
+.galleryCaption{overflow-wrap:anywhere;white-space:normal;min-height:1.95em;display:grid;place-items:center}
+.galleryLarge{width:100%;height:auto;aspect-ratio:1;max-height:140px;border-radius:8px}
+.galleryLarge img{aspect-ratio:1}
+.gallerySubhead{font-size:1.04rem;margin:.75rem 0 .4rem;color:#75476a;font-family:Georgia,serif}
+.galleryNotice{margin:8px 0 0;color:#75476a;font-size:.92rem;min-height:1.3em}
+.galleryManage{margin-top:7px}.galleryDelete.plain{min-height:44px;font-size:.74rem;line-height:1.15;padding:6px;background:#fff2ee;color:#895a59}
+body[data-visiting] .castlePictureFrame{display:none!important}
+.galleryVacancy{display:grid;place-items:center;background:radial-gradient(ellipse at 42% 38%,#fffdfa,#f7dcea);color:#bf839e;font-size:1.55rem;border-radius:4%;border:1px dashed #ca9fb1}
+
+/* Shared concert album — compact, touch-friendly picker in the ballroom. */
+.partyConcertPicker{margin-top:11px;padding:8px 10px 6px;border:1px solid #e8cee0;border-radius:16px;background:linear-gradient(120deg,#fff8ebdc,#f9e3f2b5)}
+.partyConcertPicker label{margin:0;display:grid;grid-template-columns:1fr;gap:6px;color:#764a70;font-size:15px}
+.partyConcertPicker select{margin:0;background:#fff!important}
+.partyConcertPicker .partyConcertHint{margin:5px 0 2px;color:#684f68;font-size:12px;line-height:1.35}
+.partyConcertPicker .partyConcertLink{font-size:13px;min-height:44px;padding:7px 12px;border-radius:12px;background:#fff4d8;color:#8b5a66;margin:3px 0}
+
+/* CASTLE_PRIVATE_PORTRAIT_V37 — separate local-only photo outfit */
+#stage .girl[data-outfit="myPortraitV37"].seatedPrincess.ridingSwing .pose-sit{opacity:0}
+#stage .girl[data-outfit="myPortraitV37"].seatedPrincess.ridingSwing .pose-sitSide{opacity:1}
+.mirrorTile.selfPortraitTile{border:1px solid #dcb4cc;background:linear-gradient(145deg,#fff1db,#f5d6e8);min-width:80px;color:#966386}
+.selfPortraitTile .selfPortraitSymbol{width:45px;height:53px;display:grid;place-items:center;font-size:30px}
+.privatePortraitEditor{display:grid;gap:8px;color:#72516c}
+.privatePortraitEditor p{margin:0;font:500 13px/1.35 system-ui;color:#825d76}
+.privatePortraitEditor .portraitActions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.privatePortraitEditor .portraitChoose,.privatePortraitEditor .portraitApply,.privatePortraitEditor .portraitRemove{min-height:44px;border-radius:16px;border:1px solid #efccdd;background:#fff2f8;color:#825675;padding:8px 12px;font:700 13px system-ui;cursor:pointer}
+.privatePortraitEditor .portraitApply{color:#fff;background:linear-gradient(135deg,#d594b6,#ad79a6);border-color:#ac79a4}
+.privatePortraitEditor .portraitRemove{background:#fffaf6;color:#ae667b}
+.privatePortraitEditor button:disabled{opacity:.45}
+.privatePortraitEditor .portraitSource{display:none!important}
+.privatePortraitEditor .portraitLayout{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:10px;border-radius:22px;padding:8px;background:linear-gradient(140deg,#ffecdf,#f9e3f0);border:1px solid #ebc7db;max-width:100%;overflow:hidden}
+.privatePortraitEditor .portraitLayout figure{margin:0;display:grid;justify-items:center;gap:4px;min-width:0}
+.privatePortraitEditor .portraitLayout figcaption{font-size:11px;text-align:center;color:#8f647e}
+.privatePortraitEditor .portraitCrop{display:block;width:100%;max-width:240px;aspect-ratio:4/5;height:auto;background:#fffaf7;box-shadow:0 3px 8px #915c7d30;border-radius:14px;touch-action:none;cursor:grab}
+.privatePortraitEditor .portraitCrop:active{cursor:grabbing}
+.privatePortraitEditor .portraitPoseSelect{width:100%;max-width:180px;font-size:12px;padding:4px 8px;min-height:36px;border-radius:12px;background:#fffafb;border:1px solid #e8ccda;color:#855e7d}.privatePortraitEditor .portraitPreview{width:auto;height:auto;max-height:min(34dvh,290px);max-width:100%;object-fit:contain;display:block}
+.privatePortraitEditor .portraitRange{display:grid;grid-template-columns:76px 1fr 30px;align-items:center;gap:6px;color:#8d607f;font-size:12px}
+.privatePortraitEditor input[type=range]{width:100%;accent-color:#c591b7;min-height:42px}
+.privatePortraitEditor .portraitNote{min-height:19px;color:#986886;font-weight:650}
+@media(max-width:450px){.privatePortraitEditor .portraitLayout{gap:5px;padding:5px}.privatePortraitEditor .portraitRange{grid-template-columns:68px 1fr 28px}.privatePortraitEditor .portraitPreview{max-height:28dvh}}
+
+/* Local friend motion and choice panel; never changes base character dimensions. */
+.toyFriend.npcGuestWalking .toyGuestFigure{animation:npcGuestStep .43s ease-in-out infinite;transform-origin:50% 95%}
+.toyFriend.npcGuestJoy .toyGuestFigure{animation:npcGuestJoy .85s ease-in-out both;transform-origin:50% 95%}
+.toyFriend.npcGuestCurious .toyGuestFigure{animation:npcGuestCurious .85s ease-in-out both;transform-origin:50% 95%}
+@keyframes npcGuestStep{0%,100%{translate:0 0;rotate:-.7deg}50%{translate:0 -3px;rotate:.7deg}}
+@keyframes npcGuestJoy{0%,100%{translate:0 0;scale:1}35%{translate:0 -7px;scale:1.02 .98}70%{translate:0 -3px}}
+@keyframes npcGuestCurious{0%,100%{rotate:0deg}40%,60%{rotate:2deg;translate:0 -1px}}
+.npcGuestIntro{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin:2px 0 7px}
+.npcGuestIntro .toyNewGuest{height:74px;width:62px;flex:none}.npcGuestIntro .hint{margin:0;text-align:left}
+.npcGuestChoices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.npcGuestChoices .choice{padding:9px 5px;min-height:44px;font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;display:flex;justify-content:center;align-items:center;text-align:center}
+@media(max-width:440px){.npcGuestIntro .toyNewGuest{height:54px;width:46px}.npcGuestChoices .choice{font-size:12px;min-height:42px;padding:7px 4px}}
+@media(prefers-reduced-motion:reduce){.toyFriend.npcGuestWalking .toyGuestFigure,.toyFriend.npcGuestJoy .toyGuestFigure,.toyFriend.npcGuestCurious .toyGuestFigure{animation:none}}
+
+/* CASTLE_FRIENDS_LIFE_V1 */
+#stage .toyFriend.friendLifeGuest:not(.toyGuestSeated){height:var(--friendGuestHeight,clamp(72px,24%,180px));aspect-ratio:.63;z-index:85;pointer-events:auto}
+#stage .friendLifeGuest.toyGuestSeated{height:clamp(59px,18%,145px);aspect-ratio:.76}
+#stage .friendLifeGuest .toyGuestSitArt img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+#stage .friendLifeGuest.friendLifeSwing{height:var(--rideHeight)!important;width:var(--rideWidth)!important;aspect-ratio:auto!important;min-width:0!important;min-height:0!important}
+#stage .friendLifeSwing .toyGuestSitArt{transform-origin:var(--swingPivotX) var(--swingPivotY);animation:jointSwingArc 2.4s ease-in-out infinite!important}
+#stage .friendLifeSwing .toyGuestShadow{display:none}
+#stage.hasParty .friendLifeGuest,body[data-visiting] .friendLifeGuest{visibility:hidden!important;pointer-events:none!important}
+.friendLifeBubble{position:absolute;z-index:130;transform:translate(-50%,-100%);pointer-events:none;max-width:min(142px,46%);padding:5px 8px;background:#fff9edee;color:#71485c;border:1px solid #d5ab7c;border-radius:13px;font:600 clamp(10px,1.8vw,13px)/1.18 system-ui;text-align:center;box-shadow:0 2px 6px #66403e27;white-space:normal;overflow-wrap:anywhere}
+.friendLifeBubble:after{content:'';position:absolute;left:45%;bottom:-5px;width:9px;height:9px;background:#fff9ed;transform:rotate(45deg);border-right:1px solid #d5ab7c;border-bottom:1px solid #d5ab7c}
+.friendStoryDialog{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,1.65fr);gap:10px;align-items:center;padding:8px 4px 12px}
+.friendStoryPortrait{height:clamp(110px,29vh,235px);display:grid;place-items:center;filter:drop-shadow(0 4px 3px #986d7f44)}
+.friendStoryPortrait img,.friendStoryPortrait svg{max-width:100%;height:100%;object-fit:contain}
+.friendStoryBody{display:grid;gap:8px;align-content:center}
+.friendStorySmallTitle{font:700 13px Georgia;color:#98634e}
+.friendStoryLine{margin:0;padding:13px 10px;background:#fff9e9;border:1px solid #e0b588;border-radius:16px;font:600 clamp(15px,3.8vw,20px)/1.28 system-ui;min-height:62px;color:#76465d}
+.friendStoryAudio{justify-self:end;min-height:39px;min-width:44px}
+.friendStoryAnswer{min-height:47px!important;background:linear-gradient(#fff5d8,#ffdfb6)!important;border-color:#deb37f!important;color:#77466a!important;font-weight:650!important}
+.friendStoryJournal .journeyPic{display:grid;place-items:center}.friendStoryJournal .journeyPic img{object-fit:contain!important}
+@media(max-width:440px){#stage .toyFriend.friendLifeGuest:not(.toyGuestSeated){height:var(--friendGuestHeight,clamp(60px,19%,140px))}.friendStoryDialog{grid-template-columns:minmax(62px,.72fr) minmax(0,1.4fr);gap:6px;padding:4px 0}.friendStoryLine{padding:10px 8px}.friendStoryPortrait{height:clamp(90px,24vh,175px)}}
+@media(prefers-reduced-motion:reduce){#stage .friendLifeSwing .toyGuestSitArt{animation:none!important}}
+
+#stage .friendLifeGuest.friendLifeResting{height:var(--friendSeatH)!important;width:var(--friendSeatW)!important;aspect-ratio:auto!important;min-height:0!important;min-width:0!important}#stage .friendLifeResting .toyGuestShadow{display:none}
+
+/* Optional short games inside existing modal, no stage reflow. */
+.castleMiniMenu{padding:9px 10px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.castleMiniMenu h3{grid-column:1/-1;margin:0;color:#87536f;font:700 15px system-ui}
+.castleMiniPick{min-height:44px;padding:8px 11px;background:linear-gradient(145deg,#fffdfa,#f6d8e9);border:1px solid #d6ac7d;border-radius:14px;color:#794b71;font:700 14px system-ui;touch-action:manipulation;cursor:pointer}
+.castleMiniRound{display:grid;gap:8px;padding:8px 12px}.castleMiniHUD{display:flex;justify-content:space-between;font:750 16px system-ui;color:#805575}
+.castleMiniBoard{border:2px solid #e8c99e;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#fff5ed,#eddbfd);min-height:175px;height:min(32dvh,260px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px;padding:8px;align-items:center;justify-items:center;overflow:hidden}
+.castleMiniBoard>.castleMiniPick,.castleMiniResult{grid-column:1/-1;align-self:center;text-align:center}.castleMiniBoard>.castleMiniPick{grid-row:3}.castleMiniResult{grid-row:1/3;font-weight:800;color:#754d79}
+.castleMiniToken{font-size:clamp(23px,6vmin,39px);width:100%;height:100%;min-height:36px;border:0;border-radius:15px;background:#fff8e6;color:#cb8a33;box-shadow:0 2px 6px #b7839c50;touch-action:manipulation;cursor:pointer}.castleMiniToken:active{background:#ffe5a0}
+.castleMiniHint{margin:0;color:#754e68;font:600 13px/1.35 system-ui}
+@media(max-height:500px){.castleMiniBoard{height:160px;min-height:145px}.castleMiniRound{padding:4px 8px;gap:4px}}
+
+/* R109: dance couples stay within their own floor lanes, independent of DPR. */
+#world #stage .partyScene.party-waltz[data-r109-lanes] .partyPair{left:var(--r109Lane)!important;top:82%!important;width:calc(var(--r109DanceH) * var(--friendPairRatio,1.35))!important;height:var(--r109DanceH)!important;scale:1!important;transform-origin:center bottom!important;animation:r109WaltzLane 5.808s ease-in-out infinite!important}
+#world #stage .partyScene.party-waltz[data-r109-lanes] .partyPair .partyLady,#world #stage .partyScene.party-waltz[data-r109-lanes] .partyPair .partyPrince{height:100%!important;transform-origin:center bottom;animation:r109WaltzStep 1.452s ease-in-out infinite!important}
+#world #stage .partyScene.party-waltz[data-r109-lanes] .partyPair .partyPrince{animation-delay:-.726s!important}
+#world #stage.hasParty:has(.party-waltz)>.pet{visibility:hidden!important;pointer-events:none!important}
+@keyframes r109WaltzLane{0%,100%{transform:translate(-50%,-100%)}25%{transform:translate(-49%,-100%)}75%{transform:translate(-51%,-100%)}}
+@keyframes r109WaltzStep{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
+@media(prefers-reduced-motion:reduce){#world #stage .partyScene.party-waltz[data-r109-lanes] .partyPair,#world #stage .partyScene.party-waltz[data-r109-lanes] .partyPair>*{animation:none!important}}
+/* A seated sprite's hip is around 58% of its height. Keep the hip on the pony saddle;
+   the visible feet rest above the rocker base, never on the room floor. */
+#stage .toy-horse.hasRider:not(.r40MountedRocker) .rockerRider{left:39%!important;top:-11%!important;width:43%!important;height:67%!important;overflow:visible!important;display:block!important}
+#stage .toy-horse.hasRider:not(.r40MountedRocker) .rockerRider>img,#stage .toy-horse.hasRider:not(.r40MountedRocker) .rockerRider .toyWholeGuest{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+#stage .toy-horse.hasRider:not(.r40MountedRocker) .rockerRider .toyGuestSitArt{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+#stage[data-toy-zone=toys] .toy-horse.hasRider .piece{transform-origin:49% 89%;animation:r109RockHorse 2s ease-in-out infinite!important}
+@keyframes r109RockHorse{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+@keyframes r109WaltzStep{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2%) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){#stage[data-toy-zone=toys] .toy-horse.hasRider .piece{animation:none!important}}
+.roomVisualFallback>.r109FireplaceFallback{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}

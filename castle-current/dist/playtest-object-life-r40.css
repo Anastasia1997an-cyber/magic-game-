@@ -1,0 +1,5 @@
+html[data-playtest-r34] #stage .r40MobileSwing .piece{animation:r40MobileSwing .8s ease-in-out 2!important;transform-origin:50% 5%}
+@keyframes r40MobileSwing{0%,100%{rotate:0deg}25%{rotate:5deg}75%{rotate:-5deg}}
+html[data-playtest-r34] #stage .toy-horse.r40MountedRocker .piece>*:not(.r40RockerCombined){opacity:0!important;visibility:hidden!important}
+html[data-playtest-r34] #stage .toy-horse .piece>.r40RockerCombined{position:absolute;bottom:0;top:auto;left:0;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center bottom;pointer-events:none;display:block!important;opacity:1!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){html[data-playtest-r34] #stage .r40MobileSwing .piece{animation:none!important}}

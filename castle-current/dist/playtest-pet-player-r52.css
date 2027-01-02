@@ -1,0 +1,14 @@
+/* R53 autonomous animals only. No manual player-avatar toolbar. */
+.r53SocialBadge{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;z-index:5;font:700 clamp(10px,1.3vw,13px)/1.2 system-ui;color:#765c6b;background:#fffcf0f7;border:1px solid #dfb985;border-radius:12px;padding:4px 7px;box-shadow:0 2px 6px #5e3a4422;pointer-events:none}
+.r53SocialQuarrel .r53SocialBadge{background:#fff1e0;color:#8b5147}
+.r53SocialPlay>.piece{animation:r53PetPlay .65s ease-in-out 4 alternate}
+@keyframes r53PetPlay{0%{translate:0 0;rotate:-2deg}50%{translate:0 -4%;rotate:1deg}100%{translate:0 0;rotate:2deg}}
+@media(prefers-reduced-motion:reduce){.r53SocialPlay>.piece{animation:none}}
+.r53SocialNanny{position:absolute;width:auto;height:31%;transform:translate(-50%,-100%);z-index:102;pointer-events:none}.r53SocialNanny img{display:block;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #33252c45)}
+.r53NannyArrival{animation:r53NannyArrival .32s ease-in-out infinite alternate}@keyframes r53NannyArrival{from{translate:0 0}to{translate:0 -1%}}
+.r53NannyReconcile{min-height:44px;width:100%;margin-top:8px}
+
+/* True paired cels replace only the art while both real pet entities remain. */
+html[data-playtest-r34] #stage .pet.r74PairHidden>.piece{visibility:hidden!important;animation:none!important}
+html[data-playtest-r34] #stage .pet.r74PairHidden>.piece *{visibility:hidden!important}
+.r74PairArt{position:absolute;height:auto;transform:translate(-50%,-100%) scaleX(var(--pairFlip,1));pointer-events:none;object-fit:contain;display:block}
