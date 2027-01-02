@@ -42,14 +42,14 @@ function castleStudioRoomAction(){
  stage.querySelector(':scope>.castleStudioEntry')?.remove();
  if(visiting()||!room||!stage.isConnected||castleRestoreNeeds(room.id))return;
  const id=room.id;let d=CASTLE_STUDIO_ROOMS[id];
- if(id==='kitchen')d={title:'Королевская кухня',target:'culture.html?room=kitchen&from=castle-cook&v=53.65r109-private',action:'Готовить',x:50,y:34,w:12,h:6,icon:'♨'};
+ if(id==='kitchen')d={title:'Королевская кухня',target:'culture.html?room=kitchen&from=castle-cook&v=53.65r110-private',action:'Готовить',x:50,y:34,w:12,h:6,icon:'♨'};
  if(!d)return;
  const b=document.createElement('button');b.type='button';b.className='castleStudioEntry';b.dataset.roomEntry=id;b.setAttribute('aria-label',d.action+' — '+d.title);
  b.style.left=d.x+'%';b.style.top=d.y+'%';b.style.width=d.w+'%';b.style.height=d.h+'%';
  const glyph=document.createElement('span');glyph.className='castleStudioEntryIcon';glyph.textContent=d.icon;glyph.setAttribute('aria-hidden','true');
  const text=document.createElement('span');text.textContent=d.action;const badge=document.createElement('span');badge.className='castleStudioBadge';badge.append(glyph,text);b.append(badge);
  for(const e of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchend'])b.addEventListener(e,ev=>ev.stopPropagation());
- b.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();if(visiting()||room.id!==id||castleRestoreNeeds(id)||!storySafe())return;putJSON('room',id);const next=new URL(d.target,location.href);if(id==='art')next.searchParams.set('from','castle');if(window===window.top&&new URLSearchParams(location.search).has('standalone')){next.searchParams.set('standalone','1');next.searchParams.set('return',location.pathname.endsWith('game-mobile.html')?'game-mobile.html':'game.html');next.searchParams.set('v','53.65r109-private');}window.CastleLoading.go(next.href);});
+ b.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();if(visiting()||room.id!==id||castleRestoreNeeds(id)||!storySafe())return;putJSON('room',id);const next=new URL(d.target,location.href);if(id==='art')next.searchParams.set('from','castle');if(window===window.top&&new URLSearchParams(location.search).has('standalone')){next.searchParams.set('standalone','1');next.searchParams.set('return',location.pathname.endsWith('game-mobile.html')?'game-mobile.html':'game.html');next.searchParams.set('v','53.65r110-private');}window.CastleLoading.go(next.href);});
  stage.append(b);
 }
 

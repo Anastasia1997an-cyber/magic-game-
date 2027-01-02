@@ -1,0 +1,2 @@
+R110 — art studio background protection
+Actual touch tests in Chromium (1366×912 tablet, 390×844 phone): deer 296 parts; normal detail fill, accidental outer tap ignored, explicit background fill, undo, background eraser, brush mode hides background control, fill mode restores it. No JS or script CSP errors. Background is not counted as a detail, as before. Original SVG geometry, art and other assets unchanged. No physical iPad testing.
